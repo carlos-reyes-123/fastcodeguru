@@ -10,7 +10,7 @@ Character counts: hook = 96; post body = 2211 (including line breaks, excluding 
 
 ```
 ---POST---
-The retry policy looked production-ready. It would have billed the customer twice on a timeout.
+The AI model did not ignore your instructions. It answered a well-posed question that was not the one you had.
 Ask a model for an HTTP retry policy and you get exponential backoff, jitter, a cap, and a list of "transient" errors.
 That is often real advice. For a different system than yours.
 
