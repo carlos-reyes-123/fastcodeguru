@@ -43,14 +43,14 @@ tags        = [
 
 That advice shows up in code reviews, on Reddit threads, and even in seasoned code bases. The intuition is simple:
 
-* `&&` *may* short-circuit, so the compiler must generate a conditional branch.
-* `&` always evaluates both operands, so the resulting instruction stream can be branch-free.
+- `&&` _may_ short-circuit, so the compiler must generate a conditional branch.
+- `&` always evaluates both operands, so the resulting instruction stream can be branch-free.
 
 Therefore, the bitwise form “must” be faster—right?
 
 We are going to stress-test that claim from **four angles**:
 
-1. Language rules (what the Standard *guarantees*).
+1. Language rules (what the Standard _guarantees_).
 2. What compilers actually emit in 2025.
 3. Micro-architecture (branch prediction, cache, ILP).
 4. Human factors—maintainability, bugs, and intent.
@@ -61,15 +61,15 @@ The result is a nuanced picture: sometimes `&` wins, often it makes no differenc
 
 ## Ground truth: what the Standard says[^std]
 
-[^std]: *C++ Standard (ISO/IEC 14882:2023) §7.6.14/§7.6.15* – sequencing rules for logical operators.
+[^std]: _C++ Standard (ISO/IEC 14882:2023) §7.6.14/§7.6.15_ – sequencing rules for logical operators.
 
-* Built-in `&&` **must** evaluate left → right and must **not** evaluate the right operand when the left is `false` (or when the result is already known for `||`). This is sequenced, not negotiable.[^stackoverflow]
-* Overloaded `operator&&/||` are just function calls—*no* short-circuiting.
-* Bitwise `&`/`|` always evaluate both operands and produce an integral value.
+- Built-in `&&` **must** evaluate left → right and must **not** evaluate the right operand when the left is `false` (or when the result is already known for `||`). This is sequenced, not negotiable.[^stackoverflow]
+- Overloaded `operator&&/||` are just function calls—_no_ short-circuiting.
+- Bitwise `&`/`|` always evaluate both operands and produce an integral value.
 
 [^stackoverflow]: [compilation - C++ compiler optimizations and short-circuit evaluation - Stack Overflow](https://stackoverflow.com/questions/31052979/c-compiler-optimizations-and-short-circuit-evaluation)
 
-> **Key takeaway:** Behavioural semantics are fixed. The optimizer can *re-arrange* side-effect-free instructions, but it may not “speculatively” evaluate an operand if doing so would create an **observable** difference in the abstract machine.
+> **Key takeaway:** Behavioural semantics are fixed. The optimizer can _re-arrange_ side-effect-free instructions, but it may not “speculatively” evaluate an operand if doing so would create an **observable** difference in the abstract machine.
 
 Cppreference summarises the rule crisply: “Built-in `&&` and `||` perform short-circuit evaluation; bitwise logic operators do not.”[^cppref]
 
@@ -88,28 +88,28 @@ bool safe = (x && y);     // logical
 
 into the same branch-free sequence because it can prove that:
 
-* `x` and `y` are scalars already materialised in registers,
-* reading them twice is free,
-* the observable result (`fast`/`safe`) is identical.
+- `x` and `y` are scalars already materialised in registers,
+- reading them twice is free,
+- the observable result (`fast`/`safe`) is identical.
 
-A nice real-world benchmark shows exactly that: Clang 15 with `-O3` produced *nearly* identical inner loops for `&` and `&&` scans over a 160 M-element array.[^wordsandbuttons]
+A nice real-world benchmark shows exactly that: Clang 15 with `-O3` produced _nearly_ identical inner loops for `&` and `&&` scans over a 160 M-element array.[^wordsandbuttons]
 
 [^wordsandbuttons]: [Challenge your performance intuition with C++ operators - WordsAndButtons](https://wordsandbuttons.online/challenge_your_performance_intuition_with_cpp_operators.html)
 
 **What happened to short-circuiting?**
-It is still honoured *semantically*, but the optimiser recognised that evaluating the second operand eagerly **does not change program behaviour**, so it emitted branch-free code that happens to read both variables. The standard’s “as-if” rule is satisfied.
+It is still honoured _semantically_, but the optimiser recognised that evaluating the second operand eagerly **does not change program behaviour**, so it emitted branch-free code that happens to read both variables. The standard’s “as-if” rule is satisfied.
 
 ---
 
 ## The hidden foot-guns of `if (a & b)`
 
-| Category | Risk when replacing `&&` with `&` |
-|----------|-----------------------------------|
-| **Side effects** | `b++` now always increments, even when `a` is `false`. |
-| **Operator precedence** | `&` binds weaker than `==`, stronger than `&&`; many subtle bugs stem from forgotten parentheses. |
-| **Integral promotion** | `&` works on *numbers*. If `a`/`b` are `bool`, the result is still `int`, not `bool`. A subsequent comparison with `true` becomes tautological. |
-| **Overloaded operators** | Custom `operator&` might exist and change semantics silently. |
-| **Readability / intent** | Future maintainers will assume “bit mask” semantics, not “logical test”. |
+| Category                 | Risk when replacing `&&` with `&`                                                                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Side effects**         | `b++` now always increments, even when `a` is `false`.                                                                                          |
+| **Operator precedence**  | `&` binds weaker than `==`, stronger than `&&`; many subtle bugs stem from forgotten parentheses.                                               |
+| **Integral promotion**   | `&` works on _numbers_. If `a`/`b` are `bool`, the result is still `int`, not `bool`. A subsequent comparison with `true` becomes tautological. |
+| **Overloaded operators** | Custom `operator&` might exist and change semantics silently.                                                                                   |
+| **Readability / intent** | Future maintainers will assume “bit mask” semantics, not “logical test”.                                                                        |
 
 ---
 
@@ -117,7 +117,7 @@ It is still honoured *semantically*, but the optimiser recognised that evaluatin
 
 1. **Branch prediction:** Modern CPUs predict the `jne` generated by `&&` with >95 % accuracy for stable data patterns. Misprediction costs ~14 cycles, but only when the data is adversarial.
 
-2. **Instruction-level parallelism:** Eager evaluation can sometimes *reduce* ILP because both operands must be ready before the fused compare can retire.
+2. **Instruction-level parallelism:** Eager evaluation can sometimes _reduce_ ILP because both operands must be ready before the fused compare can retire.
 
 3. **Cache traffic:** If `b` is a pointer dereference, forcing the read every time may hurt cache residency. Short-circuiting can be a win.
 
@@ -172,17 +172,17 @@ On an Ice Lake i7 at `-O3` the difference is typically **< 1 %**, completely dro
 
 ---
 
-## When *does* bitwise pay off?
+## When _does_ bitwise pay off?
 
-* Inside tight, branch-averse GPU shaders or SIMD loops, where every warp must execute the same instruction stream.
-* When computing a compound predicate that you will reuse later:
+- Inside tight, branch-averse GPU shaders or SIMD loops, where every warp must execute the same instruction stream.
+- When computing a compound predicate that you will reuse later:
 
   ```cpp
   uint32_t m = flags & READY & ENABLED & !ERROR;
   if (m) …
   ```
 
-* For bit-mask idioms (`if (flags & FLAG_WRITE)`)—but that is not a boolean *logic* replacement; the intent is genuinely “test bit k”.
+- For bit-mask idioms (`if (flags & FLAG_WRITE)`)—but that is not a boolean _logic_ replacement; the intent is genuinely “test bit k”.
 
 Even in those cases document your intent with a comment; the form is unusual enough that reviewers will ask.
 
@@ -190,24 +190,24 @@ Even in those cases document your intent with a comment; the form is unusual eno
 
 ## Debunking common myths
 
-| Myth | Reality |
-|------|---------|
-| “Compilers can ignore the short-circuit rule if `b` has no side effects.” | They can *re-order* or *speculate* as long as the abstract machine observes the same effects. Sequenced side effects (I/O, volatile access, `atomic<>`) still forbid premature evaluation. |
-| “`&` is branch-free, therefore faster.” | Only if the branch is unpredictable *and* the second operand is in cache. Otherwise `&&` is at worst equal, sometimes better. |
-| “Logical operators expand to bigger machine code.” | Modern optimisers fold simple boolean logic into flag registers; the size difference is mostly the conditional jump. |
-| “Using `&` avoids the register dependency chain.” | Not necessarily—both forms need both values before retirement unless the compiler transforms the predicate into a single compare-and-branch. |
+| Myth                                                                      | Reality                                                                                                                                                                                    |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| “Compilers can ignore the short-circuit rule if `b` has no side effects.” | They can _re-order_ or _speculate_ as long as the abstract machine observes the same effects. Sequenced side effects (I/O, volatile access, `atomic<>`) still forbid premature evaluation. |
+| “`&` is branch-free, therefore faster.”                                   | Only if the branch is unpredictable _and_ the second operand is in cache. Otherwise `&&` is at worst equal, sometimes better.                                                              |
+| “Logical operators expand to bigger machine code.”                        | Modern optimisers fold simple boolean logic into flag registers; the size difference is mostly the conditional jump.                                                                       |
+| “Using `&` avoids the register dependency chain.”                         | Not necessarily—both forms need both values before retirement unless the compiler transforms the predicate into a single compare-and-branch.                                               |
 
 ---
 
 ## Concurrency and atomics
 
-For `std::atomic<bool>` the *value* read is a side effect visible to other threads (§6.9.2.1 ¶7). A conforming compiler **must not** merge or speculate away the short-circuit. Rely on `&&` to avoid spurious loads/stores across threads; replacing it with `&` can lengthen the critical section or even change lock-free algorithms.
+For `std::atomic<bool>` the _value_ read is a side effect visible to other threads (§6.9.2.1 ¶7). A conforming compiler **must not** merge or speculate away the short-circuit. Rely on `&&` to avoid spurious loads/stores across threads; replacing it with `&` can lengthen the critical section or even change lock-free algorithms.
 
 ---
 
 ## Style, intent, and code-review heuristics
 
-1. **Default to `&&`/`||`** unless you have a *measured* reason.
+1. **Default to `&&`/`||`** unless you have a _measured_ reason.
 2. **Document** any deliberate use of `&` on booleans (`// branch-free predicate for GPU`).
 3. **Isolate tricks** behind helper functions or constexpr lambdas so the intent is explicit.
 4. **Write tests** that capture side-effect expectations. A refactor that changes `++b` to `b` can silently break logic when `&` is used.
@@ -216,13 +216,13 @@ For `std::atomic<bool>` the *value* read is a side effect visible to other threa
 
 ## A quick guideline table
 
-| Situation | Recommended operator |
-|-----------|----------------------|
-| Plain boolean predicate in CPU code | `&& / \|\|` |
-| Bit-mask test (`flags & FLAG`) | `& / \|` |
-| GPU kernel, shader, or wide SIMD | `& / \|` (with a comment) |
-| Mixed types or potential side effects | Stick to `&& / \|\|` |
-| Overloaded user-defined types | Prefer functions (`all_of`, `any_of`) |
+| Situation                             | Recommended operator                  |
+| ------------------------------------- | ------------------------------------- |
+| Plain boolean predicate in CPU code   | `&& / \|\|`                           |
+| Bit-mask test (`flags & FLAG`)        | `& / \|`                              |
+| GPU kernel, shader, or wide SIMD      | `& / \|` (with a comment)             |
+| Mixed types or potential side effects | Stick to `&& / \|\|`                  |
+| Overloaded user-defined types         | Prefer functions (`all_of`, `any_of`) |
 
 ---
 
@@ -236,4 +236,4 @@ Opt for the code that **communicates intent** first. Let the optimiser prove you
 
 ---
 
-**TL;DR** – Use `&&` unless you can prove that `&` is faster *and* harmless. The compiler usually does the proving for you.
+**TL;DR** – Use `&&` unless you can prove that `&` is faster _and_ harmless. The compiler usually does the proving for you.

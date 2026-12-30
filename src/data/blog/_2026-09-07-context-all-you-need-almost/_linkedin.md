@@ -1,12 +1,13 @@
 Hook options: 1 / 2 / 3 (each ≤ 140 characters, counted)
+
 - 1 (96): The retry policy looked production-ready. It would have billed the customer twice on a timeout.
 - 2 (103): A timeout after POST /charges is not a failure. It is an unknown. Retrying it is how you double-charge.
 - 3 (107): The model did not ignore your instructions. It answered a well-posed question that was not the one you had.
-Using: 1
-Audience class: B
-Angle extracted: A fluent “production” retry policy double-charges a payment POST because a timeout is unknown, not failed; one system fact beats a senior-engineer persona.
-Link mode: first-comment
-Character counts: hook = 96; post body = 2211 (including line breaks, excluding the first-comment block)
+  Using: 1
+  Audience class: B
+  Angle extracted: A fluent “production” retry policy double-charges a payment POST because a timeout is unknown, not failed; one system fact beats a senior-engineer persona.
+  Link mode: first-comment
+  Character counts: hook = 96; post body = 2211 (including line breaks, excluding the first-comment block)
 
 ```
 ---POST---

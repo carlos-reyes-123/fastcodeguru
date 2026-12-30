@@ -40,7 +40,7 @@ There's no such thing as a typical student:
 
 ## How I Teach
 
-We learn by building. You pick a project you actually care about, and we build it together. I'll show you what's going on under the hood — not just which buttons to press, but *why*.
+We learn by building. You pick a project you actually care about, and we build it together. I'll show you what's going on under the hood — not just which buttons to press, but _why_.
 
 Sessions are relaxed and practical. I'm patient, we go at your pace, and there are no dumb questions. Forty years in, I can smell bad code a mile away — and I'll teach you to spot it too.
 

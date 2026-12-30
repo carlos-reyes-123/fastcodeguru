@@ -47,7 +47,7 @@ I’ll never forget the day I spent eight hours chasing down a crash in our game
 
 Put simply, when a container operation (like inserting or erasing elements) might move, destroy, or otherwise change its elements’ memory layout, **all existing iterators and references that the standard says “may be invalidated” must be assumed dead**. There is no way to test whether a given iterator still “works”—even if, by luck, it still refers to valid memory, using it is **undefined behavior**.
 
-> **❗ Caveat:** C++ does not (and cannot) provide a built-in “is\_valid(it)” check. If the Standard says an operation *may* invalidate, you must treat *all* iterators as invalid, no exceptions.
+> **❗ Caveat:** C++ does not (and cannot) provide a built-in “is\_valid(it)” check. If the Standard says an operation _may_ invalidate, you must treat _all_ iterators as invalid, no exceptions.
 
 ### Authoritative Wording (ISO/IEC 14882:2020 §24.2.2 \[container.requirements.general])
 
@@ -62,7 +62,7 @@ C++ is all about **zero-overhead abstractions**. If every `push_back` or `erase`
 | Reason                          | Explanation                                                                                                                                  |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Zero-cost abstraction**       | No hidden runtime checks—iterators are just pointers (or pointer-like objects).                                                              |
-| **Simplicity of specification** | The Standard can say “*all iterators invalid*” without long caveats. Library implementers implement exactly that.                            |
+| **Simplicity of specification** | The Standard can say “_all iterators invalid_” without long caveats. Library implementers implement exactly that.                            |
 | **Efficiency**                  | Checking every iterator for validity would ruin the performance advantage that `std::vector` et al. provide.                                 |
 | **Allows optimizations**        | Knowing that old iterators can never be used again, implementers can relocate storage, pool memory, or do other fast tricks without caution. |
 
@@ -72,13 +72,13 @@ C++ is all about **zero-overhead abstractions**. If every `push_back` or `erase`
 
 Different containers follow different invalidation guarantees. Here’s a quick reference:
 
-| Container            | Insertion                             | Erasure                                   | Special Guarantees                                  |
-| -------------------- | ------------------------------------- | ----------------------------------------- | --------------------------------------------------- |
-| `std::vector<T>`     | *All* iterators (no `reserve`)        | Iterators at and after the erased element | `reserve(n)` prevents invalidation for `< n` insertion calls. |
-| `std::deque<T>`      | Iterators only if reallocation occurs | Iterators to erased elements              | Insert at front/back may invalidate some iterators. |
-| `std::list<T>`       | **None**                              | Only iterators to erased elements         | Doubly-linked: all other iterators remain valid.    |
-| `std::map<Key,T>`    | **None**                              | Only iterators to erased keys             | Tree-based: insert doesn’t rebalance invalidation.  |
-| `std::unordered_map` | May invalidate on rehash              | Iterators to erased elements              | `reserve`/`rehash` affect buckets.                  |
+| Container            | Insertion                             | Erasure                                   | Special Guarantees                                            |
+| -------------------- | ------------------------------------- | ----------------------------------------- | ------------------------------------------------------------- |
+| `std::vector<T>`     | _All_ iterators (no `reserve`)        | Iterators at and after the erased element | `reserve(n)` prevents invalidation for `< n` insertion calls. |
+| `std::deque<T>`      | Iterators only if reallocation occurs | Iterators to erased elements              | Insert at front/back may invalidate some iterators.           |
+| `std::list<T>`       | **None**                              | Only iterators to erased elements         | Doubly-linked: all other iterators remain valid.              |
+| `std::map<Key,T>`    | **None**                              | Only iterators to erased keys             | Tree-based: insert doesn’t rebalance invalidation.            |
+| `std::unordered_map` | May invalidate on rehash              | Iterators to erased elements              | `reserve`/`rehash` affect buckets.                            |
 
 > **💡 Note:** Always check the container’s documentation or [`cppreference.com`](https://en.cppreference.com/w/cpp/container#Iterator_invalidation) for the exact guarantees.
 
@@ -188,7 +188,7 @@ While C++23 didn’t overhaul container invalidation rules, it did introduce mor
 ## Caveats & Gotchas
 
 > **⚠️ You Cannot Test Iterator Validity**
-> There is *no* portable way to ask “is this iterator still valid?” Don’t write hacks like comparing against `container.end()`—it’s still UB if the iterator itself is invalid.
+> There is _no_ portable way to ask “is this iterator still valid?” Don’t write hacks like comparing against `container.end()`—it’s still UB if the iterator itself is invalid.
 
 > **⚠️ Debug vs. Release Divergence**
 > Debug builds may catch invalid iterators; release builds won’t—leading to silent data corruption or crashes.
@@ -205,10 +205,10 @@ While C++23 didn’t overhaul container invalidation rules, it did introduce mor
 
 Iterator invalidation is a cornerstone of C++’s design trade-offs: you get **blindingly fast** containers, but you must pay attention to lifetime and validity rules. Whenever you see container operations in your code:
 
-* **Stop** and ask: “Could this invalidate my iterator/reference?”
-* **Check** the container’s guarantees on [cppreference](https://en.cppreference.com) or in your vendor’s latest docs.
-* **Refactor** to safer patterns (reserve, erase-remove, indices, ranges) before shipping.
+- **Stop** and ask: “Could this invalidate my iterator/reference?”
+- **Check** the container’s guarantees on [cppreference](https://en.cppreference.com) or in your vendor’s latest docs.
+- **Refactor** to safer patterns (reserve, erase-remove, indices, ranges) before shipping.
 
-C++23’s richer ranges library gives us better abstractions to work *around* raw iterator management, but the core invalidation principles remain the same. By internalizing these rules—and using stable patterns—you can keep your software both **high-performance** and **correct**, whether you’re writing cutting-edge financial engines, next-gen game loops, or rock-solid systems code.
+C++23’s richer ranges library gives us better abstractions to work _around_ raw iterator management, but the core invalidation principles remain the same. By internalizing these rules—and using stable patterns—you can keep your software both **high-performance** and **correct**, whether you’re writing cutting-edge financial engines, next-gen game loops, or rock-solid systems code.
 
 Happy coding!

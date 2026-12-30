@@ -26,6 +26,7 @@ tags        = [
 ## Table of Contents
 
 ---
+
 # Mastering Copy Constructors in C++23: Performance, Safety, and Modern Techniques
 
 As a C++ developer who's been in the trenches for years, I've seen countless bugs stem from poorly implemented copy constructors. Whether you're working on a game engine, high-frequency trading system, or embedded software, getting copy semantics right is crucial for both correctness and performance. With C++23 now available, it's time to revisit this fundamental concept with the latest tools and best practices at our disposal.
@@ -36,13 +37,13 @@ In this article, I'll dive deep into writing robust, efficient copy constructors
 
 Before we dive into the details, let's briefly look at what has changed since C++11. The core purpose of a copy constructor remains the same – to create a new object as a copy of an existing one – but the tools and best practices have evolved significantly.
 
-| C++ Standard | Key Features Affecting Copy Constructors |
-|--------------|----------------------------------------|
-| C++11 | Move semantics, rvalue references, `noexcept` specification |
-| C++14 | Improved `constexpr`, variable templates |
-| C++17 | Mandatory copy elision, structured bindings |
-| C++20 | Concepts, three-way comparison, improved `constexpr` |
-| C++23 | Deducing `this`, improved `constexpr`, `std::move_only_function` |
+| C++ Standard | Key Features Affecting Copy Constructors                         |
+| ------------ | ---------------------------------------------------------------- |
+| C++11        | Move semantics, rvalue references, `noexcept` specification      |
+| C++14        | Improved `constexpr`, variable templates                         |
+| C++17        | Mandatory copy elision, structured bindings                      |
+| C++20        | Concepts, three-way comparison, improved `constexpr`             |
+| C++23        | Deducing `this`, improved `constexpr`, `std::move_only_function` |
 
 C++11 introduced move semantics, which fundamentally changed how we think about copying objects. C++17 made copy elision mandatory in certain scenarios, reducing the need for copy operations. C++20 brought us concepts, which enable more precise control over template parameters. And now C++23 adds additional refinements to these features.
 
@@ -298,6 +299,7 @@ public:
 ```
 
 This example demonstrates:
+
 1. Using the `Copyable` concept to ensure types support copying
 2. Using a template parameter with a `requires` clause for additional constraints
 3. Conditionally applying `noexcept` based on the properties of the conversion

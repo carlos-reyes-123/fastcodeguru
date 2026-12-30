@@ -66,7 +66,7 @@ Python will not pretend to be that language for you.
 In Python, **objects** live on the heap. Every piece of data is an object: the integer `7`, the string `"hi"`, the list `[1, 2, 3]`, a function, a class, even `None`. Each object has three things, and the [data model](https://docs.python.org/3/reference/datamodel.html) is not being poetic about this:
 
 - an **identity** (you can think of it as the object’s address; `id(x)` returns it)
-- a **type** (what it *is*, which decides what you can do with it)
+- a **type** (what it _is_, which decides what you can do with it)
 - a **value** (the contents)
 
 A **name** is not a box. A name is a label stuck on an object. Assignment does not copy. Assignment binds a name to an object.
@@ -79,7 +79,7 @@ print(id(a) == id(b))  # True: one list, two names
 print(a is b)          # same test, the way you should write it
 ```
 
-`b = a` did not make a second list. It made a second name for the only list that exists. `b.append(4)` mutates that object. `a` sees it because `a` *is* it.
+`b = a` did not make a second list. It made a second name for the only list that exists. `b.append(4)` mutates that object. `a` sees it because `a` _is_ it.
 
 > **Pro tip:** When you are confused about whether two names share an object, do not argue with the language. Print `id(a)`, `id(b)`, and `a is b`. Same identity means one object. This is the Python version of looking at the memory, and it takes one line.
 
@@ -110,7 +110,7 @@ That picture is the language.
 
 ## Why lists bite and integers do not
 
-“But `x = 1; y = x; x = x + 1` does not change `y`.” Correct. That does not mean assignment works differently for numbers. Assignment *never* copies, for any type. The difference is **mutability**.
+“But `x = 1; y = x; x = x + 1` does not change `y`.” Correct. That does not mean assignment works differently for numbers. Assignment _never_ copies, for any type. The difference is **mutability**.
 
 An object is **mutable** if its value can change without changing its identity. Lists, dictionaries, and sets are mutable. Integers, floats, strings, and tuples are **immutable**: you cannot change the object, you can only bind a name to a different object.
 
@@ -140,7 +140,7 @@ b.append(4)
 print(a)       # [1, 2, 3]
 ```
 
-Slicing `a[:]` is a shallow copy. The *list* is new. The *objects inside it* are not. If those objects are themselves lists, you still have sharing one level down. Beginners hit this the first time they copy a “grid” of rows.
+Slicing `a[:]` is a shallow copy. The _list_ is new. The _objects inside it_ are not. If those objects are themselves lists, you still have sharing one level down. Beginners hit this the first time they copy a “grid” of rows.
 
 ```python
 # Python 3 — looks like a copy of a 2×2 grid. It is not.
@@ -164,7 +164,7 @@ def abs_value(x):
     return x
 ```
 
-The colon opens a suite. The indent *is* the suite. Dedent closes it. There is no `end`, no `}`. Mix tabs and spaces and you get `TabError`. Indent one line of a block differently than its siblings and you get `IndentationError`, or worse, a program that runs and does the wrong thing because a line silently left the block.
+The colon opens a suite. The indent _is_ the suite. Dedent closes it. There is no `end`, no `}`. Mix tabs and spaces and you get `TabError`. Indent one line of a block differently than its siblings and you get `IndentationError`, or worse, a program that runs and does the wrong thing because a line silently left the block.
 
 This is the usual CS 1 pattern: a student pastes from a website, one line is indented with a tab, the rest with spaces, and the file looks fine in the editor. CPython is not looking at how it looks. It is looking at the bytes.
 
@@ -203,7 +203,7 @@ That is not sloppiness. It is the data model, which we will use for real in the 
 
 Contract we want:
 
-- A roster is a dictionary mapping a student name to *that student’s* list of scores.
+- A roster is a dictionary mapping a student name to _that student’s_ list of scores.
 - `add_student` adds a name with an empty score list, or with a list we pass in.
 - `record` appends one score for one student.
 - `average` returns the mean, or `0.0` if there are no scores.
@@ -253,7 +253,7 @@ Alan [100]  avg 100.0
 
 Alan did not take the test. He shares Ada’s list.
 
-The default value `[]` is **not** evaluated each call. Functions are objects. Default arguments are evaluated once, when the `def` statement runs, and stored on that function object. Every call that omits `scores` reuses the *same* list.
+The default value `[]` is **not** evaluated each call. Functions are objects. Default arguments are evaluated once, when the `def` statement runs, and stored on that function object. Every call that omits `scores` reuses the _same_ list.
 
 You can see the corpse:
 
@@ -268,7 +268,7 @@ add_student({}, "Alan")[ "Alan"].append(100)  # don't write this; just watch
 print(add_student.__defaults__)  # ([100],) — the default list grew
 ```
 
-That is unique to Python among the languages most novices have seen. A `def` is not a stencil that stamps out fresh locals for defaults. A `def` *creates a function object* and hangs the defaults on it.
+That is unique to Python among the languages most novices have seen. A `def` is not a stencil that stamps out fresh locals for defaults. A `def` _creates a function object_ and hangs the defaults on it.
 
 The [tutorial section on default argument values](https://docs.python.org/3/tutorial/controlflow.html) has the warning. People skip it because the rest of the page looks like syntax.
 
@@ -320,9 +320,9 @@ if __name__ == "__main__":
     main()
 ```
 
-Two different situations, same machine. Ada and Alan must not share a list, so we construct a new one per call. Grace and Jean *do* share, because the caller passed one object in. Python did not copy it at the function boundary. **Argument passing is assignment.** The parameter name is bound to the object you passed. No copy. Ever.
+Two different situations, same machine. Ada and Alan must not share a list, so we construct a new one per call. Grace and Jean _do_ share, because the caller passed one object in. Python did not copy it at the function boundary. **Argument passing is assignment.** The parameter name is bound to the object you passed. No copy. Ever.
 
-> **Gotcha:** `if scores is None` is the test you want for “caller omitted the list.” `if not scores` is a different test: it is true for `None` *and* for `[]`. Empty list is a valid value you might have passed on purpose. `None` is the sentinel. Use `is` with `None`, always. `None` is a singleton; identity is the contract.
+> **Gotcha:** `if scores is None` is the test you want for “caller omitted the list.” `if not scores` is a different test: it is true for `None` _and_ for `[]`. Empty list is a valid value you might have passed on purpose. `None` is the sentinel. Use `is` with `None`, always. `None` is a singleton; identity is the contract.
 
 I also changed `average` so the empty list does not blow up with `ZeroDivisionError`. That is a separate bug the original hid behind the first one. When a function looks right on the happy path, run the empty case. Always.
 
@@ -355,7 +355,7 @@ Under the hood, `for x in xs:` does this:
 
 1. `it = iter(xs)` — ask `xs` for an iterator
 2. repeatedly `x = next(it)` until `StopIteration` is raised
-3. that exception is how iteration *ends*. It is not an error in the “your program is wrong” sense. The `for` statement catches it.
+3. that exception is how iteration _ends_. It is not an error in the “your program is wrong” sense. The `for` statement catches it.
 
 You almost never write that loop by hand. You should know it exists, because it is why one `for` works on lists, strings, files, dictionaries, and objects you have not written yet.
 
@@ -460,15 +460,15 @@ if __name__ == "__main__":
 
 This is the part of Python that is not like Java’s `interface` or C++’s abstract base class, even when those are the right tools in those languages. You do not register `SkipComments` with anyone. You grow the method the protocol asks for. The data model’s special methods — the ones spelled with double underscores, “dunders” — are how you plug a type you wrote into syntax the language already has:
 
-| You implement | Python lets you write |
-|---|---|
-| `__iter__` / `__next__` | `for x in obj` |
-| `__len__` | `len(obj)` |
-| `__getitem__` | `obj[i]` |
-| `__eq__` | `obj == other` |
-| `__str__` | `print(obj)` |
-| `__add__` | `obj + other` |
-| `__bool__` | `if obj:` |
+| You implement           | Python lets you write |
+| ----------------------- | --------------------- |
+| `__iter__` / `__next__` | `for x in obj`        |
+| `__len__`               | `len(obj)`            |
+| `__getitem__`           | `obj[i]`              |
+| `__eq__`                | `obj == other`        |
+| `__str__`               | `print(obj)`          |
+| `__add__`               | `obj + other`         |
+| `__bool__`              | `if obj:`             |
 
 You do not need all of those this week. You need to know they exist, so that `len` and `for` and `+` stop looking like magic and start looking like function calls with prettier spelling.
 
@@ -478,24 +478,24 @@ You do not need all of those this week. You need to know they exist, so that `le
 
 A comparison you can use when your brain grabs the wrong language. “Typical C/Java” is a smear — Java objects are references too — but it is the smear most classrooms teach.
 
-| Question | C / the box lecture / Java primitives | Python 3 |
-|---|---|---|
-| What is a variable? | A typed box that holds a value | A name bound to an object |
-| What does `x = y` do? | Copy bits into `x` | Bind the name `x` to the object `y` names. Never copies. |
-| Where do types live? | On the variable | On the object |
-| How do you delimit a block? | `{ }` or keywords | Indentation |
-| What is `for`? | A counting loop, plus later for-each | Iteration over any iterable |
-| What is `null`? | A pointer/reference that points nowhere | `None`, a real object of type `NoneType` |
-| What happens on `1 + "2"`? | C: chaos or a compile error; JS: `"12"` | `TypeError` |
-| How big is an `int`? | 32 or 64 bits, then wrap or overflow | Arbitrary precision. `2 ** 1000` is fine. |
-| Out-of-bounds index? | C: undefined behavior. Java: exception. | Always `IndexError` for sequences |
-| Does `0 <= x < n` mean the math? | No, not in C | Yes |
-| When do type errors show up? | Compile time, if the language is static | Runtime, unless you add a checker later |
-| Can a function default to `[]`? | Fresh local, in languages that have this | One list, shared across calls |
+| Question                         | C / the box lecture / Java primitives    | Python 3                                                 |
+| -------------------------------- | ---------------------------------------- | -------------------------------------------------------- |
+| What is a variable?              | A typed box that holds a value           | A name bound to an object                                |
+| What does `x = y` do?            | Copy bits into `x`                       | Bind the name `x` to the object `y` names. Never copies. |
+| Where do types live?             | On the variable                          | On the object                                            |
+| How do you delimit a block?      | `{ }` or keywords                        | Indentation                                              |
+| What is `for`?                   | A counting loop, plus later for-each     | Iteration over any iterable                              |
+| What is `null`?                  | A pointer/reference that points nowhere  | `None`, a real object of type `NoneType`                 |
+| What happens on `1 + "2"`?       | C: chaos or a compile error; JS: `"12"`  | `TypeError`                                              |
+| How big is an `int`?             | 32 or 64 bits, then wrap or overflow     | Arbitrary precision. `2 ** 1000` is fine.                |
+| Out-of-bounds index?             | C: undefined behavior. Java: exception.  | Always `IndexError` for sequences                        |
+| Does `0 <= x < n` mean the math? | No, not in C                             | Yes                                                      |
+| When do type errors show up?     | Compile time, if the language is static  | Runtime, unless you add a checker later                  |
+| Can a function default to `[]`?  | Fresh local, in languages that have this | One list, shared across calls                            |
 
 Two rows deserve extra honesty.
 
-**Java aliases object references too.** `int[] b = a; b[0] = 4;` mutates `a` in Java. If you already knew that, the Python surprise is not “references exist.” The Python surprise is that *there are no primitives*. `int` is an object. `bool` is an object. Functions are objects. The assignment rule has no exception for “simple” types. And nobody can write a Python program that only uses primitives, because they are not there.
+**Java aliases object references too.** `int[] b = a; b[0] = 4;` mutates `a` in Java. If you already knew that, the Python surprise is not “references exist.” The Python surprise is that _there are no primitives_. `int` is an object. `bool` is an object. Functions are objects. The assignment rule has no exception for “simple” types. And nobody can write a Python program that only uses primitives, because they are not there.
 
 **C’s undefined behavior is not a Python beginner problem.** An off-by-one in C can look like a working program. The same bug in Python raises `IndexError`. That is one of the reasons Python is a good first language, and also why people who learned Python first are reckless when they later touch C. Exceptions are not weakness. They are the interpreter refusing to make up an answer.
 
@@ -505,7 +505,7 @@ Python integers never overflow. `2 ** 1000` is a number. In C++, that is a conve
 
 These all compile. They all work on the first example you try.
 
-**`is` is not `==`.** `==` asks “same value?” `is` asks “same object?” Use `is` for `None`. Do not use it for numbers or strings. CPython interned small integers (historically `-5` through `256`) and some strings, so `is` *sometimes* looks like it works:
+**`is` is not `==`.** `==` asks “same value?” `is` asks “same object?” Use `is` for `None`. Do not use it for numbers or strings. CPython interned small integers (historically `-5` through `256`) and some strings, so `is` _sometimes_ looks like it works:
 
 ```python
 # Python 3 — CPython may intern small ints. This is not a language guarantee.
@@ -559,7 +559,7 @@ for n in range(3):
 print([f() for f in funcs])  # [2, 2, 2] — not [0, 1, 2]
 ```
 
-Each lambda looks up the *name* `n` when it is called, not when it was created. By then the loop is done and `n` is `2`. Fix when you get there: `lambda n=n: n`, which binds the current value as a default. Defaults evaluate at `def` time. Same rule as the gradebook. The language is consistent. It is just not the language you assumed.
+Each lambda looks up the _name_ `n` when it is called, not when it was created. By then the loop is done and `n` is `2`. Fix when you get there: `lambda n=n: n`, which binds the current value as a default. Defaults evaluate at `def` time. Same rule as the gradebook. The language is consistent. It is just not the language you assumed.
 
 **Import is execution.** `import` runs the target file. A script that should be a module but still calls `main()` at the bottom will run `main()` on import, unless you guarded it with `if __name__ == "__main__":`. That guard is not ceremony. It is how Python tells “I am the program” from “I am being imported.”
 
@@ -569,7 +569,7 @@ Do not start by memorizing syntax. Start by running experiments that make the ob
 
 Open a REPL. That is the `python` (or `python3`) prompt. Python’s interactive loop is not a toy. It is the lab bench. Type small expressions. Do not write a 200-line file until you know what `b = a` did.
 
-Run these, in order, and write one sentence about what each one proved. Not what you expected. What it *did*.
+Run these, in order, and write one sentence about what each one proved. Not what you expected. What it _did_.
 
 1. Bind two names to one list. Mutate through one. Print both. Then print `id` of both.
 2. Repeat with integers and `x = x + 1`.
@@ -582,11 +582,11 @@ Run these, in order, and write one sentence about what each one proved. Not what
 
 If you use an AI assistant this week — I do, every day — do not paste the assignment and ask it to write the file. That produces code you cannot defend on an exam, and it is cheating if you submit it as yours. Use it the way you would use me in a session:
 
-Bad prompt: *“Write a Python gradebook for my CS 1 homework.”*
+Bad prompt: _“Write a Python gradebook for my CS 1 homework.”_
 
-Good prompt: *“Here is my function. I think `scores` is shared across students. After each line, which object does each name refer to? Ask me questions until I can draw it.”*
+Good prompt: _“Here is my function. I think `scores` is shared across students. After each line, which object does each name refer to? Ask me questions until I can draw it.”_
 
-Then you write the code. Then you have the model grill *your* code: empty roster, one student, two students, a passed-in list you wanted shared, a passed-in list you did not.
+Then you write the code. Then you have the model grill _your_ code: empty roster, one student, two students, a passed-in list you wanted shared, a passed-in list you did not.
 
 Using a model to understand is professional. Submitting output you cannot explain is how you fail the midterm with a folder full of green checkmarks.
 
@@ -601,4 +601,3 @@ Using a model to understand is professional. Submitting output you cannot explai
 - Guard scripts with `if __name__ == "__main__":`.
 - When something “impossible” happens, you have two names on one object, or you thought a copy happened. Check that before you check anything else.
 - Read the data model section on objects, values, and types when you are ready to see the same ideas in the language’s own words.
-

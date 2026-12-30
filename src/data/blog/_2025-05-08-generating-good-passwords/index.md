@@ -67,8 +67,8 @@ This approach avoids costly `random_device` calls on each generation and is safe
 
 ### Performance and Security Considerations
 
-* **Seeding:** A single `std::random_device` seeding per thread is usually sufficient for non-cryptographic but strong PRNG needs.
-* **Cryptographic vs. Statistical:** If you require cryptographic guarantees, use a dedicated CSPRNG (e.g., OS-provided) instead of `mt19937_64`. For most password generators, `mt19937_64` strikes a good cost-quality tradeoff ([Stack Overflow][2]).
+- **Seeding:** A single `std::random_device` seeding per thread is usually sufficient for non-cryptographic but strong PRNG needs.
+- **Cryptographic vs. Statistical:** If you require cryptographic guarantees, use a dedicated CSPRNG (e.g., OS-provided) instead of `mt19937_64`. For most password generators, `mt19937_64` strikes a good cost-quality tradeoff ([Stack Overflow][2]).
 
 ## Crafting the Ideal Character Set
 
@@ -119,9 +119,9 @@ One approach is to omit all vowels (A, E, I, O, U) or at least the most problema
 
 Maintaining a swear-word blacklist can catch direct matches, but:
 
-* It must be updated for slang and new terms.
-* It adds runtime lookup costs.
-* It only catches exact matches, not near-misses ([Information Security Stack Exchange][6]).
+- It must be updated for slang and new terms.
+- It adds runtime lookup costs.
+- It only catches exact matches, not near-misses ([Information Security Stack Exchange][6]).
 
 For most systems, rejecting CVC patterns combined with selective character omissions provides a simpler, performant compromise.
 
@@ -133,8 +133,8 @@ Some systems maintain lists of commonly-used passwords and reject any matches. W
 
 ### Length and Entropy Recommendations
 
-* **Minimum length:** 8 characters is the bare minimum; 10 is better; NIST now recommends allowing up to 64 characters and encouraging passphrases ([NIST Pages][7], [OWASP Cheat Sheet Series][8]).
-* **Entropy target:** Aim for ≥60 bits of entropy, which for a 10-character password over a 74-symbol set yields \~ \~64 bits (log₂(74¹⁰)) ([Omni Calculator][15], [NordVPN][16]).
+- **Minimum length:** 8 characters is the bare minimum; 10 is better; NIST now recommends allowing up to 64 characters and encouraging passphrases ([NIST Pages][7], [OWASP Cheat Sheet Series][8]).
+- **Entropy target:** Aim for ≥60 bits of entropy, which for a 10-character password over a 74-symbol set yields \~ \~64 bits (log₂(74¹⁰)) ([Omni Calculator][15], [NordVPN][16]).
 
 ### Entropy Calculation
 
@@ -150,8 +150,8 @@ For example, with $R=74$ and $L=10$, $E \approx 10 \times \log_2(74) \approx 64$
 
 Even the strongest generator can’t prevent users from writing passwords on sticky notes or reusing them. Encourage:
 
-* Integration with secure vaults/OS keychains.
-* Use of passphrases or multi-factor authentication to reduce reliance on memorized secrets ([New York Post][11]).
+- Integration with secure vaults/OS keychains.
+- Use of passphrases or multi-factor authentication to reduce reliance on memorized secrets ([New York Post][11]).
 
 ## C++23 Implementation Example
 
@@ -189,8 +189,8 @@ std::string generate_password(
 }
 ```
 
-* **Thread-local RNG:** avoids repeated seeding costs ([Stack Overflow][1]).
-* **Portability:** All code is standard C++23, but verify your standard library’s `<random>` implementation supports `mt19937_64` seeding performance on your platform. Some embedded or older toolchains may differ ([Microsoft Learn][12]).
+- **Thread-local RNG:** avoids repeated seeding costs ([Stack Overflow][1]).
+- **Portability:** All code is standard C++23, but verify your standard library’s `<random>` implementation supports `mt19937_64` seeding performance on your platform. Some embedded or older toolchains may differ ([Microsoft Learn][12]).
 
 ## Estimating the Password Space
 
@@ -198,18 +198,18 @@ Even with strict omissions, the space of possible 10-character passwords remains
 
 | Length | Full Set (74)ⁿ | Restricted Set (57)ⁿ |
 | :----: | :------------- | :------------------- |
-|    8   | 8.99 × 10¹⁴    | 1.11 × 10¹¹          |
+|   8    | 8.99 × 10¹⁴    | 1.11 × 10¹¹          |
 |   10   | 4.92 × 10¹⁸    | 3.62 × 10¹⁷          |
 |   12   | 2.70 × 10²²    | 1.18 × 10²¹          |
 
-*Calculations per combination formula $R^L$ ([Information Security Stack Exchange][9], [Omni Calculator][10]).*
+_Calculations per combination formula $R^L$ ([Information Security Stack Exchange][9], [Omni Calculator][10])._
 
 Even the restricted set yields over 3.6 × 10¹⁷ possibilities for 10-character passwords—far beyond brute-force with modern hardware. Techniques such as salting the password and artificial delays in processing, both beyond the scope of this article, can further enhance its security.
 
 ## Personal Anecdotes
 
-* In one of my systems-development projects, switching to thread-local RNG cut password-generation latency by 40% under heavy load.
-* A colleague in finance once discovered a rare edge case where our generator accidentally produced a 3-letter English acronym; adding a simple CVC filter eliminated it instantly.
+- In one of my systems-development projects, switching to thread-local RNG cut password-generation latency by 40% under heavy load.
+- A colleague in finance once discovered a rare edge case where our generator accidentally produced a 3-letter English acronym; adding a simple CVC filter eliminated it instantly.
 
 ## Conclusion
 
@@ -217,7 +217,7 @@ A high-quality password generator balances performance, randomness, and practica
 
 [1]: https://stackoverflow.com/questions/21237905/how-do-i-generate-thread-safe-uniform-random-numbers "c++ - How do I generate thread-safe uniform random numbers?"
 [2]: https://stackoverflow.com/questions/58834082/what-is-the-difference-between-stdrandom-device-and-stdmt19937-64 "c++ - What is the difference between `std::random_device` and `std ..."
-[3]: https://community.bitwarden.com/t/list-of-characters-for-avoid-ambiguous-characters/13891 "List of characters for \"avoid ambiguous characters\""
+[3]: https://community.bitwarden.com/t/list-of-characters-for-avoid-ambiguous-characters/13891 'List of characters for "avoid ambiguous characters"'
 [4]: https://wmich.edu/arts-sciences/technology-password-tips "Password Tips | College of Arts and Sciences"
 [5]: https://forum.bestpractical.com/t/curse-word-in-random-password-generation/11075 "Curse Word in Random Password Generation - RT Users"
 [6]: https://security.stackexchange.com/questions/30122/banning-specific-passwords "Banning specific passwords? - Information Security Stack Exchange"

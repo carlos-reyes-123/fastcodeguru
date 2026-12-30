@@ -5,7 +5,7 @@
 
 :root,
 html[data-theme="light"] {
-  --background: #FDF5E6;
+  --background: #fdf5e6;
   --foreground: #353538;
   --accent: #1158d1;
   --muted: #bbc789;
@@ -13,7 +13,7 @@ html[data-theme="light"] {
 }
 
 html[data-theme="dark"] {
-  --background: #2E1B0E;
+  --background: #2e1b0e;
   --accent: #617bff;
   --foreground: #eaedf3;
   --muted: #0c0e4f;

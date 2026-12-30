@@ -144,13 +144,13 @@ I once optimized a game engine's entity system where this exact pattern was caus
 
 Let's look at a concrete example with benchmarks:
 
-| Loop Pattern | Time (ms) for 1M iterations | Memory Operations |
-|--------------|------------------------------|-------------------|
-| `for (auto obj : objects)` | 842 | 1M copies |
-| `for (const auto& obj : objects)` | 127 | 0 copies |
-| `for (auto&& obj : objects)` | 129 | 0 copies |
+| Loop Pattern                      | Time (ms) for 1M iterations | Memory Operations |
+| --------------------------------- | --------------------------- | ----------------- |
+| `for (auto obj : objects)`        | 842                         | 1M copies         |
+| `for (const auto& obj : objects)` | 127                         | 0 copies          |
+| `for (auto&& obj : objects)`      | 129                         | 0 copies          |
 
-*Benchmark conducted on a vector of 1M objects, each containing 256 bytes of data*
+_Benchmark conducted on a vector of 1M objects, each containing 256 bytes of data_
 
 ### The std::vector<bool> Special Case
 
@@ -211,6 +211,7 @@ for (const auto& obj : objects) {
 ```
 
 The benefits:
+
 - No unnecessary copying
 - Clear signal of intent (will not modify)
 - Works with any container type
@@ -229,6 +230,7 @@ for (auto&& obj : objects) {
 ```
 
 The benefits:
+
 - No unnecessary copying
 - Works with any container type, including proxy types like `std::vector<bool>`
 - Perfect forwarding preserves value category (lvalue vs rvalue)
@@ -499,11 +501,11 @@ void updateOrderBook(const MarketDataUpdate& update) {
 
 The results were impressive:
 
-| Metric | Before Optimization | After Optimization | Improvement |
-|--------|---------------------|-------------------|-------------|
-| CPU Usage | 78% | 52% | -33% |
-| Message Processing Latency | 4.2 µs | 2.8 µs | -33% |
-| Memory Allocations per Second | 1.2M | 0.3M | -75% |
+| Metric                        | Before Optimization | After Optimization | Improvement |
+| ----------------------------- | ------------------- | ------------------ | ----------- |
+| CPU Usage                     | 78%                 | 52%                | -33%        |
+| Message Processing Latency    | 4.2 µs              | 2.8 µs             | -33%        |
+| Memory Allocations per Second | 1.2M                | 0.3M               | -75%        |
 
 This seemingly small change reduced CPU usage by a third and significantly decreased latency—a critical metric for trading systems.
 

@@ -48,6 +48,7 @@ Today, I'll take you on a deep dive into the world of robust streaming statistic
 Let me start with a war story. A few years ago, I was working on a high-frequency trading system that needed to monitor price movements across thousands of instruments. The naive approach—storing all values and computing statistics at the end—would have blown through our memory budget in minutes. That's when I discovered the elegance of streaming algorithms.
 
 Streaming statistics allow us to:
+
 - Process data that exceeds available memory
 - Maintain constant memory usage regardless of data size
 - Provide real-time updates as data arrives
@@ -209,10 +210,10 @@ For a complete implementation, see [this excellent paper](https://www.cse.wustl.
 
 In production systems, I often use T-Digest, developed by Ted Dunning. It's particularly effective for extreme quantiles:
 
-| Algorithm | Memory | Accuracy | Best For |
-|-----------|--------|----------|----------|
-| P² | O(1) | ±1% | Single quantile |
-| T-Digest | O(compression) | ±0.01% | Extreme quantiles |
+| Algorithm  | Memory         | Accuracy      | Best For           |
+| ---------- | -------------- | ------------- | ------------------ |
+| P²         | O(1)           | ±1%           | Single quantile    |
+| T-Digest   | O(compression) | ±0.01%        | Extreme quantiles  |
 | GK-Summary | O(1/ε log(εN)) | ε-approximate | Multiple quantiles |
 
 T-Digest is available as a [C++ library](https://github.com/tdunning/t-digest) and handles the full quantile range efficiently.
@@ -368,11 +369,11 @@ public:
 
 Real-world data is noisy. Here are techniques I use to handle Gaussian noise:
 
-| Technique | Use Case | Pros | Cons |
-|-----------|----------|------|------|
-| Median Absolute Deviation | Scale estimation | Robust to outliers | Requires quantile estimation |
-| Huber M-estimator | Location estimation | Balances efficiency and robustness | More complex implementation |
-| Hampel identifier | Outlier detection | Multiple robustness levels | Computationally intensive |
+| Technique                 | Use Case            | Pros                               | Cons                         |
+| ------------------------- | ------------------- | ---------------------------------- | ---------------------------- |
+| Median Absolute Deviation | Scale estimation    | Robust to outliers                 | Requires quantile estimation |
+| Huber M-estimator         | Location estimation | Balances efficiency and robustness | More complex implementation  |
+| Hampel identifier         | Outlier detection   | Multiple robustness levels         | Computationally intensive    |
 
 Here's a streaming MAD implementation:
 
@@ -666,10 +667,10 @@ Want to dive deeper? Here are some resources I regularly reference:
 - [The Art of Computer Programming, Vol. 2](https://www.amazon.com/dp/0201896842) - Knuth's seminal work on numerical algorithms
 - [Sketching Algorithms for Big Data](https://www.sketchingbigdata.org/) - Comprehensive course on streaming algorithms
 - [DataSketches Library](https://datasketches.apache.org/) - Production-ready implementations
-- [Moment-Based Statistics](https://en.wikipedia.org/wiki/Moment_(mathematics)) - Mathematical foundations
+- [Moment-Based Statistics](<https://en.wikipedia.org/wiki/Moment_(mathematics)>) - Mathematical foundations
 
 Happy streaming! Feel free to reach out with questions or share your own experiences with these algorithms.
 
 ---
 
-*What streaming statistics challenges have you faced? Leave a comment below or connect with me on [Twitter](https://twitter.com) to continue the discussion.*
+_What streaming statistics challenges have you faced? Leave a comment below or connect with me on [Twitter](https://twitter.com) to continue the discussion._

@@ -31,7 +31,6 @@ That's some text with a footnote.[^1]&nbsp;some more text
 
 [^1]: And that's the footnote.
 
-
 That's some text with a custom label footnote.[^label]
 
 [^label]: And that's the footnote with the custom label.

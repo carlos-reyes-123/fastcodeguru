@@ -47,14 +47,14 @@ C++ began its life in 1979 when Bjarne Stroustrup started working on "C with Cla
 
 The language has evolved dramatically since its standardization in 1998:
 
-| Version | Year | Key Features Added |
-|---------|------|-------------------|
-| C++98/03 | 1998/2003 | First standardization, STL, templates, exceptions |
-| C++11 | 2011 | Auto type deduction, lambda expressions, move semantics, smart pointers |
-| C++14 | 2014 | Generic lambdas, improved constexpr |
-| C++17 | 2017 | Filesystem library, structured bindings, if constexpr |
-| C++20 | 2020 | Concepts, ranges, coroutines, modules |
-| C++23 | 2023 | Improved modules, executors, stacktrace library |
+| Version  | Year      | Key Features Added                                                      |
+| -------- | --------- | ----------------------------------------------------------------------- |
+| C++98/03 | 1998/2003 | First standardization, STL, templates, exceptions                       |
+| C++11    | 2011      | Auto type deduction, lambda expressions, move semantics, smart pointers |
+| C++14    | 2014      | Generic lambdas, improved constexpr                                     |
+| C++17    | 2017      | Filesystem library, structured bindings, if constexpr                   |
+| C++20    | 2020      | Concepts, ranges, coroutines, modules                                   |
+| C++23    | 2023      | Improved modules, executors, stacktrace library                         |
 
 > **Personal Note**: I still remember the excitement when C++11 was released. It felt like getting a brand new language with features that solved so many pain points. The jump from C++03 to C++11 was probably the most significant transformation in the language's history.
 
@@ -69,6 +69,7 @@ C++ gives you direct control over memory and hardware resources. When millisecon
 ### 2. Widespread Industry Adoption
 
 Despite being "old" by programming language standards, C++ powers:
+
 - Game engines (Unreal, Unity)
 - Financial trading systems
 - Operating systems and drivers
@@ -79,6 +80,7 @@ Despite being "old" by programming language standards, C++ powers:
 ### 3. Transferable Fundamental Knowledge
 
 Learning C++ teaches you computing concepts at a deeper level:
+
 - Memory management
 - Pointers and references
 - Object lifetime and RAII (Resource Acquisition Is Initialization)
@@ -99,11 +101,11 @@ Let's set up your C++ development environment with modern, powerful, and free to
 
 C++ code needs to be compiled into machine code before it can run. Here are the three major compilers you should know about:
 
-| Compiler | Platform | Key Advantages | Best For |
-|----------|----------|----------------|----------|
-| **GCC** | Cross-platform | Excellent standards compliance | Linux/Unix development |
+| Compiler  | Platform       | Key Advantages                            | Best For                       |
+| --------- | -------------- | ----------------------------------------- | ------------------------------ |
+| **GCC**   | Cross-platform | Excellent standards compliance            | Linux/Unix development         |
 | **Clang** | Cross-platform | Superior error messages, fast compilation | macOS, cross-platform projects |
-| **MSVC** | Windows | Best Windows integration | Windows-specific development |
+| **MSVC**  | Windows        | Best Windows integration                  | Windows-specific development   |
 
 > **Pro Tip**: When starting out, don't worry too much about which compiler to use. Pick the one that's easiest to set up on your system, and you can explore others later.
 
@@ -134,6 +136,7 @@ add_executable(MyProgram main.cpp)
 ```
 
 This simple CMakeLists.txt file tells CMake to create a project that:
+
 - Uses C++17 standard
 - Creates an executable called "MyProgram" from main.cpp
 
@@ -176,12 +179,14 @@ Learning C++ can feel overwhelming without a structured path. Here's a curriculu
 ### Phase 1: Fundamentals (2-4 weeks)
 
 **Goals:**
+
 - Understand basic syntax and program structure
 - Learn variables, data types, and operators
 - Master control flow (if/else, loops)
 - Create and use functions
 
 **Sample Code: Hello World**
+
 ```cpp
 #include <iostream>
 
@@ -208,6 +213,7 @@ int main() {
 ```
 
 **Milestone Check:**
+
 - Can you write a program that takes user input and processes it?
 - Can you implement basic mathematical algorithms?
 - Do you understand the concept of scope?
@@ -215,12 +221,14 @@ int main() {
 ### Phase 2: Object-Oriented Programming (4-6 weeks)
 
 **Goals:**
+
 - Learn classes and objects
 - Understand encapsulation, inheritance, and polymorphism
 - Master constructor/destructor concepts
 - Use operator overloading
 
 **Sample Code: Simple Class**
+
 ```cpp
 #include <iostream>
 #include <string>
@@ -261,6 +269,7 @@ int main() {
 ```
 
 **Milestone Check:**
+
 - Can you design a class hierarchy for a simple problem?
 - Do you understand when to use public, private, and protected?
 - Can you explain the difference between composition and inheritance?
@@ -268,12 +277,14 @@ int main() {
 ### Phase 3: Memory Management and Modern C++ (4-6 weeks)
 
 **Goals:**
+
 - Understand pointers and references
 - Learn about the heap and stack
 - Master RAII and resource management
 - Use smart pointers and move semantics
 
 **Sample Code: Smart Pointers**
+
 ```cpp
 #include <iostream>
 #include <memory>
@@ -328,6 +339,7 @@ int main() {
 ```
 
 **Milestone Check:**
+
 - Can you explain the difference between stack and heap memory?
 - Do you understand when to use unique_ptr vs. shared_ptr?
 - Can you identify and fix a memory leak?
@@ -335,12 +347,14 @@ int main() {
 ### Phase 4: Standard Library and Templates (4-6 weeks)
 
 **Goals:**
+
 - Master STL containers (vector, map, set, etc.)
 - Use algorithms and iterators
 - Understand function objects and lambdas
 - Create simple template functions and classes
 
 **Sample Code: STL Algorithms**
+
 ```cpp
 #include <iostream>
 #include <vector>
@@ -395,6 +409,7 @@ int main() {
 ```
 
 **Milestone Check:**
+
 - Can you use STL containers and algorithms effectively?
 - Do you understand how to write and use lambda expressions?
 - Can you implement a simple template function?
@@ -402,6 +417,7 @@ int main() {
 ### Phase 5: Advanced Topics and Specialization (Ongoing)
 
 Depending on your interests, you might explore:
+
 - Multithreading and concurrency
 - Network programming
 - Game development with C++
@@ -610,6 +626,7 @@ Shows you what the compiler does behind the scenes with your code, especially us
 Learning C++ is a journey that will challenge you, but the rewards are substantial. The deep understanding of computer systems you'll gain, combined with the ability to write high-performance code, will serve you well throughout your programming career.
 
 As you embark on your C++ learning path, remember:
+
 - Start small and build incrementally
 - Practice consistently
 - Don't get discouraged by early complexity
@@ -621,4 +638,4 @@ Now go write some code, and welcome to the C++ community!
 
 ---
 
-*What aspects of C++ are you most excited to learn? Let me know in the comments below!*
+_What aspects of C++ are you most excited to learn? Let me know in the comments below!_

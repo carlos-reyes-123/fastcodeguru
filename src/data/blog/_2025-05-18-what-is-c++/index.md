@@ -45,13 +45,13 @@ As a developer who has spent countless hours wrangling with compilers, debugging
 
 To understand C++, we need to trace its lineage back to its ancestors. The family tree of C++ stretches back through several generations of programming languages:
 
-| Language | Year | Key Developer(s) | Key Contribution |
-|----------|------|------------------|------------------|
-| BCPL     | 1966 | Martin Richards  | Influenced B, introduced `//` comments |
-| B        | 1969 | Ken Thompson     | Simplified BCPL, used for early Unix |
-| C        | 1972 | Dennis Ritchie   | Added types, foundation for Unix |
-| C with Classes | 1979 | Bjarne Stroustrup | Added classes to C |
-| C++      | 1983 | Bjarne Stroustrup | Named "C++", added more OOP features |
+| Language       | Year | Key Developer(s)  | Key Contribution                       |
+| -------------- | ---- | ----------------- | -------------------------------------- |
+| BCPL           | 1966 | Martin Richards   | Influenced B, introduced `//` comments |
+| B              | 1969 | Ken Thompson      | Simplified BCPL, used for early Unix   |
+| C              | 1972 | Dennis Ritchie    | Added types, foundation for Unix       |
+| C with Classes | 1979 | Bjarne Stroustrup | Added classes to C                     |
+| C++            | 1983 | Bjarne Stroustrup | Named "C++", added more OOP features   |
 
 The story begins in the 1960s with BCPL (Basic Combined Programming Language), developed by Martin Richards at the University of Cambridge. BCPL influenced Ken Thompson's creation of B at Bell Labs, which was then refined by Dennis Ritchie into the C programming language we know today. C became the foundation of Unix and revolutionized systems programming.
 
@@ -122,6 +122,7 @@ This kind of polymorphic behavior, while commonplace today, was revolutionary fo
 When C++ was first developed, one of its primary design goals was compatibility with C. The intention was clear: make it easy for C programmers to transition to this new language. In fact, the early C++ compiler (Cfront) worked by translating C++ code to C.
 
 This compatibility design choice was strategic. It meant:
+
 1. C programmers could gradually adopt C++ features
 2. Existing C codebases could be incrementally converted
 3. C++ could leverage existing C libraries and tools
@@ -354,4 +355,4 @@ Whether you're building the next AAA game, high-frequency trading system, or ope
 
 ---
 
-*What's your experience with C++? Have you used it in production, and if so, in what context? Share your thoughts in the comments below!*
+_What's your experience with C++? Have you used it in production, and if so, in what context? Share your thoughts in the comments below!_

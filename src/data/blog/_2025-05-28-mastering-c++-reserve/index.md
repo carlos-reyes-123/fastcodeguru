@@ -92,17 +92,18 @@ for (const auto& player : players) {
 ```
 
 For hash containers, `reserve()` pre-sizes the underlying hash table to accommodate the specified number of elements without rehashing. This is crucial because rehashing involves:
+
 1. Allocating a new, larger hash table
 2. Rehashing every existing element
 3. Moving/copying all elements to new buckets
 4. Deallocating the old table
 
-| Container Type | What reserve() Does | Performance Impact |
-|----------------|--------------------|--------------------|
-| `std::vector` | Pre-allocates contiguous memory | Eliminates reallocations and copies |
-| `std::unordered_map` | Pre-sizes hash table buckets | Prevents rehashing operations |
-| `std::unordered_set` | Pre-sizes hash table buckets | Prevents rehashing operations |
-| `std::string` | Pre-allocates character buffer | Eliminates string reallocations |
+| Container Type       | What reserve() Does             | Performance Impact                  |
+| -------------------- | ------------------------------- | ----------------------------------- |
+| `std::vector`        | Pre-allocates contiguous memory | Eliminates reallocations and copies |
+| `std::unordered_map` | Pre-sizes hash table buckets    | Prevents rehashing operations       |
+| `std::unordered_set` | Pre-sizes hash table buckets    | Prevents rehashing operations       |
+| `std::string`        | Pre-allocates character buffer  | Eliminates string reallocations     |
 
 ### String Reservations: The Overlooked Win
 
@@ -129,6 +130,7 @@ std::string build_json_response(const std::vector<Record>& records) {
 Here's where most articles about `reserve()` stop, but we're just getting to the good part. The real performance magic happens when you combine `reserve()` with properly designed move constructors.
 
 Consider this scenario: you have a vector that needs to reallocate. The standard library has two choices:
+
 1. **Move** each element to the new location (fast)
 2. **Copy** each element to the new location (slow, but safe)
 
@@ -457,11 +459,11 @@ Modern compilers (GCC 9+, Clang 10+, MSVC 2019+) are getting better at optimizin
 
 Different standard library implementations have varying growth strategies:
 
-| Implementation | Vector Growth Factor | Default Hash Load Factor |
-|----------------|---------------------|---------------------------|
-| libstdc++ (GCC) | 2.0 | 1.0 |
-| libc++ (Clang) | 2.0 | 1.0 |
-| MSVC STL | 1.5 | 1.0 |
+| Implementation  | Vector Growth Factor | Default Hash Load Factor |
+| --------------- | -------------------- | ------------------------ |
+| libstdc++ (GCC) | 2.0                  | 1.0                      |
+| libc++ (Clang)  | 2.0                  | 1.0                      |
+| MSVC STL        | 1.5                  | 1.0                      |
 
 The different growth factors affect how often reallocations occur without reservation.
 
@@ -574,6 +576,7 @@ But for now, mastering `reserve()` remains one of the highest-impact optimizatio
 After years of chasing performance bottlenecks, I've learned that the biggest wins often come from the simplest techniques. `reserve()` isn't glamorousâ€”it doesn't involve clever algorithms or cutting-edge language features. But it represents something fundamental about high-performance programming: understanding your data and planning ahead.
 
 The next time you're writing performance-critical code, take a moment to think about your container growth patterns. Ask yourself:
+
 - Do I know roughly how much data I'll be storing?
 - Are my objects expensive to copy or move?
 - Am I triggering unnecessary reallocations?
@@ -584,4 +587,4 @@ The most successful performance optimizations aren't always the cleverest onesâ€
 
 ---
 
-*Have you discovered interesting patterns or gotchas with `reserve()` in your own code? I'd love to hear about them in the comments below. Performance optimization is always more interesting when we can learn from each other's war stories.*
+_Have you discovered interesting patterns or gotchas with `reserve()` in your own code? I'd love to hear about them in the comments below. Performance optimization is always more interesting when we can learn from each other's war stories._

@@ -134,6 +134,7 @@ int main() {
 ```
 
 Modules address many issues with the traditional header system:
+
 - Faster compilation times
 - No macro pollution
 - Explicit control over what's exported
@@ -242,13 +243,13 @@ In a financial trading system I worked on, using `std::span` for array operation
 
 Beyond specific features, here are some habits I've developed for bug-free C++ code:
 
-| Habit | Description | Benefit |
-|-------|-------------|---------|
-| Always initialize | Use constructors, member initializer lists, or aggregate initialization | Eliminates undefined behavior from uninitialized values |
-| Use structured bindings | `auto [iter, success] = map.insert(...)` | Clearer code, can't forget to check success values |
-| Leverage the type system | Make invalid states unrepresentable | Compile-time safety |
-| Use RAII universally | Resources managed by object lifetimes | No leaks, even with exceptions |
-| Write unit tests | Especially for edge cases | Catches bugs before they ship |
+| Habit                    | Description                                                             | Benefit                                                 |
+| ------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------- |
+| Always initialize        | Use constructors, member initializer lists, or aggregate initialization | Eliminates undefined behavior from uninitialized values |
+| Use structured bindings  | `auto [iter, success] = map.insert(...)`                                | Clearer code, can't forget to check success values      |
+| Leverage the type system | Make invalid states unrepresentable                                     | Compile-time safety                                     |
+| Use RAII universally     | Resources managed by object lifetimes                                   | No leaks, even with exceptions                          |
+| Write unit tests         | Especially for edge cases                                               | Catches bugs before they ship                           |
 
 ## High-Performance Programming
 
@@ -402,14 +403,14 @@ This feature allows clean, efficient multi-dimensional array operations without 
 
 Here's a quick reference table of my go-to performance best practices:
 
-| Practice | Example | Benefit |
-|----------|---------|---------|
-| Avoid unnecessary allocations | Use `reserve()` for vectors | Reduces memory allocations |
-| Move semantics | `auto result = std::move(expensive_object)` | Avoids deep copies |
-| Return value optimization | Return objects directly, not pointers | Compiler can optimize better |
-| Use `std::string_view` for string parameters | `void process(std::string_view s)` | Avoids string copies |
-| Consider compiler optimizations | `-O3`, profile-guided optimization | Tailors code to specific use cases |
-| Use standard algorithms | `std::transform` instead of manual loops | Often faster, clearer intent |
+| Practice                                     | Example                                     | Benefit                            |
+| -------------------------------------------- | ------------------------------------------- | ---------------------------------- |
+| Avoid unnecessary allocations                | Use `reserve()` for vectors                 | Reduces memory allocations         |
+| Move semantics                               | `auto result = std::move(expensive_object)` | Avoids deep copies                 |
+| Return value optimization                    | Return objects directly, not pointers       | Compiler can optimize better       |
+| Use `std::string_view` for string parameters | `void process(std::string_view s)`          | Avoids string copies               |
+| Consider compiler optimizations              | `-O3`, profile-guided optimization          | Tailors code to specific use cases |
+| Use standard algorithms                      | `std::transform` instead of manual loops    | Often faster, clearer intent       |
 
 ## Real-World Examples
 
@@ -658,13 +659,13 @@ This thread pool implementation leverages RAII, move semantics, and other modern
 
 As with all new language features, compiler support for C++23 varies. Here's a quick overview as of early 2025:
 
-| Feature | GCC | Clang | MSVC |
-|---------|-----|-------|------|
-| `std::expected` | ✅ 12.1+ | ✅ 15+ | ✅ 19.34+ |
-| `std::format` | ✅ 11+ | ✅ 14+ | ✅ 19.29+ |
-| `std::mdspan` | ✅ 12+ | ✅ 15+ | ✅ 19.35+ |
-| Modules | ⚠️ Partial | ⚠️ Partial | ✅ 19.31+ |
-| String contains/starts_with/ends_with | ✅ 11+ | ✅ 13+ | ✅ 19.26+ |
+| Feature                               | GCC        | Clang      | MSVC      |
+| ------------------------------------- | ---------- | ---------- | --------- |
+| `std::expected`                       | ✅ 12.1+   | ✅ 15+     | ✅ 19.34+ |
+| `std::format`                         | ✅ 11+     | ✅ 14+     | ✅ 19.29+ |
+| `std::mdspan`                         | ✅ 12+     | ✅ 15+     | ✅ 19.35+ |
+| Modules                               | ⚠️ Partial | ⚠️ Partial | ✅ 19.31+ |
+| String contains/starts_with/ends_with | ✅ 11+     | ✅ 13+     | ✅ 19.26+ |
 
 > ⚠️ **Portability Tip:** When working on cross-platform projects, I maintain a compatibility layer that gracefully degrades when newer features aren't available. For example, I'll define my own `expected` implementation if the standard library doesn't provide one.
 

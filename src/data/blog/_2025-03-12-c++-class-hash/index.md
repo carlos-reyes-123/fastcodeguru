@@ -41,10 +41,10 @@ tags        = [
 
 I recently ran into a deceptively simple problem while building a high-performance hash table for my in-memory game-state cache: my custom `Entity` class couldn’t be used as a key in `std::unordered_map` because there was no `std::hash<Entity>` defined. It struck me that this “missing class hash” issue is far more common than people realize—and worth a deeper dive. In this article I’ll explain:
 
-* **Why** the C++ Standard Library can’t magically provide `std::hash<T>` for every user‐defined type
-* **How** to write a concise, efficient, and exception-safe `std::hash` specialization using C++23 fold expressions
-* **When** and **where** you might run into portability or compiler‐support caveats
-* **Alternatives** and **gotchas** (including reflection proposals and Boost.PFR)
+- **Why** the C++ Standard Library can’t magically provide `std::hash<T>` for every user‐defined type
+- **How** to write a concise, efficient, and exception-safe `std::hash` specialization using C++23 fold expressions
+- **When** and **where** you might run into portability or compiler‐support caveats
+- **Alternatives** and **gotchas** (including reflection proposals and Boost.PFR)
 
 > 💡 **Developer Anecdote**
 > On one project I needed to key thousands of “order” objects (finance domain) by a combination of `userId`, `instrument`, and `timestamp`. Copying the fields into a tuple and hashing that felt inelegant—and surprisingly slow in profiling runs. The solution below gave me both clarity and speed.
@@ -154,10 +154,10 @@ namespace std {
 
 ### Why This Is Efficient
 
-* **Zero heap allocs.** All hashing of members happens inline with `std::hash<T>`, which for containers like `std::vector` already caches internal state.
-* **Compile-time unrolling.** The fold expression `(…, …)` expands to a sequence of `hash_combine` calls—no runtime recursion or allocation.
-* **Bit avalanche.** The magic constant `0x9e3779b97f4a7c15ULL` (from Boost) ensures small changes in input “avalanche” into large hash‐value changes.
-* **`noexcept`.** Declaring everything `noexcept` lets containers like `std::unordered_map` make stronger compile‐time assumptions and optimize memory layouts.
+- **Zero heap allocs.** All hashing of members happens inline with `std::hash<T>`, which for containers like `std::vector` already caches internal state.
+- **Compile-time unrolling.** The fold expression `(…, …)` expands to a sequence of `hash_combine` calls—no runtime recursion or allocation.
+- **Bit avalanche.** The magic constant `0x9e3779b97f4a7c15ULL` (from Boost) ensures small changes in input “avalanche” into large hash‐value changes.
+- **`noexcept`.** Declaring everything `noexcept` lets containers like `std::unordered_map` make stronger compile‐time assumptions and optimize memory layouts.
 
 > 💡 **Performance Tip**
 > Profile after implementing! For very large POD aggregates, a single `memcpy`-based hash (e.g., `CityHash`) can be faster—but may sacrifice portability and security against adversarial inputs.
@@ -201,13 +201,14 @@ struct MyRecord {
 
 ## Caveats & Portability Concerns
 
-1. **`std::hash` Variation.** The standard does *not* guarantee `std::hash<string>` or `vector<T>` to be stable across library implementations. If you need persistent hashes (e.g., on-disk caches), you may want a custom byte-wise or cryptographic hash.
+1. **`std::hash` Variation.** The standard does _not_ guarantee `std::hash<string>` or `vector<T>` to be stable across library implementations. If you need persistent hashes (e.g., on-disk caches), you may want a custom byte-wise or cryptographic hash.
 2. **Endian & Padding.** We avoid raw memory hashing, so endianness and struct padding are non-issues here. But if you switch to a byte-wise approach, be mindful of platform differences.
 3. **Compiler Support.**
 
-   * Fold expressions require C++17 or later.
-   * `if constexpr` uses or `noexcept(...)` computations are C++20+.
-   * For older compilers, you can write recursive variadic templates instead of fold expressions.
+   - Fold expressions require C++17 or later.
+   - `if constexpr` uses or `noexcept(...)` computations are C++20+.
+   - For older compilers, you can write recursive variadic templates instead of fold expressions.
+
 4. **Adversarial Attacks.** Standard library hashes are not cryptographically secure. Don’t use them for untrusted input in security-critical contexts.
 
 ---
@@ -236,7 +237,7 @@ namespace std {
 }
 ```
 
-> ⚠️ **Note**: Boost.PFR only covers *aggregate-initializable* types—no private members, no base classes.
+> ⚠️ **Note**: Boost.PFR only covers _aggregate-initializable_ types—no private members, no base classes.
 
 ---
 

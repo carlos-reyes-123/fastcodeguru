@@ -234,11 +234,11 @@ The finance team at a firm where my friend works has been eagerly awaiting these
 
 While algorithm idioms make code more expressive, performance is still critical for many applications. Here's a comparison of different approaches:
 
-| Idiom | Pros | Cons | Best For |
-|-------|------|------|----------|
-| Manual loops | Fine-grained control | Verbose, error-prone | Performance-critical inner loops |
-| Classic algorithms | Type-safe, optimized | Often requires boilerplate | General-purpose code |
-| Ranges pipelines | Composable, readable | May create temporaries | Business logic, data processing |
+| Idiom              | Pros                 | Cons                       | Best For                         |
+| ------------------ | -------------------- | -------------------------- | -------------------------------- |
+| Manual loops       | Fine-grained control | Verbose, error-prone       | Performance-critical inner loops |
+| Classic algorithms | Type-safe, optimized | Often requires boilerplate | General-purpose code             |
+| Ranges pipelines   | Composable, readable | May create temporaries     | Business logic, data processing  |
 
 My own benchmarks on a recent project showed:
 
@@ -336,13 +336,13 @@ As with any newer standard features, compiler support varies:
 
 Here's a compatibility table for key features:
 
-| Feature | GCC (13+) | Clang (16+) | MSVC (17.5+) |
-|---------|-----------|-------------|--------------|
-| Basic Ranges | ✅ | ✅ | ✅ |
-| `std::ranges::to` | ✅ | ✅ | ✅ |
-| `std::views::zip` | ✅ | ✅ | ✅ |
-| `std::views::adjacent` | ✅ | ✅ | ⚠️ Partial |
-| `fold_left/fold_right` | ✅ | ⚠️ Partial | ⚠️ Partial |
+| Feature                | GCC (13+) | Clang (16+) | MSVC (17.5+) |
+| ---------------------- | --------- | ----------- | ------------ |
+| Basic Ranges           | ✅        | ✅          | ✅           |
+| `std::ranges::to`      | ✅        | ✅          | ✅           |
+| `std::views::zip`      | ✅        | ✅          | ✅           |
+| `std::views::adjacent` | ✅        | ✅          | ⚠️ Partial   |
+| `fold_left/fold_right` | ✅        | ⚠️ Partial  | ⚠️ Partial   |
 
 > 📌 **Note:** Always check the latest compiler documentation for up-to-date support information.
 

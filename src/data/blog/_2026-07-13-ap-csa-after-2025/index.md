@@ -39,11 +39,11 @@ tags        = [
 
 # AP Computer Science A After 2025: The Ideas That Matter and the Traps That Don’t
 
-Open a 2024 review book to the table of contents. There is still a unit called Inheritance. There is still a chapter that asks you to *write* a recursive method from scratch. If that is what you are drilling this semester, you are studying a course College Board already replaced.
+Open a 2024 review book to the table of contents. There is still a unit called Inheritance. There is still a chapter that asks you to _write_ a recursive method from scratch. If that is what you are drilling this semester, you are studying a course College Board already replaced.
 
 The course is **AP Computer Science A**. Not “AP CS 1.” Not “Java AP.” The document that governs it is the [Course and Exam Description effective Fall 2025](https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf). It still governs the class. Ten units became four. `extends` left. `super` left. Polymorphism left. Writing recursive methods left with them.
 
-What walked in: data sets, text files through `File` and `Scanner`, and *tracing* recursion — including recursive search and merge sort. The exam is digital, in Bluebook. Forty-two four-choice multiple-choice questions in 90 minutes (55%), then four free-response questions in 90 minutes (45%).
+What walked in: data sets, text files through `File` and `Scanner`, and _tracing_ recursion — including recursive search and merge sort. The exam is digital, in Bluebook. Forty-two four-choice multiple-choice questions in 90 minutes (55%), then four free-response questions in 90 minutes (45%).
 
 First job, before any algorithm: throw out prep that still drills subclass design or “write a recursive method.” Keep the [Java Quick Reference](https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-java-quick-reference.pdf) open. It now includes `String.split`, `Integer.parseInt`, `Double.parseDouble`, `File`, and `Scanner`. If a method is not on that sheet, do not build your answer around remembering it.
 
@@ -53,23 +53,23 @@ CSA, as it is actually tested, rewards tracing and small, correct algorithms on 
 
 College Board’s multiple-choice weights are ranges, not promises. Treat them as a budget for your hours.
 
-| Unit | Name | MCQ weight | What it actually feeds |
-| --- | --- | --- | --- |
-| 1 | Using Objects and Methods | 15–25% | Every question that touches a `String`, `Math`, a constructor call, or a return type. FRQ 1 Part B lives here. |
-| 2 | Selection and Iteration | 25–35% | Every `if`/`else if` chain, every loop bound, every accumulator. FRQ 1 Part A is this with objects mixed in. |
-| 3 | Class Creation | 10–18% | FRQ 2, whole. One class. Private fields. A real constructor. |
-| 4 | Data Collections | 30–40% | FRQ 3 (`ArrayList`) and FRQ 4 (2D array), plus the search/sort/file/recursion MCQs. This is the center of gravity. |
+| Unit | Name                      | MCQ weight | What it actually feeds                                                                                             |
+| ---- | ------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| 1    | Using Objects and Methods | 15–25%     | Every question that touches a `String`, `Math`, a constructor call, or a return type. FRQ 1 Part B lives here.     |
+| 2    | Selection and Iteration   | 25–35%     | Every `if`/`else if` chain, every loop bound, every accumulator. FRQ 1 Part A is this with objects mixed in.       |
+| 3    | Class Creation            | 10–18%     | FRQ 2, whole. One class. Private fields. A real constructor.                                                       |
+| 4    | Data Collections          | 30–40%     | FRQ 3 (`ArrayList`) and FRQ 4 (2D array), plus the search/sort/file/recursion MCQs. This is the center of gravity. |
 
 The free-response side is not a mystery either. College Board publishes the four families:
 
 1. **Methods and Control Structures** (7 points). You write two methods, or one constructor and one method, of a class they already described. Part A is iteration and selection, plus calls to methods of that class. Part B leans on `String`.
-2. **Class Design** (7 points). You write a complete class from a scenario and a table of calls. Header, private instance variables, constructor, required method. They may hand you a *second* class as a type you use — composition, not `extends`.
+2. **Class Design** (7 points). You write a complete class from a scenario and a table of calls. Header, private instance variables, constructor, required method. They may hand you a _second_ class as a type you use — composition, not `extends`.
 3. **Data Analysis with `ArrayList`** (5 points). One method. Traverse, accumulate, maybe insert or remove.
 4. **2D Array** (6 points). One method. Rows, columns, a nested loop that does a real job.
 
 Ninety minutes, 25 FRQ points. A blank part is a zero. A wrong but earnest loop can still pick up the “declares the right local variables” crumb. Write something for every part.
 
-> **Pro tip:** Put the Quick Reference on the desk for *every* practice problem, MCQ included. The exam gives it to you in Bluebook. Practicing without it trains a skill you will not need, and it hides the new methods (`split`, `parseInt`, `Scanner`) until they surprise you.
+> **Pro tip:** Put the Quick Reference on the desk for _every_ practice problem, MCQ included. The exam gives it to you in Bluebook. Practicing without it trains a skill you will not need, and it hides the new methods (`split`, `parseInt`, `Scanner`) until they surprise you.
 
 ## Discard this. Keep that.
 
@@ -96,7 +96,7 @@ Past paper FRQs are still useful for loops, strings, class design, arrays, and `
 
 Unit 1 is not the easy 15%. It is the language the other 85% is written in. If integer division still surprises you, FRQ 1 Part B will too.
 
-**Primitives vs references.** `int`, `double`, `boolean` store the value. A `String` variable, and every other object variable, stores a *reference*. Two references can point at the same object. `null` means “this variable currently points at nothing.” Calling a method on `null` is `NullPointerException`, not a cute “nothing happened.”
+**Primitives vs references.** `int`, `double`, `boolean` store the value. A `String` variable, and every other object variable, stores a _reference_. Two references can point at the same object. `null` means “this variable currently points at nothing.” Calling a method on `null` is `NullPointerException`, not a cute “nothing happened.”
 
 **Integer division and casting toward zero.** `7 / 2` is `3`. Not `3.5`. Java truncates toward zero, so `(int) 3.9` is `3` and `(int) -3.9` is `-3`, not `-4`. The placement of the cast changes the answer:
 
@@ -109,7 +109,7 @@ Students who learned Python first lose points here for weeks.
 
 **Objects are created with `new`.** `new Rectangle(3, 4)` actually builds the object. `Rectangle r;` only names a box that can hold a reference. Until you assign, that box is empty (or, for a local variable, illegal to read).
 
-**`String` methods, end-exclusive `substring`.** Index 0 is the first character. `substring(from, to)` includes `from` and *excludes* `to`. `"HELLO".substring(1, 4)` is `"ELL"`. The one-argument form `substring(from)` goes to the end. `indexOf` returns `-1` when the piece is missing — test for `-1`, do not assume a hit.
+**`String` methods, end-exclusive `substring`.** Index 0 is the first character. `substring(from, to)` includes `from` and _excludes_ `to`. `"HELLO".substring(1, 4)` is `"ELL"`. The one-argument form `substring(from)` goes to the end. `indexOf` returns `-1` when the piece is missing — test for `-1`, do not assume a hit.
 
 **`equals`, not `==`.** `==` on objects asks “same object in memory?” `equals` on `String` asks “same characters?” The exam will punish `==` on strings. `compareTo` is the ordering tool: negative, zero, or positive. You rarely need the exact number, only the sign.
 
@@ -261,7 +261,7 @@ What to notice.
 
 `static` data is shared. `cardsIssued` ticks once per successful `new`. Instance methods may read static data. A static method may not touch `owner` or `tickets` without an object in hand. `getCardsIssued` is static because it answers a question about the class, not about Rin.
 
-Accessors return the field. They are not `void`. Mutators change state; they often *are* `void`. `play` returns `boolean` because the caller needs to know whether the game started. That return type is part of the design, not decoration.
+Accessors return the field. They are not `void`. Mutators change state; they often _are_ `void`. `play` returns `boolean` because the caller needs to know whether the game started. That return type is part of the design, not decoration.
 
 If FRQ 2 hands you a second class — say `Prize` — you store a `Prize` field or accept a `Prize` parameter. You do not subclass it. Has-a, not is-a.
 
@@ -280,7 +280,7 @@ for (int n : nums) {
 }
 ```
 
-The enhanced-for variable is a copy of the element. You can *read*. You cannot replace the slot. (If the element is an object, you can call mutators on that object — you still cannot put a *different* object in the array through the loop variable.)
+The enhanced-for variable is a copy of the element. You can _read_. You cannot replace the slot. (If the element is an object, you can call mutators on that object — you still cannot put a _different_ object in the array through the loop variable.)
 
 ### `ArrayList`: objects only
 
@@ -349,7 +349,7 @@ The forward loop prints `2 [4, 7]`. Trace it. Index 0 holds `2`, even, remove. T
 
 ### 2D arrays — FRQ 4
 
-`int[][] grid` is an array of rows. `grid.length` is the number of rows. `grid[0].length` is the number of columns *if the array is rectangular*, which the exam’s usually are. Prefer `grid[r].length` in the inner bound anyway. It still works for a ragged array and it makes the row you are in the source of truth.
+`int[][] grid` is an array of rows. `grid.length` is the number of rows. `grid[0].length` is the number of columns _if the array is rectangular_, which the exam’s usually are. Prefer `grid[r].length` in the inner bound anyway. It still works for a ragged array and it makes the row you are in the source of truth.
 
 Row-major walk, the default:
 
@@ -369,7 +369,7 @@ Linear search: start at one end, compare each element, stop on a hit or when you
 
 Binary search: data **must be sorted**. Look at the middle, throw away half. The CED says you determine the result of each iteration. It also says the algorithm can be written iteratively or recursively — and writing recursive code is outside the scope of the course. So: they show you the code, you trace it. If the target is missing, you keep going until the window is empty. Students undercount that last failing call.
 
-Selection sort: repeatedly find the min (or max) of the unsorted tail, swap it into place. After $k$ passes, $k$ elements are in their *final* positions.
+Selection sort: repeatedly find the min (or max) of the unsorted tail, swap it into place. After $k$ passes, $k$ elements are in their _final_ positions.
 
 Insertion sort: take the next unsorted element, shift the sorted head right until the hole is the right place, drop it in. After $k$ passes, $k + 1$ elements are sorted relative to each other, but not necessarily finally placed.
 
@@ -454,13 +454,13 @@ public static int countA(String s) {
 
 `countA("area")`:
 
-| Call | What it does | Returns |
-| --- | --- | --- |
-| `countA("area")` | first char `"a"` | `1 + countA("rea")` |
-| `countA("rea")` | `"r"` is not `"a"` | `countA("ea")` |
-| `countA("ea")` | `"e"` is not `"a"` | `countA("a")` |
-| `countA("a")` | `"a"` | `1 + countA("")` |
-| `countA("")` | base case | `0` |
+| Call             | What it does       | Returns             |
+| ---------------- | ------------------ | ------------------- |
+| `countA("area")` | first char `"a"`   | `1 + countA("rea")` |
+| `countA("rea")`  | `"r"` is not `"a"` | `countA("ea")`      |
+| `countA("ea")`   | `"e"` is not `"a"` | `countA("a")`       |
+| `countA("a")`    | `"a"`              | `1 + countA("")`    |
+| `countA("")`     | base case          | `0`                 |
 
 Substitute upward: `1 + 0` is `1`, then `1`, then `1`, then `1 + 1` is `2`. Two `"a"`s. If you try to see the whole tree at once, you will drop a call. Write the table.
 
@@ -497,8 +497,8 @@ Not a vibe. A list.
 1. Download the Fall 2025 CED and the 2026 Java Quick Reference. Print the Quick Reference or keep it on a second screen. Use it until looking at it is boring.
 2. Audit your materials. If a chapter wants `extends` or “write a recursive method,” skip it for exam prep. If a chapter skips `File`/`Scanner`, `split`, and `parseInt`, that chapter is incomplete.
 3. Type, do not only read. One FRQ 2 class from a past question that is still in scope. One `ArrayList` method that removes under a condition, looping backward. One 2D nested loop that computes something you can check by hand.
-4. Trace one recursive method on paper with a call table. Trace one binary search that *fails* to find the target. Trace one merge sort on a four-element array through split and merge.
+4. Trace one recursive method on paper with a call table. Trace one binary search that _fails_ to find the target. Trace one merge sort on a four-element array through split and merge.
 5. Sit for 45 minutes in Bluebook-like conditions: typed Java, Quick Reference only, no autocomplete. One FRQ family. Write something for every part.
-6. If you use a model, use it like a tutor, not a ghostwriter. Attempt first. Ask it to explain the *problem*. Write the code yourself. Then have it grill *your* code. Submitting output you cannot explain is cheating, and it leaves you unable to pass a Bluebook exam that will not run ChatGPT for you.
+6. If you use a model, use it like a tutor, not a ghostwriter. Attempt first. Ask it to explain the _problem_. Write the code yourself. Then have it grill _your_ code. Submitting output you cannot explain is cheating, and it leaves you unable to pass a Bluebook exam that will not run ChatGPT for you.
 
 The ideas that matter are small: references versus values, a constructor that is a constructor, a loop that does not skip, a file loop that does not swallow a newline, a recursive return you substitute upward. The traps that do not matter are the ones an old book is still proud of. Inheritance was a lot of ceremony for an intro exam. You have collections to walk.

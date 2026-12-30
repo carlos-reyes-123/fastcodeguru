@@ -50,11 +50,13 @@ Before diving into specific configurations, let's establish what we're optimizin
 Here are my recommended starting configurations:
 
 **Debug Configuration:**
+
 ```bash
 g++ -std=c++23 -Og -march=native -ggdb -fsanitize=address,undefined -pthread -Wall -Wextra -Wpedantic
 ```
 
 **Release Configuration:**
+
 ```bash
 g++ -std=c++23 -O3 -march=native -pthread -Wall -Wextra -Wpedantic -flto -DNDEBUG
 ```
@@ -70,12 +72,14 @@ The choice between `-std=c++23` and `-std=gnu++23` is more significant than many
 A colleague working on embedded automotive systems learned this the hard way when their codebase, built with `-std=gnu++23`, failed to compile with Green Hills compiler for their safety-critical ECU. The GNU extensions they'd inadvertently used weren't available, forcing a costly refactoring just weeks before a production deadline.
 
 **GNU Extensions You'll Miss:**
+
 - Variable-length arrays (VLAs)
 - Statement expressions
 - typeof keyword
 - Binary constants (0b prefix)
 
 **Why Standard C++23 is Better:**
+
 - Guaranteed portability to MSVC, Clang, and other compilers
 - Forces you to write more portable code
 - Many GNU extensions have standard equivalents in modern C++
@@ -87,6 +91,7 @@ A colleague working on embedded automotive systems learned this the hard way whe
 Most developers know about `-O0` (no optimization) and `-O2` (standard optimization), but `-Og` is the secret weapon for debug builds. Introduced in GCC 4.8, it provides optimizations that don't interfere with debugging while still making your code run at reasonable speeds.
 
 Here's what `-Og` gives you:
+
 - Function inlining for very small functions
 - Dead code elimination
 - Basic control flow optimizations
@@ -94,12 +99,12 @@ Here's what `-Og` gives you:
 
 Compare this to `-O0`, which produces such slow code that interactive debugging becomes painful, especially in template-heavy codebases. I once worked on a real-time graphics engine where `-O0` builds ran at 2 FPS, making it impossible to debug rendering issues. Switching to `-Og` got us to 30 FPS while maintaining full debugging capability.
 
-| Optimization Level | Debug Info Quality | Runtime Speed | Use Case |
-|-------------------|-------------------|---------------|----------|
-| `-O0` | Excellent | Very Slow | Simple programs only |
-| `-Og` | Excellent | Moderate | **Recommended for debug** |
-| `-O1` | Good | Fast | Light debugging |
-| `-O2` | Poor | Very Fast | Release builds |
+| Optimization Level | Debug Info Quality | Runtime Speed | Use Case                  |
+| ------------------ | ------------------ | ------------- | ------------------------- |
+| `-O0`              | Excellent          | Very Slow     | Simple programs only      |
+| `-Og`              | Excellent          | Moderate      | **Recommended for debug** |
+| `-O1`              | Good               | Fast          | Light debugging           |
+| `-O2`              | Poor               | Very Fast     | Release builds            |
 
 ### Architecture Optimization: `-march=native`
 
@@ -112,6 +117,7 @@ A team I know working on cryptocurrency mining software saw a 40% performance im
 
 **The Portability Trade-off:**
 The binary produced with `-march=native` will only run on CPUs with the same or better feature set. For distributed software, consider:
+
 - `-march=x86-64-v2` (SSE4.2, SSSE3) for broad compatibility
 - `-march=x86-64-v3` (AVX2, FMA) for modern systems
 - `-march=native` for development and server deployment
@@ -119,6 +125,7 @@ The binary produced with `-march=native` will only run on CPUs with the same or 
 ### Debug Information: `-ggdb`
 
 While `-g` produces standard DWARF debug information, `-ggdb` generates GDB-specific extensions that make debugging significantly more pleasant. These extensions include:
+
 - Better support for C++ templates and namespaces
 - Enhanced macro information
 - Improved variable location tracking
@@ -134,6 +141,7 @@ The size overhead is minimal in debug builds, and the debugging experience impro
 AddressSanitizer (ASan) and UndefinedBehaviorSanitizer (UBSan) are probably the most powerful debugging tools in the modern C++ developer's arsenal. They catch bugs that traditional debugging often misses.
 
 **AddressSanitizer catches:**
+
 - Buffer overflows and underflows
 - Use-after-free errors
 - Double-free errors
@@ -141,6 +149,7 @@ AddressSanitizer (ASan) and UndefinedBehaviorSanitizer (UBSan) are probably the 
 - Stack overflow detection
 
 **UndefinedBehaviorSanitizer catches:**
+
 - Integer overflow
 - Null pointer dereferences
 - Signed integer shift by invalid amounts
@@ -170,6 +179,7 @@ The `-pthread` flag is almost always necessary in modern C++ development, even i
 3. **Compiler Implementation Details:** Some compiler optimizations and runtime features expect threading support to be available.
 
 The flag does more than just link the pthread library—it also:
+
 - Defines `_REENTRANT` and other threading-related macros
 - Enables thread-safe exception handling
 - Configures thread-local storage correctly
@@ -186,18 +196,21 @@ I once debugged a mysterious crash in a financial modeling application that only
 These warning flags form a progressive hierarchy of code quality enforcement:
 
 **`-Wall`** enables the most important warnings:
+
 - Unused variables
 - Uninitialized variables
 - Missing return statements
 - Format string errors
 
 **`-Wextra`** adds additional useful warnings:
+
 - Missing field initializers
 - Comparison between signed and unsigned
 - Unused parameters
 - Empty body in if/for/while statements
 
 **`-Wpedantic`** enforces strict ISO C++ compliance:
+
 - GNU extensions usage
 - Non-standard syntax
 - Implementation-defined behavior
@@ -209,12 +222,14 @@ Consider treating warnings as errors in your build system with `-Werror`, but be
 ### Optimization: `-O3` - Maximum Performance
 
 For release builds, `-O3` is typically the sweet spot. It enables all `-O2` optimizations plus:
+
 - Function inlining for larger functions
 - More aggressive loop optimizations
 - Vectorization improvements
 - Inter-procedural optimizations
 
 **When NOT to Use `-O3`:**
+
 - Code size is more important than speed (embedded systems)
 - Compilation time is critical
 - You've encountered optimizer bugs (rare but happens)
@@ -230,6 +245,7 @@ Many developers see `-Ofast` and think "faster is better," but this flag can bre
 A quantitative finance team I worked with learned this lesson when `-Ofast` caused their risk calculations to produce slightly different results compared to their verified `-O3` builds. In finance, even tiny differences in calculations can mean millions of dollars in trading losses.
 
 **Use `-Ofast` only when:**
+
 - You've thoroughly tested the results
 - Floating-point precision isn't critical
 - You understand the trade-offs
@@ -244,17 +260,20 @@ Link-Time Optimization (LTO) performs optimizations across translation units, so
 - Improved register allocation
 
 **LTO Trade-offs:**
+
 - Significantly longer link times
 - Higher memory usage during linking
 - Some debugging information may be lost
 - Potential for optimizer bugs
 
 **When to Use LTO:**
+
 - Production releases where performance matters most
 - After thoroughly testing without LTO
 - When you have the build infrastructure to handle longer link times
 
 Add `-flto` to both compile and link commands:
+
 ```bash
 # Compile
 g++ -std=c++23 -O3 -march=native -flto -c source.cpp
@@ -331,13 +350,13 @@ PGO can provide 10-30% performance improvements in CPU-bound applications by opt
 
 Different flags have different minimum GCC version requirements:
 
-| Flag | Minimum GCC Version | Notes |
-|------|-------------------|-------|
-| `-std=c++23` | GCC 11 | Partial support, GCC 13+ recommended |
-| `-Og` | GCC 4.8 | Stable since GCC 5 |
-| `-fsanitize=address` | GCC 4.8 | Mature since GCC 6 |
-| `-fsanitize=undefined` | GCC 4.9 | Full support in GCC 7+ |
-| `-flto` | GCC 4.5 | Significantly improved in GCC 9+ |
+| Flag                   | Minimum GCC Version | Notes                                |
+| ---------------------- | ------------------- | ------------------------------------ |
+| `-std=c++23`           | GCC 11              | Partial support, GCC 13+ recommended |
+| `-Og`                  | GCC 4.8             | Stable since GCC 5                   |
+| `-fsanitize=address`   | GCC 4.8             | Mature since GCC 6                   |
+| `-fsanitize=undefined` | GCC 4.9             | Full support in GCC 7+               |
+| `-flto`                | GCC 4.5             | Significantly improved in GCC 9+     |
 
 ### Cross-Compiler Compatibility
 
@@ -345,12 +364,14 @@ If you need to support multiple compilers, here's a compatibility matrix:
 
 **Clang Equivalents:**
 Most flags work identically with Clang++, with these exceptions:
+
 - Use `-fsanitize=memory` instead of AddressSanitizer for some use cases
 - `-march=native` may detect different features
 - Some warning flags have Clang-specific equivalents
 
 **MSVC Considerations:**
 When porting to MSVC, you'll need different flags:
+
 - `/std:c++23` instead of `-std=c++23`
 - `/O2` instead of `-O3`
 - `/Wall` is too verbose; use `/W3` or `/W4`
@@ -469,4 +490,4 @@ Your compiler is your first collaborator in writing great code. Treat it well, a
 
 ---
 
-*Have questions about specific flags or want to share your own g++ configurations? I'd love to hear from you. The best practices in this space evolve constantly, and learning from each other's experiences makes us all better developers.*
+_Have questions about specific flags or want to share your own g++ configurations? I'd love to hear from you. The best practices in this space evolve constantly, and learning from each other's experiences makes us all better developers._

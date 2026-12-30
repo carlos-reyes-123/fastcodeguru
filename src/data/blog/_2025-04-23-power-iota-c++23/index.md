@@ -31,7 +31,6 @@ tags        = [
 ]
 +++
 
-
 ![C++ Iota Function](./power-iota-c++23.png "C++ Iota Function")
 
 ## Table of Contents
@@ -71,22 +70,22 @@ int main() {
 
 ### When to Use
 
-* **Initialization** of plain containers with arithmetic sequences.
-* **Avoiding manual loops** when readability matters.
-* **Compile-time computations** (in C++20), e.g. filling `std::array` in a `constexpr` context.
+- **Initialization** of plain containers with arithmetic sequences.
+- **Avoiding manual loops** when readability matters.
+- **Compile-time computations** (in C++20), e.g. filling `std::array` in a `constexpr` context.
 
 <aside>⚠️ <b>Gotcha:</b> `std::iota` requires `++value` to be valid. If `T` is a user-defined type, ensure it implements pre-increment and copy/assignment semantics.</aside>
 
-| Feature     | Header      | Since | Comments                        |
-| ----------- | ----------- | ----- | ------------------------------- |
-| `std::iota` | `<numeric>` | C++11 | O(N) assignments[^1] |
-| `constexpr` | —           | C++20 | Enables compile-time use        |
+| Feature     | Header      | Since | Comments                 |
+| ----------- | ----------- | ----- | ------------------------ |
+| `std::iota` | `<numeric>` | C++11 | O(N) assignments[^1]     |
+| `constexpr` | —           | C++20 | Enables compile-time use |
 
 ---
 
 ## The Ranges Algorithm: `std::ranges::iota` (C++23)
 
-C++23 standardized a **ranges** variant of iota, unifying the algorithm into the ranges framework. Defined in `<numeric>` (and in namespace `std::ranges`), its function object `std::ranges::iota` fills a *range* (iterator+sentinel or an output range) and returns both the end iterator and the last assigned value[^2]. Its primary overload is:
+C++23 standardized a **ranges** variant of iota, unifying the algorithm into the ranges framework. Defined in `<numeric>` (and in namespace `std::ranges`), its function object `std::ranges::iota` fills a _range_ (iterator+sentinel or an output range) and returns both the end iterator and the last assigned value[^2]. Its primary overload is:
 
 ```cpp
 namespace std::ranges {
@@ -276,14 +275,15 @@ This let me index into `pwm[angle]` at runtime for instant lookup—no math per 
 
 ## Tips for Smooth Sailing
 
-* **Type Matching in `views::iota(start, bound)`:** Both `start` and `bound` must be *comparable* and share a common type. Mismatched types (e.g., `int` vs `size_t`) lead to compile-time errors[^5].
-* **Avoid Overflow:** If your sequence can approach the maximum of its type, take care to bound it or use a wider integer.
-* **Choose the Right Tool:**
+- **Type Matching in `views::iota(start, bound)`:** Both `start` and `bound` must be _comparable_ and share a common type. Mismatched types (e.g., `int` vs `size_t`) lead to compile-time errors[^5].
+- **Avoid Overflow:** If your sequence can approach the maximum of its type, take care to bound it or use a wider integer.
+- **Choose the Right Tool:**
 
-  * Use **`std::iota`** when you want to fill an existing container and you’re on C++11+.
-  * Use **`std::ranges::iota`** to work directly with ranges and capture return metadata in C++23+.
-  * Use **`std::views::iota`** for lazy, composable pipelines in C++20+.
-* **Compile-Time vs. Run-Time:** Remember that only C++20’s `constexpr` `std::iota` runs at compile time; `views::iota` is always run-time.
+  - Use **`std::iota`** when you want to fill an existing container and you’re on C++11+.
+  - Use **`std::ranges::iota`** to work directly with ranges and capture return metadata in C++23+.
+  - Use **`std::views::iota`** for lazy, composable pipelines in C++20+.
+
+- **Compile-Time vs. Run-Time:** Remember that only C++20’s `constexpr` `std::iota` runs at compile time; `views::iota` is always run-time.
 
 ---
 
@@ -299,9 +299,9 @@ This let me index into `pwm[angle]` at runtime for instant lookup—no math per 
 
 Other gotchas:
 
-* Some early implementations of Ranges in Clang (<13) had bugs around iterator invalidation in view pipelines.
-* Mixing signed and unsigned can bite you in loops; prefer consistent integer types.
-* Debug modes in MSVC may be slower for range-based loops; measure in release.
+- Some early implementations of Ranges in Clang (<13) had bugs around iterator invalidation in view pipelines.
+- Mixing signed and unsigned can bite you in loops; prefer consistent integer types.
+- Debug modes in MSVC may be slower for range-based loops; measure in release.
 
 ---
 

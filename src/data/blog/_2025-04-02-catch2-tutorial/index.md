@@ -37,7 +37,7 @@ tags        = [
 
 ---
 
-> *Unit tests are the double-entry bookkeeping of software engineering: they cost something, but you discover errors while they are still inexpensive.*
+> _Unit tests are the double-entry bookkeeping of software engineering: they cost something, but you discover errors while they are still inexpensive._
 
 — Paraphrasing Martin Fowler
 
@@ -45,11 +45,11 @@ tags        = [
 
 Modern C++ development moves quickly. Templates, ranges, coroutines, modules, heterogeneous builds, and automatic CI pipelines mean that your test framework has to keep up without dragging compile times or alienating newcomers. Catch2 v3 is one of the leanest ways to stay in control of quality and performance. In this tutorial we will
 
-* integrate Catch2 v3 with CMake (and FetchContent/CPM);
-* write expressive, zero-boilerplate tests, BDD scenarios, and micro-benchmarks;
-* squeeze build times and run-time performance;
-* avoid five common gotchas that bite C++23 projects; and
-* decide when Catch2 is —or is not—the right tool.
+- integrate Catch2 v3 with CMake (and FetchContent/CPM);
+- write expressive, zero-boilerplate tests, BDD scenarios, and micro-benchmarks;
+- squeeze build times and run-time performance;
+- avoid five common gotchas that bite C++23 projects; and
+- decide when Catch2 is —or is not—the right tool.
 
 Throughout we’ll work against a small header-only math library, but everything applies to large code bases.
 
@@ -67,11 +67,11 @@ Version 3 moved away from the single-header mantra: you now link against `Catch2
 
 When you need a framework that
 
-* compiles everywhere a freestanding C++14 library does,
-* costs almost zero learning curve for new contributors,
-* integrates cleanly with CMake/CTest/CTest-CDash,
-* provides first-class assertions that look like real C++ expressions, and
-* embraces property-based testing, BDD, and benchmarking,
+- compiles everywhere a freestanding C++14 library does,
+- costs almost zero learning curve for new contributors,
+- integrates cleanly with CMake/CTest/CTest-CDash,
+- provides first-class assertions that look like real C++ expressions, and
+- embraces property-based testing, BDD, and benchmarking,
 
 Catch2 is an excellent default. Where it may fall short (we will come back to this) is at the heavy enterprise end where you need mocks, death tests, or fine-grained test fixture control—areas where GoogleTest still shines.
 
@@ -107,13 +107,13 @@ The above downloads, configures, and adds the same `Catch2::Catch2` and `Catch2:
 
 ### Option C: Amalgamated Drop-in
 
-If your build system is not CMake, grab `extras/catch_amalgamated.hpp` and `extras/catch_amalgamated.cpp` and slap them next to your sources, then compile the `.cpp` once. This is also convenient for *single-file hacking sessions*.
+If your build system is not CMake, grab `extras/catch_amalgamated.hpp` and `extras/catch_amalgamated.cpp` and slap them next to your sources, then compile the `.cpp` once. This is also convenient for _single-file hacking sessions_.
 
 ---
 
 ## CMake Integration in Depth
 
-Catch2 ships a set of helper CMake scripts under `extras/`. The most important is **`catch_discover_tests()`**, which introspects your compiled test executable at *configure time* (or just-before-run if you request `DISCOVERY_MODE PRE_TEST`) and registers each `TEST_CASE` with CTest.[^integration]
+Catch2 ships a set of helper CMake scripts under `extras/`. The most important is **`catch_discover_tests()`**, which introspects your compiled test executable at _configure time_ (or just-before-run if you request `DISCOVERY_MODE PRE_TEST`) and registers each `TEST_CASE` with CTest.[^integration]
 
 [^integration]: [Catch2/docs/cmake-integration.md at devel · catchorg/Catch2 · GitHub](https://github.com/catchorg/Catch2/blob/master/docs/cmake-integration.md)
 
@@ -134,7 +134,7 @@ catch_discover_tests(
 
 ### Why `Catch2WithMain`?
 
-*Linking `Catch2::Catch2WithMain`* injects a ready-made `int main(int, char**)` that parses Catch2’s rich CLI. If you need your own startup (e.g., to seed RNGs or parse extra flags), link against `Catch2::Catch2` and `#include <catch2/catch_session.hpp>`:
+_Linking `Catch2::Catch2WithMain`_ injects a ready-made `int main(int, char**)` that parses Catch2’s rich CLI. If you need your own startup (e.g., to seed RNGs or parse extra flags), link against `Catch2::Catch2` and `#include <catch2/catch_session.hpp>`:
 
 ```cpp
 int main( int argc, char* argv[] ) {
@@ -146,7 +146,7 @@ int main( int argc, char* argv[] ) {
 
 ### Gotcha #1: Object Libraries & Dead Code Stripping
 
-When you split many small test files into an OBJECT library, some linkers drop object files that contain only tests because nothing in the main TU references them. Link with `--whole-archive` (GNU/Clang) or create an *ordinary* static library instead.
+When you split many small test files into an OBJECT library, some linkers drop object files that contain only tests because nothing in the main TU references them. Link with `--whole-archive` (GNU/Clang) or create an _ordinary_ static library instead.
 
 ---
 
@@ -169,10 +169,10 @@ TEST_CASE("Factorials are computed", "[math][factorial]") {
 
 ### Tags and Filtering
 
-* Tags in `[]` are powerful. Run just fast math tests:
+- Tags in `[]` are powerful. Run just fast math tests:
   `example_tests "[math][!slow]"`
 
-* Exclude slow tests globally in CI:
+- Exclude slow tests globally in CI:
   `ctest -L 'NOT slow'`
 
 ### Sections for Local Fixtures
@@ -246,21 +246,21 @@ example_tests "[!benchmark]"
 
 Tips:
 
-* Compile with `-O3 -DNDEBUG` for realistic numbers.
-* Benchmarks run for a minimum clock duration (≈ 0.5 s) and report mean, median, and standard deviation.
-* Treat Catch2’s micro-benchmarks as *sanity checks*, not as a replacement for `perf`/`VTune`.
+- Compile with `-O3 -DNDEBUG` for realistic numbers.
+- Benchmarks run for a minimum clock duration (≈ 0.5 s) and report mean, median, and standard deviation.
+- Treat Catch2’s micro-benchmarks as _sanity checks_, not as a replacement for `perf`/`VTune`.
 
 ---
 
 ## Five Common Gotchas
 
-| # | Symptom | Root Cause | Remedy |
-|---|---------|------------|--------|
-| 1 | *Tests not discovered in CI* | Executable built after CMake configure, but `catch_discover_tests()` ran before. | `DISCOVERY_MODE PRE_TEST` or run `cmake --build . --target tests` before `ctest`. |
-| 2 | *Massive compile times* | Using convenience header `catch_all.hpp`. | Include only `<catch2/catch_test_macros.hpp>` or specific headers; keep tests in separate TU. |
-| 3 | *Linker errors for `main`* | Both your own `main()` and `Catch2WithMain` linked. | Link **either** `Catch2::Catch2WithMain` **or** write your own, never both. |
-| 4 | *CTest dashboards ignore tags* | Older Catch2 helper script. | Upgrade to `catch_discover_tests()` ≥ 3.3.0 or add `ADD_TAGS_AS_LABELS`. ([Catch2/docs/release-notes.md at devel · catchorg/Catch2 · GitHub](https://github.com/catchorg/Catch2/blob/devel/docs/release-notes.md)) |
-| 5 | *Assertion expression compiled out* | `REQUIRE_FALSE` on `constexpr` expr with -O3; compiler folds it away before macro sees it. | Wrap value in a lambda or `volatile` to force evaluation; or use `STATIC_REQUIRE` for compile-time checks. |
+| #   | Symptom                             | Root Cause                                                                                 | Remedy                                                                                                                                                                                                             |
+| --- | ----------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | _Tests not discovered in CI_        | Executable built after CMake configure, but `catch_discover_tests()` ran before.           | `DISCOVERY_MODE PRE_TEST` or run `cmake --build . --target tests` before `ctest`.                                                                                                                                  |
+| 2   | _Massive compile times_             | Using convenience header `catch_all.hpp`.                                                  | Include only `<catch2/catch_test_macros.hpp>` or specific headers; keep tests in separate TU.                                                                                                                      |
+| 3   | _Linker errors for `main`_          | Both your own `main()` and `Catch2WithMain` linked.                                        | Link **either** `Catch2::Catch2WithMain` **or** write your own, never both.                                                                                                                                        |
+| 4   | _CTest dashboards ignore tags_      | Older Catch2 helper script.                                                                | Upgrade to `catch_discover_tests()` ≥ 3.3.0 or add `ADD_TAGS_AS_LABELS`. ([Catch2/docs/release-notes.md at devel · catchorg/Catch2 · GitHub](https://github.com/catchorg/Catch2/blob/devel/docs/release-notes.md)) |
+| 5   | _Assertion expression compiled out_ | `REQUIRE_FALSE` on `constexpr` expr with -O3; compiler folds it away before macro sees it. | Wrap value in a lambda or `volatile` to force evaluation; or use `STATIC_REQUIRE` for compile-time checks.                                                                                                         |
 
 ---
 
@@ -268,7 +268,7 @@ Tips:
 
 1. **No mocking framework**. If you rely on heavy mocking (death tests, mocks with expectations), pair Catch2 with trompeloeil or FakeIt, or choose GoogleTest.
 2. **No XML schema guarantee**. The JUnit output is sufficient for most CI tools but not as stable as GoogleTest’s.
-3. **Limited parameterised-test syntax**. Generators help but you cannot write *typed* test suites as elegantly as `TYPED_TEST_SUITE` in GTest.
+3. **Limited parameterised-test syntax**. Generators help but you cannot write _typed_ test suites as elegantly as `TYPED_TEST_SUITE` in GTest.
 4. **Compile-time cost on monster headers**. Even after v3’s modularisation, Catch2 macros instantiate a fair amount of template machinery—place tests in separate targets to avoid polluting the library build.
 5. **Static-library model complicates pre-C++14 projects**. v3 requires C++14 and later.[^catch2-rel]
 
@@ -276,21 +276,21 @@ Tips:
 
 ## Benchmark vs Unit Test: A Workflow
 
-| Phase | Focus | Catch2 feature |
-|-------|-------|----------------|
-| Tight CI loop (< 2 min) | Logic correctness | `TEST_CASE`, `SECTION`, `STATIC_REQUIRE` |
-| Nightly build | Behaviour regressions & API contracts | BDD macros with descriptive names |
-| Weekly performance watch | Hot-path timing | `[!benchmark]`, tagged out of default run |
-| Profiling deep dive | CPU/GPU counters | Use system profilers; Catch2 only to pin entry points |
+| Phase                    | Focus                                 | Catch2 feature                                        |
+| ------------------------ | ------------------------------------- | ----------------------------------------------------- |
+| Tight CI loop (< 2 min)  | Logic correctness                     | `TEST_CASE`, `SECTION`, `STATIC_REQUIRE`              |
+| Nightly build            | Behaviour regressions & API contracts | BDD macros with descriptive names                     |
+| Weekly performance watch | Hot-path timing                       | `[!benchmark]`, tagged out of default run             |
+| Profiling deep dive      | CPU/GPU counters                      | Use system profilers; Catch2 only to pin entry points |
 
 ---
 
 ## When **Not** to Use Catch2
 
-* Your team depends on *strict* JUnit XML features that Catch2 does not emit.
-* You need shared fixtures initialised once per entire test run (Catch2 can emulate with listeners but it’s clumsier than GTest’s `::testing::Environment`).
-* You require parameterised and typed tests across hundreds of type permutations—GoogleTest’s matrix helpers scale better.
-* You must interoperate with an existing codebase already standardised on GTest/GMock to avoid split tooling.
+- Your team depends on _strict_ JUnit XML features that Catch2 does not emit.
+- You need shared fixtures initialised once per entire test run (Catch2 can emulate with listeners but it’s clumsier than GTest’s `::testing::Environment`).
+- You require parameterised and typed tests across hundreds of type permutations—GoogleTest’s matrix helpers scale better.
+- You must interoperate with an existing codebase already standardised on GTest/GMock to avoid split tooling.
 
 ---
 
@@ -380,10 +380,10 @@ Add `-L benchmark` or `-T Test` in CI as needed.
 
 Catch2 v3 hits a unique sweet spot:
 
-* **Small footprint**—single library with optional amalgamation.
-* **Expressive syntax**—assertions read like real C++.
-* **CMake-native discovery**—works with CTest dashboards and modern CI.
-* **Safety nets**—BDD style, generators, property checks, micro-benchmarks.
+- **Small footprint**—single library with optional amalgamation.
+- **Expressive syntax**—assertions read like real C++.
+- **CMake-native discovery**—works with CTest dashboards and modern CI.
+- **Safety nets**—BDD style, generators, property checks, micro-benchmarks.
 
 For teams with performance-critical C++ and no heavy mocking requirements, Catch2 v3 is hard to beat. When you grow into cross-platform pipelines, split your tests into sharded targets, tag everything religiously, and let `catch_discover_tests()` glue it all together. And when your profiler cries, drop in a `[!benchmark]` block before reaching for heavier artillery.
 

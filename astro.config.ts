@@ -18,7 +18,11 @@ export default defineConfig({
   ],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath, remarkToc, [remarkCollapse, { test: "Table of Contents" }]],
+      remarkPlugins: [
+        remarkMath,
+        remarkToc,
+        [remarkCollapse, { test: "Table of Contents" }],
+      ],
       rehypePlugins: [rehypeKatex],
     }),
     shikiConfig: {

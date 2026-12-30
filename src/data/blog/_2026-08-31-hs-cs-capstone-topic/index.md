@@ -107,14 +107,14 @@ A student who freezes when the next step is not in a tutorial should not start w
 
 Match the topic to constraints that actually exist:
 
-| Constraint | Why it kills projects | What to do with it |
-|---|---|---|
-| Prior skill | A first-ever program and a networked multiplayer game are not adjacent | Stay within one big new idea. Not five. |
-| Weekly hours | Four hours a week is a real project. Forty-five minutes after homework is a poster. | Scope to the honest number, not the hopeful one. |
-| Hardware | Boards arrive late. Cables are wrong. Pins get fried. Phones need a Mac. | If the part is not in the house by week two, it is not in the project. |
-| Mac or not | iOS development without a Mac is masochism | No Mac, no native iPhone app. Full stop. |
-| Tolerance for ambiguity | Some students thrive when the API is undocumented. Some shut down. | High ambiguity needs extra time or a smaller surface. |
-| What they want to show | App Store, GitHub, a thing on a table, a live URL | Pick one primary artifact. The rest is bonus. |
+| Constraint              | Why it kills projects                                                               | What to do with it                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Prior skill             | A first-ever program and a networked multiplayer game are not adjacent              | Stay within one big new idea. Not five.                                |
+| Weekly hours            | Four hours a week is a real project. Forty-five minutes after homework is a poster. | Scope to the honest number, not the hopeful one.                       |
+| Hardware                | Boards arrive late. Cables are wrong. Pins get fried. Phones need a Mac.            | If the part is not in the house by week two, it is not in the project. |
+| Mac or not              | iOS development without a Mac is masochism                                          | No Mac, no native iPhone app. Full stop.                               |
+| Tolerance for ambiguity | Some students thrive when the API is undocumented. Some shut down.                  | High ambiguity needs extra time or a smaller surface.                  |
+| What they want to show  | App Store, GitHub, a thing on a table, a live URL                                   | Pick one primary artifact. The rest is bonus.                          |
 
 Read that table twice. The “innovative” topic that ignores a row is how you get a May panic.
 
@@ -229,7 +229,7 @@ If they do not have a Mac, this stack is not a personality test. It is a hardwar
 
 ### 3. Flutter / Dart
 
-**Who it is for.** Students on Windows or Linux who still want a mobile-shaped artifact, or students who genuinely need Android and iOS from one codebase *and* will treat one of those as the real target. Also: students who can tolerate learning Dart, which they have never seen in class.
+**Who it is for.** Students on Windows or Linux who still want a mobile-shaped artifact, or students who genuinely need Android and iOS from one codebase _and_ will treat one of those as the real target. Also: students who can tolerate learning Dart, which they have never seen in class.
 
 **Learning curve.** Medium-steep. Dart is readable. The widget tree is not. State management is a holy war (setState, Provider, Riverpod, Bloc) that will eat a month if you let it. Start with `setState` on one screen. You can graduate. You cannot un-waste November.
 
@@ -241,7 +241,7 @@ If they do not have a Mac, this stack is not a personality test. It is a hardwar
 
 - Too small: the default counter app with a new color.
 - Too huge: both stores, accounts, payments, chat, and a web admin.
-- Good: Android first (or iOS first if a Mac exists), one feature, local storage, then *maybe* a second platform if the first one is boringly solid.
+- Good: Android first (or iOS first if a Mac exists), one feature, local storage, then _maybe_ a second platform if the first one is boringly solid.
 
 > **Gotcha:** “Cross-platform” is often used as a way to delay the moment of putting software on a real device. Pick a device. Put a build on it in month one. If that sentence makes someone nervous, Flutter is not saving them. They are hiding.
 
@@ -412,9 +412,9 @@ Academic honesty is not a separate topic. Submitting a capstone you cannot expla
 Good pattern, if you want it on a sticky note:
 
 1. Attempt the function.
-2. Ask the model to explain the *problem*, not to fill the file.
+2. Ask the model to explain the _problem_, not to fill the file.
 3. Write the code yourself.
-4. Have the model grill *your* code: edge cases, bad paths, missing errors.
+4. Have the model grill _your_ code: edge cases, bad paths, missing errors.
 5. Keep or reject each suggestion the way you would from a lab partner who is sometimes high.
 
 ## Hygiene that keeps the project alive
@@ -466,14 +466,14 @@ Circle one: GitHub repo a CS interviewer can clone, app on a device, physical ob
 
 **6. Stack from the table, not from a ranking.**
 
-| If this is true | Start here |
-|---|---|
-| Python is familiar, no special hardware, wants a tool | Python desktop |
-| Mac + iPhone + wants it in a pocket | Swift / Xcode |
-| Windows laptop + wants mobile-shaped | Flutter, Android device in month one |
-| Loves soldering / tinkering, parts in house | Arduino or Pi 5, one sensor |
-| Wants to understand the web, CS major track | Hand-written HTML/CSS/JS |
-| Needs a club brochure and is not claiming CS depth | Wix, and do not call it a CS capstone |
+| If this is true                                       | Start here                            |
+| ----------------------------------------------------- | ------------------------------------- |
+| Python is familiar, no special hardware, wants a tool | Python desktop                        |
+| Mac + iPhone + wants it in a pocket                   | Swift / Xcode                         |
+| Windows laptop + wants mobile-shaped                  | Flutter, Android device in month one  |
+| Loves soldering / tinkering, parts in house           | Arduino or Pi 5, one sensor           |
+| Wants to understand the web, CS major track           | Hand-written HTML/CSS/JS              |
+| Needs a club brochure and is not claiming CS depth    | Wix, and do not call it a CS capstone |
 
 **7. Week-three slice.**
 Write it now. One paragraph. If you cannot, the topic is still a poster.

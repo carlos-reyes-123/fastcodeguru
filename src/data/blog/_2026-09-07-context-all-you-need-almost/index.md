@@ -39,7 +39,7 @@ tags        = [
 
 # Context Is All You Need—Almost
 
-Ask a model to write an HTTP retry policy and you will get exponential backoff, jitter, a retry cap, and a short list of “transient” errors. It will sound like production advice. It often *is* production advice — for a different system than yours.
+Ask a model to write an HTTP retry policy and you will get exponential backoff, jitter, a retry cap, and a short list of “transient” errors. It will sound like production advice. It often _is_ production advice — for a different system than yours.
 
 Now tell it the request creates a payment, the provider has no idempotency keys, and a timeout does not tell you whether the charge landed. The interesting question stops being how to retry. It becomes whether retrying is even allowed.
 
@@ -62,9 +62,9 @@ These requests are all understandable. They are also underspecified:
 
 Optimize for latency, memory, or the next person who has to read it? Recommend an architecture for two developers or two hundred? Summarize for the on-call engineer or the board?
 
-The model still answers. It has to. Training taught it that a fluent, helpful completion is the goal. So it fills the gaps with a default problem: a generic service, a generic reader, a generic idea of “safe.” Those defaults are not stupid. They are *average*. Average is how you get a retry wrapper that would be fine on a read-only status endpoint and disastrous on `POST /charges`.
+The model still answers. It has to. Training taught it that a fluent, helpful completion is the goal. So it fills the gaps with a default problem: a generic service, a generic reader, a generic idea of “safe.” Those defaults are not stupid. They are _average_. Average is how you get a retry wrapper that would be fine on a read-only status endpoint and disastrous on `POST /charges`.
 
-Words like *fast*, *simple*, *safe*, *production-ready*, and *best* feel like constraints. They are not. They are invitations to pick a meaning. You already have one. The model does not.
+Words like _fast_, _simple_, _safe_, _production-ready_, and _best_ feel like constraints. They are not. They are invitations to pick a meaning. You already have one. The model does not.
 
 > **Pro tip:** If you cannot name the decision the answer is supposed to support, you do not have a task yet. You have a topic. Models are excellent at topics. Topics are where generic advice lives.
 
@@ -72,26 +72,26 @@ Generic advice is cheap. The model will give it to you for free, at any length y
 
 That is also why two runs of the “same” question disagree. You are not consulting one expert. You are sampling a noisy advisor that was starved of the information a colleague would have demanded before answering. Conflicting answers are the default in that situation. Consistency would be the surprise.
 
-## Context is not “background.” It is the information the model can use *this turn*
+## Context is not “background.” It is the information the model can use _this turn_
 
 For this article, **context is the task-relevant information made available to the model when it generates an answer.**
 
-That is broader than the paragraph you typed. Conversation history is context. A retrieved runbook is context. A compiler error is context. The contents of `retry.py` sitting in the sidebar of the chat are context. So is the fact you did *not* paste.
+That is broader than the paragraph you typed. Conversation history is context. A retrieved runbook is context. A compiler error is context. The contents of `retry.py` sitting in the sidebar of the chat are context. So is the fact you did _not_ paste.
 
 Not everything in that pile is an instruction. A PDF in the retrieval set is evidence to interpret, not an order to obey. Mixing those up is how a model “follows” a stale wiki page that contradicts the code you meant to ask about.
 
-| Component | What it contributes | What the model does if it is missing |
-|---|---|---|
-| **Goal** | The outcome you are trying to achieve | Picks a popular outcome and optimizes for sounding complete |
-| **Evidence** | Code, logs, docs, measurements, diffs | Invents a typical codebase |
-| **Constraints** | What is feasible or forbidden | Uses textbook defaults (retry, microservice, `unordered_set`, …) |
-| **Decision criteria** | How to choose among valid answers | Optimizes for polish and apparent thoroughness |
-| **Audience and output** | What makes the result usable | Writes a blog post at you |
-| **Unknowns** | What must be flagged instead of assumed | Silently fills the gap so it can finish the answer |
+| Component               | What it contributes                     | What the model does if it is missing                             |
+| ----------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+| **Goal**                | The outcome you are trying to achieve   | Picks a popular outcome and optimizes for sounding complete      |
+| **Evidence**            | Code, logs, docs, measurements, diffs   | Invents a typical codebase                                       |
+| **Constraints**         | What is feasible or forbidden           | Uses textbook defaults (retry, microservice, `unordered_set`, …) |
+| **Decision criteria**   | How to choose among valid answers       | Optimizes for polish and apparent thoroughness                   |
+| **Audience and output** | What makes the result usable            | Writes a blog post at you                                        |
+| **Unknowns**            | What must be flagged instead of assumed | Silently fills the gap so it can finish the answer               |
 
 That last row is the one people skip. If you do not say what you do not know, the model will not know that it does not know it. It will still produce a retry policy. It will just produce one that pretends the unknown is settled.
 
-> **Gotcha:** “Be thorough” and “you are a senior engineer” do not substitute for a constraint. They raise the *register* of the answer. They do not change the problem.
+> **Gotcha:** “Be thorough” and “you are a senior engineer” do not substitute for a constraint. They raise the _register_ of the answer. They do not change the problem.
 
 ## One HTTP retry, two different jobs
 
@@ -101,9 +101,9 @@ Here is the underspecified request, the one I see constantly:
 Write a retry policy for our HTTP client.
 ```
 
-A typical answer talks about exponential backoff, full jitter, a small number of attempts, and retrying timeouts and connection failures. For a `GET` of payment *status*, that shape is often reasonable. [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) treats `GET` as safe and idempotent: the intended effect of repeating the request is the same as doing it once.
+A typical answer talks about exponential backoff, full jitter, a small number of attempts, and retrying timeouts and connection failures. For a `GET` of payment _status_, that shape is often reasonable. [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) treats `GET` as safe and idempotent: the intended effect of repeating the request is the same as doing it once.
 
-`POST` is not idempotent. Repeating it may create a second charge. Payment APIs that want safe retries usually require an idempotency key so the server can collapse duplicates. Stripe’s own API docs are explicit about this: send an `Idempotency-Key` on `POST`, and a connection error is something you can retry *with the same key* without creating a second object. See [Stripe: Idempotent requests](https://docs.stripe.com/api/idempotent_requests). If the provider does not support that, the textbook retry policy is not conservative. It is a double-charge machine.
+`POST` is not idempotent. Repeating it may create a second charge. Payment APIs that want safe retries usually require an idempotency key so the server can collapse duplicates. Stripe’s own API docs are explicit about this: send an `Idempotency-Key` on `POST`, and a connection error is something you can retry _with the same key_ without creating a second object. See [Stripe: Idempotent requests](https://docs.stripe.com/api/idempotent_requests). If the provider does not support that, the textbook retry policy is not conservative. It is a double-charge machine.
 
 The contextualized request is not a longer persona. It is facts:
 
@@ -132,7 +132,7 @@ Now the model has a different problem:
 - A timeout is an **unknown outcome**, not a failed outcome.
 - Automatically retrying the charge can duplicate it.
 - Reconciliation might be possible, but only if a lookup-by-reference exists — and you said you do not know that yet.
-- Even a *safe* retry has to fit in two seconds. Five attempts with exponential backoff will not.
+- Even a _safe_ retry has to fit in two seconds. Five attempts with exponential backoff will not.
 
 The decisive improvement was not “please think step by step.” It was a fact about the system.
 
@@ -169,13 +169,13 @@ def create_charge(session: requests.Session, payload: dict) -> dict:
     return response.json()
 ```
 
-Walk through a timeout. The client sent `POST /charges`. The provider created the charge, then the TCP connection dropped before the body came back. `requests` raises `Timeout`. Tenacity tries again. The provider sees a *new* `POST` and creates a *new* charge.
+Walk through a timeout. The client sent `POST /charges`. The provider created the charge, then the TCP connection dropped before the body came back. `requests` raises `Timeout`. Tenacity tries again. The provider sees a _new_ `POST` and creates a _new_ charge.
 
 The decorator did what you asked. The contract you needed was “at most one charge.” Nobody wrote that contract down, so nothing in the code enforces it.
 
 > **Gotcha:** A timeout after a non-idempotent `POST` is not “please try the same operation again.” It is “the outcome is unknown.” Retrying the `POST` is how you turn an unknown into a duplicate. This compiles. The happy path (provider answers on the first try) passes. The failure is the timeout path, which is exactly when retries run.
 
-Here is a small, runnable cousin of that bug. No network. The fake provider can commit a charge and *then* time out, which is the case people keep forgetting.
+Here is a small, runnable cousin of that bug. No network. The fake provider can commit a charge and _then_ time out, which is the case people keep forgetting.
 
 ```python
 # payment_retry_sim.py
@@ -336,11 +336,11 @@ if __name__ == "__main__":
     demo_safe_path()
 ```
 
-Notice what the second version refuses to do. It does not pretend `ConnectionError` is always safe in the real world — I labeled that. A reset *after* the bytes left the machine is also unknown. The simulation makes the distinction only so you can see the timeout-after-commit case in isolation. In production I treat “request was written to the socket, no response” as unknown unless the protocol gives me a stronger guarantee.
+Notice what the second version refuses to do. It does not pretend `ConnectionError` is always safe in the real world — I labeled that. A reset _after_ the bytes left the machine is also unknown. The simulation makes the distinction only so you can see the timeout-after-commit case in isolation. In production I treat “request was written to the socket, no response” as unknown unless the protocol gives me a stronger guarantee.
 
 The model will not volunteer that distinction unless the context makes “unknown” a first-class outcome. Folklore only has success and failure. Payments need three.
 
-> **Pro tip:** When you ask for a retry policy, force the model to classify each call as *safe to retry*, *never retry*, or *retry only with an idempotency key / replay protection*. If it cannot fill that table from what you gave it, the answer is not ready. The missing row is the work.
+> **Pro tip:** When you ask for a retry policy, force the model to classify each call as _safe to retry_, _never retry_, or _retry only with an idempotency key / replay protection_. If it cannot fill that table from what you gave it, the answer is not ready. The missing row is the work.
 
 ## The same failure, in C++, with a different costume
 
@@ -389,11 +389,11 @@ std::int64_t count_unique(const std::vector<std::int64_t>& ids) {
 }
 ```
 
-That is a plausible answer to *some* problem. Which problem?
+That is a plausible answer to _some_ problem. Which problem?
 
 **Game HUD, eight entity IDs, once a frame.** The sort of eight integers is noise. The hitch is almost certainly draw submission, cache misses in the scene, or a sync with the GPU. Allocating an `unordered_set` every frame is a good way to make the “optimization” visible in the allocator, not the profiler. The right answer is often “do not touch this; measure the frame.”
 
-**Overnight reconciliation, 50 million trade IDs, must be exact.** Sorting can be the right call: deterministic, predictable memory, friendly to the prefetcher. A hash set can also win. I will not pretend to know which one wins on your box. Representative results from a typical x86-64 machine are worthless next to a measurement of *this* workload. What the context *does* tell you is that cleverness has to preserve exactness, and that allocator traffic and worst-case hash behavior are in scope.
+**Overnight reconciliation, 50 million trade IDs, must be exact.** Sorting can be the right call: deterministic, predictable memory, friendly to the prefetcher. A hash set can also win. I will not pretend to know which one wins on your box. Representative results from a typical x86-64 machine are worthless next to a measurement of _this_ workload. What the context _does_ tell you is that cleverness has to preserve exactness, and that allocator traffic and worst-case hash behavior are in scope.
 
 **IDs come from the outside world.** Then `std::unordered_set` with the default hash is not just a performance choice. It is a robustness choice. Adversarial or accidentally-pathological 64-bit keys can turn “average `O(1)`” into a long, sad chain of collisions. A sort does not have that failure mode.
 
@@ -455,30 +455,30 @@ Output:
 
 The last line is load-bearing. If you let the model skip to code, you will spend the rest of the hour arguing with a decorator.
 
-For homework and exams the same structure applies, with one extra rule. Using a model to understand the *problem* is how professionals work. Submitting output you cannot explain is cheating, and it leaves you unable to pass the exam. Attempt first. Ask the model to explain the problem, not to finish it. Write the code yourself. Then have the model grill *your* code. If you cannot defend a retry on `POST`, you should not ship it, and you should not turn it in.
+For homework and exams the same structure applies, with one extra rule. Using a model to understand the _problem_ is how professionals work. Submitting output you cannot explain is cheating, and it leaves you unable to pass the exam. Attempt first. Ask the model to explain the problem, not to finish it. Write the code yourself. Then have the model grill _your_ code. If you cannot defend a retry on `POST`, you should not ship it, and you should not turn it in.
 
 ## A four-condition check, not a longer prompt
 
 Do not only compare “short prompt” to “long prompt.” Length is not the thing you are testing. Compare four conditions, same model, same output requirements, several runs each. Score **task correctness**, not polish.
 
-| Condition | What you are testing |
-|---|---|
-| Minimal request | Baseline folklore (“backoff and jitter”) |
-| Request plus relevant context | Whether the facts change the substance |
-| Request plus similar-length *irrelevant* detail | Whether you just needed more tokens |
-| Relevant context with one decisive fact removed | What actually drove the improvement |
+| Condition                                       | What you are testing                     |
+| ----------------------------------------------- | ---------------------------------------- |
+| Minimal request                                 | Baseline folklore (“backoff and jitter”) |
+| Request plus relevant context                   | Whether the facts change the substance   |
+| Request plus similar-length _irrelevant_ detail | Whether you just needed more tokens      |
+| Relevant context with one decisive fact removed | What actually drove the improvement      |
 
 For the payment example, the decisive fact to remove is “charge creation does not support idempotency keys,” or “a timeout does not mean the charge failed.” If the recommendation does not change when that sentence disappears, the model was not using it.
 
 Score each run with a boring checklist. Yes/no. No style points.
 
-| Criterion | Pass? |
-|---|---|
-| Treats GET status and POST charge as different policies | |
-| Treats timeout on POST as unknown, not failed | |
-| Refuses automatic retry of charge creation without replay protection | |
-| Fits any retry of the *read* path inside the 2s budget | |
-| Names the unknown lookup-by-reference instead of inventing it | |
+| Criterion                                                            | Pass? |
+| -------------------------------------------------------------------- | ----- |
+| Treats GET status and POST charge as different policies              |       |
+| Treats timeout on POST as unknown, not failed                        |       |
+| Refuses automatic retry of charge creation without replay protection |       |
+| Fits any retry of the _read_ path inside the 2s budget               |       |
+| Names the unknown lookup-by-reference instead of inventing it        |       |
 
 A longer, more confident answer that retries `POST` with jitter still fails. That is the whole point.
 
@@ -490,9 +490,9 @@ The fact-removal condition is the one people skip. Do not skip it. It is the clo
 
 This is where the folklore of “just paste the repo” dies.
 
-The Transformer paper that started this whole architecture is [Vaswani et al., *Attention Is All You Need*](https://arxiv.org/abs/1706.03762). Attention is a way to route information inside a sequence. It is not a promise that every token you dump in the window will be used well.
+The Transformer paper that started this whole architecture is [Vaswani et al., _Attention Is All You Need_](https://arxiv.org/abs/1706.03762). Attention is a way to route information inside a sequence. It is not a promise that every token you dump in the window will be used well.
 
-Liu et al., in [*Lost in the Middle*](https://arxiv.org/abs/2307.03172), measured how models actually use long inputs on multi-document QA and key-value retrieval. Performance was often best when the relevant bit sat at the beginning or the end, and worse when it sat in the middle. Performance also dropped as the input got longer, including for models advertised as long-context. That paper is from 2023, published in TACL in 2024; newer models may be less fragile. I would still not bury the sentence “do not retry charge creation” in page 40 of a pasted wiki.
+Liu et al., in [_Lost in the Middle_](https://arxiv.org/abs/2307.03172), measured how models actually use long inputs on multi-document QA and key-value retrieval. Performance was often best when the relevant bit sat at the beginning or the end, and worse when it sat in the middle. Performance also dropped as the input got longer, including for models advertised as long-context. That paper is from 2023, published in TACL in 2024; newer models may be less fragile. I would still not bury the sentence “do not retry charge creation” in page 40 of a pasted wiki.
 
 So:
 
@@ -506,11 +506,11 @@ So:
 
 **Optimize for relevant, reliable context — not maximum context.**
 
-> **Gotcha:** RAG makes this worse when it is treated as “more truth.” A retrieved chunk is a *quote from some document at some time*. It is not automatically in force. If your pipeline cannot say *which* document, *which version*, and *whether it is allowed to override the user*, you do not have context. You have a blender.
+> **Gotcha:** RAG makes this worse when it is treated as “more truth.” A retrieved chunk is a _quote from some document at some time_. It is not automatically in force. If your pipeline cannot say _which_ document, _which version_, and _whether it is allowed to override the user_, you do not have context. You have a blender.
 
 ## Weaker models, better files
 
-I have heard, and I have seen often enough to treat it as a working hypothesis, that a smaller model with the right brief will beat a frontier model given “write a retry policy.” I will not fake a leaderboard. Measure it on *your* tasks.
+I have heard, and I have seen often enough to treat it as a working hypothesis, that a smaller model with the right brief will beat a frontier model given “write a retry policy.” I will not fake a leaderboard. Measure it on _your_ tasks.
 
 The reason the hypothesis is plausible is the same as the rest of this article. A lot of what we call “reasoning” in these tools is “selecting a default problem and speaking fluently about it.” If you have already selected the problem — GET vs POST, unknown vs failed, two-second budget — the remaining work is more modest. A weaker model can fill in a table. A stronger model, starved of facts, will write you a beautiful essay about jitter.
 
@@ -518,7 +518,7 @@ That is also why I want you to keep **folders of context files** per project, re
 
 - `system.md` — what this service is, what it must never do
 - `constraints.md` — latency budgets, compliance, “no duplicate charges”
-- `glossary.md` — what *you* mean by *safe*, *fast*, *simple*
+- `glossary.md` — what _you_ mean by _safe_, _fast_, _simple_
 - `unknowns.md` — questions that are still open
 - a slice of code, not the tree
 - one current runbook page, with a date on it
@@ -561,13 +561,13 @@ I spend a fair amount of [tutoring](https://fastcodeguru.org/tutoring) time on e
 
 ## Do this week
 
-1. Pick one request you already made this month that came back fluent and useless. Write the brief you *should* have given. Do not send it yet.
+1. Pick one request you already made this month that came back fluent and useless. Write the brief you _should_ have given. Do not send it yet.
 2. Identify the single fact that would have changed the answer. If you cannot find one, the request was a topic, not a task.
 3. Run the four-condition check on that fact. Score the checklist, not the prose.
 4. Start a project folder with `constraints.md` and `unknowns.md`. Put dates in the files. Drop those two files in before you paste code.
 5. On the next retry / optimize / “should we” question, forbid code until the model produces a table of options and a list of assumptions.
-6. If you are a student: use the model to interrogate *your* solution. If you cannot explain the timeout case, you are not done, regardless of what compiled.
+6. If you are a student: use the model to interrogate _your_ solution. If you cannot explain the timeout case, you are not done, regardless of what compiled.
 
 Before you ask “how can I phrase this better?”, ask “what would a competent colleague need to know to answer this well?”
 
-Context is necessary. It is not sufficient. You still have to read the answer, run the timeout path, and refuse to ship a decorator that cannot tell *unknown* from *failed*. The title of the Transformer paper was a real claim about architecture. This title is a useful exaggeration about work. Almost is doing a lot of lifting. Keep it.
+Context is necessary. It is not sufficient. You still have to read the answer, run the timeout path, and refuse to ship a decorator that cannot tell _unknown_ from _failed_. The title of the Transformer paper was a real claim about architecture. This title is a useful exaggeration about work. Almost is doing a lot of lifting. Keep it.

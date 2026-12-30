@@ -51,13 +51,13 @@ Fast forward to today, and modern CMake (version 3.15+) has embraced a target-ba
 
 ### Key Evolutionary Milestones
 
-| CMake Version | Year | Notable Changes |
-|---------------|------|-----------------|
-| 2.8.12        | 2013 | Introduced `target_include_directories()` |
-| 3.0           | 2014 | Target-based approach began in earnest |
-| 3.11          | 2018 | Added FetchContent module |
-| 3.12          | 2018 | Added CONFIGURE_DEPENDS for file globs |
-| 3.14          | 2019 | Added file(REAL_PATH) function |
+| CMake Version | Year  | Notable Changes                                                 |
+| ------------- | ----- | --------------------------------------------------------------- |
+| 2.8.12        | 2013  | Introduced `target_include_directories()`                       |
+| 3.0           | 2014  | Target-based approach began in earnest                          |
+| 3.11          | 2018  | Added FetchContent module                                       |
+| 3.12          | 2018  | Added CONFIGURE_DEPENDS for file globs                          |
+| 3.14          | 2019  | Added file(REAL_PATH) function                                  |
 | 3.20+         | 2021+ | Presets, improved generator expressions, better IDE integration |
 
 I still remember the epiphany I had when I finally understood the difference between `include_directories()` and `target_include_directories()`. That single conceptual shift dramatically improved the organization of my build scripts.
@@ -462,4 +462,4 @@ Here are the key takeaways:
 
 As build systems continue to evolve, CMake shows no signs of losing its dominant position in the C++ ecosystem. By keeping up with modern CMake best practices, you'll be well-equipped to tackle the build challenges of today's complex software projects.
 
-*What build system challenges are you facing in your projects? Let me know in the comments below!*
+_What build system challenges are you facing in your projects? Let me know in the comments below!_

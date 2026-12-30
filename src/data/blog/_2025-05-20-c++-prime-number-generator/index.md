@@ -72,18 +72,18 @@ bool is_prime(const Integral& number)
 
 1. **Edge cases**
 
-   * Numbers ≤ 1 are not prime.
-   * 2 and 3 are handled as special “small primes.”
+   - Numbers ≤ 1 are not prime.
+   - 2 and 3 are handled as special “small primes.”
 
 2. **Even and multiple-of-3 quick checks**
 
-   * Testing `number % 2` and `number % 3` catches half of the composites right away.
+   - Testing `number % 2` and `number % 3` catches half of the composites right away.
 
 3. **The 6k ± 1 wheel optimization**
 
-   * All primes greater than 3 lie at distance 1 from a multiple of 6 (i.e. they are of the form 6k ± 1).
-   * We loop a single variable `factor = 6, 12, 18, …` up to √n, and at each step only test `factor – 1` and `factor + 1`.
-   * Computing `limit = std::sqrt(number)` once per call keeps us from recomputing the square root on every iteration.
+   - All primes greater than 3 lie at distance 1 from a multiple of 6 (i.e. they are of the form 6k ± 1).
+   - We loop a single variable `factor = 6, 12, 18, …` up to √n, and at each step only test `factor – 1` and `factor + 1`.
+   - Computing `limit = std::sqrt(number)` once per call keeps us from recomputing the square root on every iteration.
 
 Overall, this yields an O(√n) test but does only two divisibility checks per six integers, cutting the constant factor by roughly three compared to testing every odd number.
 
@@ -100,18 +100,18 @@ int main()
 }
 ```
 
-* **Digit separators**
+- **Digit separators**
   C++14’s single‐quote digit separator (`100'000`) makes large literals more readable.
-* **Output**
+- **Output**
   When run, this prints all primes between 100 000 and 101 000 inclusive. The commented block at the end of the file lists the exact results for verification.
 
 ---
 
 ### 3. Why This Approach?
 
-* **Simplicity:** Relies only on `<cmath>` and `%`, no external libraries.
-* **Speed:** Eliminates obvious multiples (2 and 3), then uses the 6k ± 1 pattern to minimize checks.
-* **Generality:** Templated on any integral type—`int`, `long`, even user‐defined big‐integer types with `%` and `sqrt` support.
+- **Simplicity:** Relies only on `<cmath>` and `%`, no external libraries.
+- **Speed:** Eliminates obvious multiples (2 and 3), then uses the 6k ± 1 pattern to minimize checks.
+- **Generality:** Templated on any integral type—`int`, `long`, even user‐defined big‐integer types with `%` and `sqrt` support.
 
 This pattern is a classic “wheel factorization” for small‐to‐medium inputs. For very large numbers or cryptographic uses, one would switch to probabilistic tests (e.g., Miller–Rabin) or specialized libraries. But for everyday use—finding all primes up to a few million—this is efficient, easy to read, and widely portable across compilers.
 
@@ -119,7 +119,7 @@ This pattern is a classic “wheel factorization” for small‐to‐medium inpu
 
 ### 1. Using C++23 Coroutines and Ranges
 
-We implement a coroutine that **lazily yields** each prime number. In C++23, the new `std::generator<T>` (in `<generator>`) lets us write a function with `co_yield` to produce a sequence of values on demand. Importantly, `std::generator` models a *range view* (and specifically an `input_range`), so the returned object can be used in range-based for loops or piped into range adaptors. For example, one can write a Fibonacci generator and then do `fibonacci() | std::views::drop(6) | std::views::take(3)` to slice it. We apply the same idea to primes: our function `primes(start)` returns `std::generator<unsigned long long>` and uses `co_yield` to emit each prime ≥ *start*.
+We implement a coroutine that **lazily yields** each prime number. In C++23, the new `std::generator<T>` (in `<generator>`) lets us write a function with `co_yield` to produce a sequence of values on demand. Importantly, `std::generator` models a _range view_ (and specifically an `input_range`), so the returned object can be used in range-based for loops or piped into range adaptors. For example, one can write a Fibonacci generator and then do `fibonacci() | std::views::drop(6) | std::views::take(3)` to slice it. We apply the same idea to primes: our function `primes(start)` returns `std::generator<unsigned long long>` and uses `co_yield` to emit each prime ≥ _start_.
 
 ---
 
@@ -127,16 +127,16 @@ We implement a coroutine that **lazily yields** each prime number. In C++23, the
 
 A straightforward method is to keep a list of found primes and test each new candidate by division. Concretely:
 
-* If `start <= 2`, yield 2 immediately. Then set `start = 3` (to proceed with odd numbers).
-* If `start` is even, increment it by 1 to make it odd.
-* Maintain a `std::vector<uint64_t>` of known primes (initially `{2}`).
-* For each odd `candidate` from `start` upward (incrementing by 2):
+- If `start <= 2`, yield 2 immediately. Then set `start = 3` (to proceed with odd numbers).
+- If `start` is even, increment it by 1 to make it odd.
+- Maintain a `std::vector<uint64_t>` of known primes (initially `{2}`).
+- For each odd `candidate` from `start` upward (incrementing by 2):
 
-  * Compute `limit = sqrt(candidate)`.
-  * Check divisibility: for each prime `p` in the list, stop if `p > limit`; if `candidate % p == 0`, mark as composite and break.
-  * If no divisor is found, the candidate is prime: append it to the list and `co_yield` it.
+  - Compute `limit = sqrt(candidate)`.
+  - Check divisibility: for each prime `p` in the list, stop if `p > limit`; if `candidate % p == 0`, mark as composite and break.
+  - If no divisor is found, the candidate is prime: append it to the list and `co_yield` it.
 
-This loop runs “forever,” but each `co_yield` suspends the coroutine and returns one prime at a time. Because `std::generator` is an *input range*, it integrates seamlessly with range-based loops and views.  Note that trial-division is easy to implement but has higher asymptotic cost than the classic sieve: generating primes up to *n* this way is roughly $O(n\sqrt n/\log n)$, whereas the Sieve of Eratosthenes is $O(n\log\log n)$. For truly large ranges, one could switch to a segmented sieve (not shown) for better scalability, but even the simple method below is efficient for moderately large sequences.
+This loop runs “forever,” but each `co_yield` suspends the coroutine and returns one prime at a time. Because `std::generator` is an _input range_, it integrates seamlessly with range-based loops and views. Note that trial-division is easy to implement but has higher asymptotic cost than the classic sieve: generating primes up to _n_ this way is roughly $O(n\sqrt n/\log n)$, whereas the Sieve of Eratosthenes is $O(n\log\log n)$. For truly large ranges, one could switch to a segmented sieve (not shown) for better scalability, but even the simple method below is efficient for moderately large sequences.
 
 ---
 

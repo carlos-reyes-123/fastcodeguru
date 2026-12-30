@@ -50,9 +50,9 @@ Let's start with the official definition from the C++23 Standard (ISO/IEC 14882:
 > **3.56 undefined behavior**
 > behavior for which this document imposes no requirements
 >
-> *Note 1: Undefined behavior may be expected when this document omits any explicit definition of behavior or when a program uses an erroneous construct or erroneous data.*
+> _Note 1: Undefined behavior may be expected when this document omits any explicit definition of behavior or when a program uses an erroneous construct or erroneous data._
 >
-> *Note 2: Permissible undefined behavior ranges from ignoring the situation completely with unpredictable results, to behaving during translation or program execution in a documented manner characteristic of the environment (with or without the issuance of a diagnostic message), to terminating a translation or execution (with the issuance of a diagnostic message).*
+> _Note 2: Permissible undefined behavior ranges from ignoring the situation completely with unpredictable results, to behaving during translation or program execution in a documented manner characteristic of the environment (with or without the issuance of a diagnostic message), to terminating a translation or execution (with the issuance of a diagnostic message)._
 
 In simpler terms, when your code triggers undefined behavior, all bets are off. The C++ standard doesn't specify what should happen, which means:
 
@@ -102,6 +102,7 @@ On many systems, this might "work" and give you whatever value happens to be in 
 ### 3. The Time Bomb Effect
 
 Code with undefined behavior might work for years until:
+
 - You upgrade your compiler
 - You change optimization levels
 - You run it on a different architecture
@@ -307,12 +308,12 @@ cl /W4 /WX /permissive- /analyze my_program.cpp
 
 Static analyzers can find issues that normal compilation might miss:
 
-| Tool | Best For | License | Notes |
-|------|----------|---------|-------|
-| Clang Static Analyzer | Memory issues, logic bugs | Free/Open Source | Integrated with Clang |
-| Cppcheck | General C++ issues | Free/Open Source | Light-weight, easy to integrate |
-| PVS-Studio | Wide range of issues | Commercial | Very comprehensive |
-| SonarQube | Code quality, including UB | Commercial/Limited free | CI/CD integration |
+| Tool                  | Best For                   | License                 | Notes                           |
+| --------------------- | -------------------------- | ----------------------- | ------------------------------- |
+| Clang Static Analyzer | Memory issues, logic bugs  | Free/Open Source        | Integrated with Clang           |
+| Cppcheck              | General C++ issues         | Free/Open Source        | Light-weight, easy to integrate |
+| PVS-Studio            | Wide range of issues       | Commercial              | Very comprehensive              |
+| SonarQube             | Code quality, including UB | Commercial/Limited free | CI/CD integration               |
 
 ### 4. Run-Time Sanitizers
 
@@ -360,11 +361,11 @@ One particularly tricky aspect of undefined behavior is that different compilers
 
 Here's a comparison of how major compilers might handle certain undefined behaviors:
 
-| Undefined Behavior | GCC | Clang | MSVC |
-|--------------------|-----|-------|------|
-| Signed overflow | May optimize based on no-overflow assumption | Similar to GCC | Often less aggressive with these optimizations |
-| Null dereference | May eliminate "redundant" null checks | Very aggressive at optimizing | More conservative in debug builds |
-| Out-of-bounds access | May lead to arbitrary memory access or segfault | May use vectorization that accesses beyond bounds | Often adds runtime checks in debug mode |
+| Undefined Behavior   | GCC                                             | Clang                                             | MSVC                                           |
+| -------------------- | ----------------------------------------------- | ------------------------------------------------- | ---------------------------------------------- |
+| Signed overflow      | May optimize based on no-overflow assumption    | Similar to GCC                                    | Often less aggressive with these optimizations |
+| Null dereference     | May eliminate "redundant" null checks           | Very aggressive at optimizing                     | More conservative in debug builds              |
+| Out-of-bounds access | May lead to arbitrary memory access or segfault | May use vectorization that accesses beyond bounds | Often adds runtime checks in debug mode        |
 
 ### Platform Variations
 
@@ -397,6 +398,7 @@ This function was called with a value of 3 on very rare occasions. On our develo
 Undefined behavior in C++ is like a dragon in your codebase. Ignore it at your peril.
 
 As we've seen, undefined behavior:
+
 1. Can appear to work correctly
 2. Might only fail under specific conditions
 3. Can become problematic after compiler upgrades
@@ -405,8 +407,8 @@ As we've seen, undefined behavior:
 
 The good news is that modern C++, especially C++23, provides better tools than ever to avoid these issues. By following best practices, using static analysis, sanitizers, and modern C++ features, you can tame the dragon and write more reliable, portable code.
 
-I hope this deep dive into undefined behavior has been enlightening. Remember: in the world of C++, "it works" isn't good enough—we need to know *why* it works and be confident it will continue to work tomorrow.
+I hope this deep dive into undefined behavior has been enlightening. Remember: in the world of C++, "it works" isn't good enough—we need to know _why_ it works and be confident it will continue to work tomorrow.
 
 ---
 
-*What's your experience with undefined behavior? Have you encountered any particularly nasty bugs caused by it? Share your stories in the comments below!*
+_What's your experience with undefined behavior? Have you encountered any particularly nasty bugs caused by it? Share your stories in the comments below!_

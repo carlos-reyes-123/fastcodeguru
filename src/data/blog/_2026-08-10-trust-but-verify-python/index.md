@@ -43,7 +43,7 @@ I stared at the screen, watching a supposedly "production-ready" trading algorit
 
 Welcome to 2026, where we can generate a thousand lines of Python in the time it takes to brew coffee, but we still can't guarantee it won't bankrupt us.
 
-The recent [Moonwell DeFi protocol incident](https://oecd.ai/en/incidents/2026-02-18-a018) brought this home with visceral clarity. In February 2026, the protocol lost **$1.78 million** because Claude Opus 4.6 co-authored a price oracle implementation that forgot to multiply an exchange rate by the USD peg. Simple arithmetic. Catastrophic consequences. The model didn't "hallucinate" in the dramatic sense—it didn't invent a fantasy API—but it produced code that was *plausible* rather than *provable*.
+The recent [Moonwell DeFi protocol incident](https://oecd.ai/en/incidents/2026-02-18-a018) brought this home with visceral clarity. In February 2026, the protocol lost **$1.78 million** because Claude Opus 4.6 co-authored a price oracle implementation that forgot to multiply an exchange rate by the USD peg. Simple arithmetic. Catastrophic consequences. The model didn't "hallucinate" in the dramatic sense—it didn't invent a fantasy API—but it produced code that was _plausible_ rather than _provable_.
 
 This is the new reality for Python developers. Whether you're writing high-frequency trading systems, game server backends, or infrastructure orchestration tools, AI-assisted coding isn't coming—it's here. And it's demanding we relearn everything we thought we knew about code verification.
 
@@ -72,7 +72,7 @@ def calculate_margin_position(balance: float, price: float) -> float:
 
 The "5% buffer" comment was pure hallucination—no such requirement existed in the spec. Worse, the floating-point accumulation error triggered a cascade of margin calls. The model had pattern-matched on "buffer" concepts from unrelated codebases.
 
-**Teachable Moment:** *Decimals, Not Dollars.*
+**Teachable Moment:** _Decimals, Not Dollars._
 Always use `decimal.Decimal` for financial calculations. Not because the AI remembers to, but because your verification pipeline enforces it via custom linting rules.
 
 ### Game Development: The Grounding Problem
@@ -109,13 +109,13 @@ When Meta's Llama Stack [CVE-2024-50050](https://www.csoonline.com/article/38103
 
 Before diving into tooling, let's understand the verification spectrum. Don't worry—I promised to keep the theory brief.
 
-| Verification Level | What It Proves | Computational Cost | Python Tooling |
-|---|---|---|---|
-| **Static Analysis** | Syntax & basic semantics | Low (ms) | Ruff, Bandit, Pylint |
-| **Type Checking** | Type consistency | Medium (100ms–s) | mypy, Pyright, Pyrefly |
-| **Symbolic Execution** | Path feasibility | High (minutes) | CrossHair, PEX |
-| **Property-Based Testing** | Behavioral invariants (statistical) | Medium (seconds–minutes) | Hypothesis |
-| **Formal Verification** | Mathematical correctness | Very High (hours/days) | Dafny (transpiled), Nagini |
+| Verification Level         | What It Proves                      | Computational Cost       | Python Tooling             |
+| -------------------------- | ----------------------------------- | ------------------------ | -------------------------- |
+| **Static Analysis**        | Syntax & basic semantics            | Low (ms)                 | Ruff, Bandit, Pylint       |
+| **Type Checking**          | Type consistency                    | Medium (100ms–s)         | mypy, Pyright, Pyrefly     |
+| **Symbolic Execution**     | Path feasibility                    | High (minutes)           | CrossHair, PEX             |
+| **Property-Based Testing** | Behavioral invariants (statistical) | Medium (seconds–minutes) | Hypothesis                 |
+| **Formal Verification**    | Mathematical correctness            | Very High (hours/days)   | Dafny (transpiled), Nagini |
 
 Most AI-generated Python never goes beyond static analysis, which is like checking that a plane's door closes without verifying it can fly.
 
@@ -137,7 +137,7 @@ repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.6.9
     hooks:
-      - id: ruff  # Linting and auto-fix
+      - id: ruff # Linting and auto-fix
         args: [--fix]
       - id: ruff-format
 
@@ -157,6 +157,7 @@ repos:
 Standard linters catch style issues; they don't catch AI hallucinations. Enter specialized tools:
 
 **`aicode-verify`** is purpose-built for LLM output. It catches:
+
 - Imports that sound real but don't exist (the "utils" module hallucination)
 - Wrong keyword arguments (API drift from older library versions)
 - Unsafe patterns (`eval`, `shell=True`, SQL f-strings)
@@ -188,7 +189,7 @@ def calculate_apr(principal: float, rate: float) -> float:
 
 ### Layer 3: Property-Based Testing (The Secret Weapon)
 
-Unit tests verify that code works for specific inputs. Property-based testing verifies it works for *all* inputs (or at least, tries to falsify it extensively).
+Unit tests verify that code works for specific inputs. Property-based testing verifies it works for _all_ inputs (or at least, tries to falsify it extensively).
 
 [Hypothesis](https://hypothesis.readthedocs.io/) is the gold standard for Python. When I review AI-generated parsing code, I immediately wrap it in property tests:
 
@@ -285,7 +286,7 @@ The Python type ecosystem is fragmented. AI frequently imports `numpy` or `panda
 
 There's a term going around—"vibe coding"—where non-technical teams ship AI-generated code to production based on whether it "feels right." [Coinbase learned this lesson](https://thedeepdive.ca/coinbase-trading-platform-goes-down-three-days-after-ceo-bragged-about-ai-writing-production-code/) the hard way when their CEO announced non-technical staff were pushing production code, followed shortly by a two-hour outage during which margin traders couldn't access their positions (though Coinbase attributed this to AWS, the timing was telling).
 
-> **Opinionated Rant:** *Vibe coding is professional malpractice in software engineering.* It confuses compilation with correctness. Just because `python -m py_compile` exits with code 0 doesn't mean your code won't lose millions. Verification is the difference between software engineering and scripting.
+> **Opinionated Rant:** _Vibe coding is professional malpractice in software engineering._ It confuses compilation with correctness. Just because `python -m py_compile` exits with code 0 doesn't mean your code won't lose millions. Verification is the difference between software engineering and scripting.
 
 I enforce a **four-eyes principle** for AI-generated code, but with a twist: the second pair of eyes is often automated. My CI pipeline is the senior engineer that never sleeps.
 
@@ -294,10 +295,12 @@ I enforce a **four-eyes principle** for AI-generated code, but with a twist: the
 Here's the exact workflow I teach in my tutoring sessions and implement with consulting clients:
 
 ### 1. The Generation Phase
+
 - Use AI to generate code with specific constraints: "Generate Python 3.11+ compatible code using `tomllib` instead of `tomli`, with full type hints and Google-style docstrings."
 - Output to a `.ai-generated/` subdirectory, never directly to `src/`.
 
 ### 2. The Validation Phase
+
 ```bash
 # Automated verification script (verify_ai_code.sh)
 #!/bin/bash
@@ -325,9 +328,11 @@ fi
 ```
 
 ### 3. The Integration Phase
+
 Only after clearance does the code move to `src/` and undergo human review—focusing not on syntax (the machine checked that), but on **semantic correctness**: Does this actually solve the business problem? Are the invariants sensible?
 
 ### 4. The Regression Phase
+
 Run mutation testing using [mutmut](https://github.com/boxed/mutmut) to verify that your tests actually catch errors. If the AI-generated code can be mutated (e.g., changing `+` to `-`) and tests still pass, your verification is insufficient.
 
 ## Caveats and Sharp Edges
@@ -347,6 +352,7 @@ I cannot stress this enough: if your AI-generated code touches `pickle`, `yaml.l
 ## Teachable Moments: Lessons for the Solo Developer
 
 ### Lesson 1: Type Hints as Executable Documentation
+
 When teaching Python to junior developers using AI tools, I emphasize that type hints aren't just for mypy—they're constraints that guide the AI. If you write:
 
 ```python
@@ -357,6 +363,7 @@ def process_transaction(amount: Decimal) -> TransactionID:
 The AI is less likely to hallucinate a string return or float arithmetic. The type signature is a specification language.
 
 ### Lesson 2: Defensive Programming Against AI
+
 Assume the AI is an enthusiastic junior developer who read half the documentation. Defensive patterns are essential:
 
 ```python
@@ -374,6 +381,7 @@ def get_user_data(user_id: int) -> dict:
 ```
 
 ### Lesson 3: The "Golden Vector" Pattern
+
 For numerical algorithms, always maintain a reference implementation—either a naive but correct version, or a known-good output for specific inputs. Use this as your oracle for differential testing against the AI-optimized version.
 
 ## Conclusion: Verification as Competitive Advantage

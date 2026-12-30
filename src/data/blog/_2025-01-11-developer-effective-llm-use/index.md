@@ -73,12 +73,12 @@ Alex Chen, a game developer at Quantum Studios, shared a more concerning example
 
 Every LLM has a fixed "memory" or context window that limits how much information it can process at once. This creates practical challenges when working with large codebases.
 
-| Model | Approx. Context Window | Practical Implications |
-|-------|------------------------|------------------------|
-| GPT-3.5 | ~4K tokens | Fine for small functions/files |
-| GPT-4 | ~8-32K tokens | Can handle medium-sized classes/modules |
-| Claude 3 | ~100K tokens | Suitable for multi-file projects |
-| Latest Models (2025) | ~200K+ tokens | Can process substantial codebases |
+| Model                | Approx. Context Window | Practical Implications                  |
+| -------------------- | ---------------------- | --------------------------------------- |
+| GPT-3.5              | ~4K tokens             | Fine for small functions/files          |
+| GPT-4                | ~8-32K tokens          | Can handle medium-sized classes/modules |
+| Claude 3             | ~100K tokens           | Suitable for multi-file projects        |
+| Latest Models (2025) | ~200K+ tokens          | Can process substantial codebases       |
 
 When I was refactoring a complex C++ game engine component with thousands of lines spread across multiple inheritance hierarchies, I had to develop strategies to work within these limitations.
 
@@ -175,6 +175,7 @@ std::vector<double> process_time_series(const std::vector<double>& data) {
 ```
 
 When I asked the LLM to optimize this directly, it made minor improvements. But when I prompted it to analyze:
+
 1. Cache behavior
 2. Memory access patterns
 3. Potential algorithmic improvements
@@ -289,11 +290,11 @@ Diana Lee, a financial systems architect, implemented a similar approach for her
 
 LLMs have a knowledge cutoff date - the point beyond which they haven't been trained on data. This creates challenges when working with newer languages, frameworks, or APIs.
 
-| Model | Knowledge Cutoff | Key Implications |
-|-------|------------------|------------------|
-| GPT-4 (2023) | ~Apr 2023 | Lacks knowledge of C++23 features |
-| Claude 2 | ~Dec 2022 | Unfamiliar with newer TypeScript features |
-| Latest Models (2025) | ~Late 2024 | Updated but still limited for 2025 releases |
+| Model                | Knowledge Cutoff | Key Implications                            |
+| -------------------- | ---------------- | ------------------------------------------- |
+| GPT-4 (2023)         | ~Apr 2023        | Lacks knowledge of C++23 features           |
+| Claude 2             | ~Dec 2022        | Unfamiliar with newer TypeScript features   |
+| Latest Models (2025) | ~Late 2024       | Updated but still limited for 2025 releases |
 
 **Strategies for working with knowledge cutoffs:**
 
@@ -312,22 +313,22 @@ The temperature parameter controls output randomness - higher values produce mor
 // Example of temperature settings in a TypeScript LLM implementation
 interface LLMConfig {
   model: string;
-  temperature: number;  // Controls randomness: 0.0-1.0
-  maxTokens: number;    // Maximum response length
+  temperature: number; // Controls randomness: 0.0-1.0
+  maxTokens: number; // Maximum response length
 }
 
 // For code generation, prefer low temperature
 const codeGenConfig: LLMConfig = {
   model: "gpt-4",
-  temperature: 0.2,  // Low temperature for precise code
-  maxTokens: 2000
+  temperature: 0.2, // Low temperature for precise code
+  maxTokens: 2000,
 };
 
 // For creative documentation or comments, use higher temperature
 const documentationConfig: LLMConfig = {
   model: "gpt-4",
-  temperature: 0.7,  // Higher temperature for creative descriptions
-  maxTokens: 1000
+  temperature: 0.7, // Higher temperature for creative descriptions
+  maxTokens: 1000,
 };
 
 async function generateCode(prompt: string): Promise<string> {
@@ -338,12 +339,12 @@ async function generateCode(prompt: string): Promise<string> {
 
 I've found these temperature guidelines effective:
 
-| Task | Temperature | Reasoning |
-|------|-------------|-----------|
-| Bug fixing | 0.0-0.2 | Maximum precision needed |
-| Algorithm implementation | 0.1-0.3 | Balance between correctness and novel approaches |
-| Documentation | 0.4-0.6 | Readable yet informative |
-| Creative problem-solving | 0.6-0.8 | Explore unconventional solutions |
+| Task                     | Temperature | Reasoning                                        |
+| ------------------------ | ----------- | ------------------------------------------------ |
+| Bug fixing               | 0.0-0.2     | Maximum precision needed                         |
+| Algorithm implementation | 0.1-0.3     | Balance between correctness and novel approaches |
+| Documentation            | 0.4-0.6     | Readable yet informative                         |
+| Creative problem-solving | 0.6-0.8     | Explore unconventional solutions                 |
 
 ### Emergent Abilities: Capabilities That Scale with Size
 
@@ -361,7 +362,7 @@ Chris Martinez, a systems developer at Quantum Computing Labs, describes his sur
 
 I've leveraged these capabilities extensively when modernizing legacy code:
 
-```python
+````python
 # Example of using LLMs for code translation
 def translate_cpp_to_python(cpp_code):
     prompt = f"""
@@ -383,7 +384,7 @@ def translate_cpp_to_python(cpp_code):
     # Using temperature 0.1 for precision in translation
     response = llm.generate(prompt, temperature=0.1)
     return response
-```
+````
 
 ### Multi-modal Capabilities: Beyond Text
 
@@ -457,7 +458,7 @@ def prepare_fine_tuning_data(code_examples):
 
 The most practical way to think about LLMs is as force multipliers - tools that amplify your existing skills rather than replace them.
 
-```python
+````python
 # Example of LLM as a force multiplier in a development workflow
 class DevAssistant:
     def __init__(self, llm_service):
@@ -500,9 +501,10 @@ class DevAssistant:
         return self.llm.generate(prompt, temperature=0.3)
 
     # Additional assistant methods for common dev tasks...
-```
+````
 
 I've integrated similar capabilities into my workflow for repetitive but cognitively demanding tasks like:
+
 - Generating boilerplate code
 - Writing unit tests
 - Documenting existing code

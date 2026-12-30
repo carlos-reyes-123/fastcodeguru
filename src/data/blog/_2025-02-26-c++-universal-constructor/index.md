@@ -41,10 +41,10 @@ tags        = [
 
 I’ve been fascinated recently by the idea of combining default-, copy-, and move-construction all in one “universal constructor.” In this article I’ll walk you through:
 
-* **What** a universal constructor is
-* **How** to implement one in C++23
-* **Why** you might (or might not) want to use it
-* **Caveats**, portability concerns, and real-world anecdotes
+- **What** a universal constructor is
+- **How** to implement one in C++23
+- **Why** you might (or might not) want to use it
+- **Caveats**, portability concerns, and real-world anecdotes
 
 Throughout, I’ll sprinkle in code samples, tables, callouts, and examples drawn partly from my own code and partly from stories I’ve picked up in game-dev, finance, and systems-programming circles.
 
@@ -72,9 +72,9 @@ explicit T(U&& other = {}) noexcept( /* … */ );
 
 This single template handles:
 
-* **No-argument calls** → default initialization
-* **Lvalue arguments** → copy semantics
-* **Rvalue arguments** → move semantics
+- **No-argument calls** → default initialization
+- **Lvalue arguments** → copy semantics
+- **Rvalue arguments** → move semantics
 
 The payoff? Less duplication. The trade-off? More template complexity, subtler overload resolution, and potential interactions with other special members.
 
@@ -130,28 +130,32 @@ struct Universal {
 
 1. **`template<typename U = Universal>`**
 
-   * A defaulted template parameter allows us to call `Universal{}` (no args) and deduce `U = Universal`.
+   - A defaulted template parameter allows us to call `Universal{}` (no args) and deduce `U = Universal`.
+
 2. **`U&& other = {}`**
 
-   * Accepts an lvalue reference (`Universal&`), rvalue reference (`Universal&&`), or default-constructed prvalue (`{}`).
+   - Accepts an lvalue reference (`Universal&`), rvalue reference (`Universal&&`), or default-constructed prvalue (`{}`).
+
 3. **`requires std::same_as<std::remove_cvref_t<U>, Universal>`**
 
-   * Constrains the overload so that only `Universal` (ignoring cv-qualifiers and refs) is accepted. No unintended conversions from other types sneak in.
+   - Constrains the overload so that only `Universal` (ignoring cv-qualifiers and refs) is accepted. No unintended conversions from other types sneak in.
+
 4. **`noexcept(…)`**
 
-   * Chooses at compile-time whether this constructor is `noexcept`.
-   * If `other` is an rvalue → checks `is_nothrow_move_constructible_v<Universal>`.
-   * Else → checks `is_nothrow_copy_constructible_v<Universal>`.
-   * See [noexcept specifier](https://en.cppreference.com/w/cpp/language/noexcept) for details.
+   - Chooses at compile-time whether this constructor is `noexcept`.
+   - If `other` is an rvalue → checks `is_nothrow_move_constructible_v<Universal>`.
+   - Else → checks `is_nothrow_copy_constructible_v<Universal>`.
+   - See [noexcept specifier](https://en.cppreference.com/w/cpp/language/noexcept) for details.
+
 5. **`if constexpr`**
 
-   * Distinguishes **move** vs **copy** branches using `std::is_rvalue_reference_v<U&&>`.
+   - Distinguishes **move** vs **copy** branches using `std::is_rvalue_reference_v<U&&>`.
 
 ---
 
 ## Delegating Constructors
 
-In C++11 and later, when one constructor invokes another constructor of the *same* class in its member-initializer list, that’s called **delegating** construction. In our “universal constructor” sample we wrote:
+In C++11 and later, when one constructor invokes another constructor of the _same_ class in its member-initializer list, that’s called **delegating** construction. In our “universal constructor” sample we wrote:
 
 ```cpp
 explicit Universal(U&& other = {}) noexcept(/*…*/)
@@ -182,11 +186,11 @@ We need the default constructor, since it is used to initialize the default argu
 
 Using `U&& other = {}` means:
 
-* **`Universal u;`**
+- **`Universal u;`**
   \--> Calls default constructor.
-* **`Universal copy(u);`**
+- **`Universal copy(u);`**
   \--> Deduces `U = Universal&`, copy branch.
-* **`Universal move(Universal{});`**
+- **`Universal move(Universal{});`**
   \--> Deduces `U = Universal`, rvalue branch.
 
 > **⚠️ Gotcha:** Some compiler bug reports (particularly older MSVC versions before Q3/2023) mis-deduce `U` in certain default-argument cases. Always test in your target toolchains.
@@ -218,9 +222,9 @@ Using `U&& other = {}` means:
    Requires C++20 concepts (`<concepts>`) or verbose SFINAE.
 5. **Portability concerns**
 
-   * GCC 10–11 had partial concept bugs.
-   * MSVC before 19.30 mishandled defaulted template parameters in `noexcept` expressions.
-   * Always test on all your platforms!
+   - GCC 10–11 had partial concept bugs.
+   - MSVC before 19.30 mishandled defaulted template parameters in `noexcept` expressions.
+   - Always test on all your platforms!
 
 > **Warning:** In a cross-platform library, introducing one universal constructor may introduce subtle, platform-specific overload ambiguities that are a nightmare to diagnose.
 
@@ -230,7 +234,7 @@ Using `U&& other = {}` means:
 
 Despite the complexities, I’ve heard of a few niche scenarios where a universal ctor made sense:
 
-* **Small utility types**
+- **Small utility types**
   A tiny wrapper like:
 
   ```cpp
@@ -238,9 +242,10 @@ Despite the complexities, I’ve heard of a few niche scenarios where a universa
   ```
 
   Folding everything into one overload saved a few lines without hurting clarity.
-* **Metaprogramming toy libraries**
+
+- **Metaprogramming toy libraries**
   When your class is entirely header-only, heavily templated, and you don’t care about human-readability.
-* **Experimentation & teaching**
+- **Experimentation & teaching**
   As a thought experiment in C++ mastery courses, to show how far you can push the language.
 
 On a large, production-quality codebase? I’d usually stick with explicit overloads.
@@ -269,8 +274,8 @@ I’ve toyed with it in small, self-contained contexts. Personally, I find the c
 
 If you must support older compilers:
 
-* Fall back to SFINAE with `std::enable_if_t` instead of `requires`.
-* Avoid default arguments in the template, and provide an explicit default ctor.
+- Fall back to SFINAE with `std::enable_if_t` instead of `requires`.
+- Avoid default arguments in the template, and provide an explicit default ctor.
 
 ---
 
@@ -302,6 +307,6 @@ Happy coding!
 
 ### Further reading
 
-* [noexcept specifier (cppreference)](https://en.cppreference.com/w/cpp/language/noexcept)
-* [if constexpr (cppreference)](https://en.cppreference.com/w/cpp/language/if_constexpr)
-* [Template parameter defaults (cppreference)](https://en.cppreference.com/w/cpp/language/template_parameters)
+- [noexcept specifier (cppreference)](https://en.cppreference.com/w/cpp/language/noexcept)
+- [if constexpr (cppreference)](https://en.cppreference.com/w/cpp/language/if_constexpr)
+- [Template parameter defaults (cppreference)](https://en.cppreference.com/w/cpp/language/template_parameters)

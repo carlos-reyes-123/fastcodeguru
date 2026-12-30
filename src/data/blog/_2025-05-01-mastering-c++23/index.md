@@ -390,15 +390,15 @@ std::expected<size_t, std::string> send_message(
 
 As with any new C++ standard, compiler support varies. Here's the current state of C++23 support in major compilers:
 
-| Feature | GCC 13 | Clang 17 | MSVC 19.36 |
-|---------|--------|----------|------------|
-| if consteval | ✅ | ✅ | ✅ |
-| auto(x) | ✅ | ✅ | ✅ |
-| std::expected | ✅ | ✅ | ✅ |
-| std::generator | ✅ | ✅ | Partial |
-| std::flat_map | ✅ | Partial | Partial |
-| Multidimensional subscript | ✅ | ✅ | ✅ |
-| std::stacktrace | ✅ | Partial | ✅ |
+| Feature                    | GCC 13 | Clang 17 | MSVC 19.36 |
+| -------------------------- | ------ | -------- | ---------- |
+| if consteval               | ✅     | ✅       | ✅         |
+| auto(x)                    | ✅     | ✅       | ✅         |
+| std::expected              | ✅     | ✅       | ✅         |
+| std::generator             | ✅     | ✅       | Partial    |
+| std::flat_map              | ✅     | Partial  | Partial    |
+| Multidimensional subscript | ✅     | ✅       | ✅         |
+| std::stacktrace            | ✅     | Partial  | ✅         |
 
 > ⚠️ **Portability Note**: If you're working on cross-platform code, be cautious about relying heavily on features with partial support. Consider using feature test macros to conditionally compile code based on available features.
 
@@ -447,4 +447,4 @@ What C++23 features are you most excited about? Have you already started integra
 
 ---
 
-*Do you have questions about C++23 or experiences you'd like to share? Leave a comment below or reach out on GitHub, X, LinkedIn, or email (links on the homepage). I'm always interested in hearing how other developers are using these new features!*
+_Do you have questions about C++23 or experiences you'd like to share? Leave a comment below or reach out on GitHub, X, LinkedIn, or email (links on the homepage). I'm always interested in hearing how other developers are using these new features!_

@@ -22,7 +22,7 @@ tags        = [
 
 Four minutes. That’s how long it took ChatGPT to return a complete program from a homework PDF. The code compiled. The sample tests went green. Two days later, in office hours, the student could not explain a single function. Not the loop bound. Not the swap. Not why the index was `n - i` instead of `n - 1 - i`. They were more lost than before they pasted anything.
 
-I use ChatGPT and Claude every day. I am not going to tell you to throw them out. I *am* going to tell you that pasting the PDF is how you become a tourist in your own repository: you can point at the buildings, you cannot say who lives there.
+I use ChatGPT and Claude every day. I am not going to tell you to throw them out. I _am_ going to tell you that pasting the PDF is how you become a tourist in your own repository: you can point at the buildings, you cannot say who lives there.
 
 There are two failure modes.
 
@@ -32,7 +32,7 @@ The second is worse, and it does not need a detector. You ship code you cannot e
 
 If you are a parent reading this because a semester of green checkmarks turned into a midterm crater: this is usually why. The homework was never the product. The homework was practice for a closed-book hour.
 
-The rest of this article is the workflow I actually want students to use. It is the same shape as a tutoring session. Attempt first. Ask the model to explain the *problem*. Build a mental model. Write the code yourself. Then make the model grill *you*. If you cannot say every line out loud, you do not submit it.
+The rest of this article is the workflow I actually want students to use. It is the same shape as a tutoring session. Attempt first. Ask the model to explain the _problem_. Build a mental model. Write the code yourself. Then make the model grill _you_. If you cannot say every line out loud, you do not submit it.
 
 Python, Java, C++ — the prompts transfer. The code below is C++17, the dialect a lot of CS 2 courses still live in. Compile line at the bottom of each snippet.
 
@@ -42,7 +42,7 @@ People argue this as a moral binary: virtuous struggle versus cheating machine. 
 
 The useful split is different.
 
-- Using a model to understand a problem, check an invariant, or interrogate *your* code is how working programmers already operate.
+- Using a model to understand a problem, check an invariant, or interrogate _your_ code is how working programmers already operate.
 - Submitting model output you cannot reconstruct from a blank page is cheating under almost every honor code I have seen, and it is also a terrible study method.
 
 Those two sentences are doing different jobs. Integrity is the first. The exam is the second. You can lose on either one independently.
@@ -63,7 +63,7 @@ This is not a vibe. It is a sequence. Skip a step and the later prompts turn bac
 
 Paper or editor. Timer on. Phone down.
 
-You are not trying to finish. You are trying to *load the problem into your head* so that the next questions you ask are yours, not the model’s.
+You are not trying to finish. You are trying to _load the problem into your head_ so that the next questions you ask are yours, not the model’s.
 
 In that window, produce four artifacts. Write them down, even if they are ugly.
 
@@ -84,7 +84,7 @@ This is the step almost nobody does, and it is the one that separates “study t
 
 You have a contract draft from step 1. Now you want the model to argue with it.
 
-Paste the *problem statement* if your course allows that. Do not paste “write the function.” Ask for a restatement in input/output/invariants. Then compare it to what you wrote.
+Paste the _problem statement_ if your course allows that. Do not paste “write the function.” Ask for a restatement in input/output/invariants. Then compare it to what you wrote.
 
 A typical CS 2 prompt (legal, useful):
 
@@ -100,7 +100,7 @@ Problem:
 [paste the problem text only]
 ```
 
-What you are listening for: disagreements with *your* notes. If the model says “the input is sorted” and you missed that, that sentence is worth more than 40 lines of C++. If the model invents a constraint that is not in the handout, that is also information — the model hallucinates specs the same way it hallucinates APIs. Check the PDF. The PDF wins.
+What you are listening for: disagreements with _your_ notes. If the model says “the input is sorted” and you missed that, that sentence is worth more than 40 lines of C++. If the model invents a constraint that is not in the handout, that is also information — the model hallucinates specs the same way it hallucinates APIs. Check the PDF. The PDF wins.
 
 Do not let it “helpfully” continue into a solution. If it starts writing code, stop it.
 
@@ -112,7 +112,7 @@ Stop. No code. I will ask for an algorithm later if I need one. Finish the contr
 
 An invariant is a fact that stays true while the code runs. “Everything left of `i` is already the answer.” “`lo` is the first index that might still be the insertion point.” CS 1 does not always use the word. The exam still tests the idea, usually by asking you to trace.
 
-Ask for the model of the *data*, not a tour of syntax.
+Ask for the model of the _data_, not a tour of syntax.
 
 ```text
 I am not ready for code.
@@ -143,13 +143,13 @@ Rules I use in session:
 - No tab-complete from the model. No “continue this function.”
 - Match the course dialect. If the class has not done `auto`, do not use `auto`. If they want a `for` loop, a Python one-liner is the wrong answer even when it is right.
 - Compile with warnings on. For the C++ below: `g++ -std=c++17 -Wall -Wextra`. If you have sanitizers, turn them on too: `-fsanitize=address,undefined`. GCC 13+ and Clang 17+ handle those flags without drama. MSVC 19.4x / Visual Studio 2022 has `/fsanitize=address`. A lot of student labs still ship an older `g++`; ASan/UBSan have been around for years, so if the flag is rejected it is an install problem, not a “maybe some compilers” mystery.
-- Run the edge cases from step 3 *before* you congratulate yourself.
+- Run the edge cases from step 3 _before_ you congratulate yourself.
 
 You are allowed to look at your notes from steps 2 and 3. That is the point of those steps. You are not allowed to look at a solution dump and retype it. Retyping is how you get to office hours with a working file and an empty head.
 
-If you stall on syntax — “how do I take a `const vector<int>&`” — ask *that* question, isolated. Syntax lookup is what documentation is for. “Write the function” is not syntax lookup.
+If you stall on syntax — “how do I take a `const vector<int>&`” — ask _that_ question, isolated. Syntax lookup is what documentation is for. “Write the function” is not syntax lookup.
 
-### 5. Paste *your* code and ask the model to grill you
+### 5. Paste _your_ code and ask the model to grill you
 
 Not “review this.” Reviewing is how the model politely rewrites your homework. Grilling is a viva. You want questions, not a patch.
 
@@ -317,17 +317,17 @@ It compiles. On some sizes it even looks plausible. Run it.
 
 Input: `{10, 20, 30, 40, 50}`, `n = 4` — so the prefix is `10, 20, 30, 40` and `50` must not move.
 
-| `i` | swap | vector after swap |
-|---|---|---|
-| 0 | `a[0]` ↔ `a[4]` | `{50, 20, 30, 40, 10}` |
-| 1 | `a[1]` ↔ `a[3]` | `{50, 40, 30, 20, 10}` |
+| `i` | swap            | vector after swap      |
+| --- | --------------- | ---------------------- |
+| 0   | `a[0]` ↔ `a[4]` | `{50, 20, 30, 40, 10}` |
+| 1   | `a[1]` ↔ `a[3]` | `{50, 40, 30, 20, 10}` |
 
 Two failures at once. The prefix is wrong, and we mutated `a[4]`, which the contract said not to touch. A student who only ran `n == a.size()` might never see it. `n` equal to the size is the happy path this bug can hide on, depending on luck and the last swap.
 
 How a student who did steps 1–3 catches it, without any model:
 
 - The last index of a prefix of length `n` is `n - 1`. Always. They would have written that on paper in minute ten.
-- They would have traced `n = 4` by hand *before* coding, because “already the full array” is a lousy first example.
+- They would have traced `n = 4` by hand _before_ coding, because “already the full array” is a lousy first example.
 - They would have asked, out loud: “Am I allowed to write `a[n]`?” For `n == a.size()`, `a[n]` is out of bounds. Undefined behavior. The sanitizer build is the one that turns that from a vibes discussion into a stack trace.
 
 The fix is one expression, and I want you to derive it, not memorize it: swap `a[i]` with `a[n - 1 - i]`. Then trace `{10, 20, 30, 40, 50}` / `n = 4` again. `50` stays. The prefix becomes `{40, 30, 20, 10}`.
@@ -359,7 +359,7 @@ I am not going to do your homework. Here is a cousin you can actually run, and t
 
 - Input: `const std::vector<int>& a` (read-only), `int target`.
 - Precondition: `a` is sorted ascending. May contain duplicates. May be empty.
-- Output: `true` if two *different indices* sum to `target`, else `false`.
+- Output: `true` if two _different indices_ sum to `target`, else `false`.
 - Must not mutate `a`.
 - Watch overflow: `a[i] + a[j]` may not fit in `int`.
 
@@ -417,19 +417,19 @@ The usual CS 2 pattern I see is the reverse: green tests, then a tracing questio
 
 These three systems do not score the same thing. If you only satisfy the first two, the third will still flatten you.
 
-| Question the course is actually asking | Autograder | ChatGPT (naive paste) | Exam / office hours |
-|---|---|---|---|
-| Does the happy path work on the sample? | Yes, that is most of the points it can see | Yes, that is what it is best at | Maybe one part of one question |
-| Empty, size 1, already sorted, negatives | If the hidden tests exist | Often missed unless you demand them | Extremely popular |
-| Must not mutate the input | Only if they check identity / old copy | Frequently ignored (`&` vs copy vs `const`) | “What does this call do to `v`?” |
-| Off-by-one on the last index | Sometimes | Classic failure mode | Tracing question |
-| Can you state the invariant? | Never | Will recite one if asked — *for you* | You have to speak |
-| Can you write it from a blank page? | Never | The whole point of a naive paste is skipping this | The whole point of the exam |
-| Dialect the course taught | Sometimes style-checked | Will happily use `auto`, Python tricks, libraries you have not seen | Using untaught toys can score zero |
+| Question the course is actually asking   | Autograder                                 | ChatGPT (naive paste)                                               | Exam / office hours                |
+| ---------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------- | ---------------------------------- |
+| Does the happy path work on the sample?  | Yes, that is most of the points it can see | Yes, that is what it is best at                                     | Maybe one part of one question     |
+| Empty, size 1, already sorted, negatives | If the hidden tests exist                  | Often missed unless you demand them                                 | Extremely popular                  |
+| Must not mutate the input                | Only if they check identity / old copy     | Frequently ignored (`&` vs copy vs `const`)                         | “What does this call do to `v`?”   |
+| Off-by-one on the last index             | Sometimes                                  | Classic failure mode                                                | Tracing question                   |
+| Can you state the invariant?             | Never                                      | Will recite one if asked — _for you_                                | You have to speak                  |
+| Can you write it from a blank page?      | Never                                      | The whole point of a naive paste is skipping this                   | The whole point of the exam        |
+| Dialect the course taught                | Sometimes style-checked                    | Will happily use `auto`, Python tricks, libraries you have not seen | Using untaught toys can score zero |
 
 Read the last two rows again. The model is optimizing for a finished artifact. The exam is optimizing for whether the artifact is inside your head. Those goals only line up if you write the code.
 
-> **Pro tip:** Hidden tests are not magic. They are the edge-case list from step 3. If you generate that list *before* coding, you are writing the hidden tests yourself. That is the whole trick.
+> **Pro tip:** Hidden tests are not magic. They are the edge-case list from step 3. If you generate that list _before_ coding, you are writing the hidden tests yourself. That is the whole trick.
 
 ## Academic integrity, without the sermon
 
@@ -439,7 +439,7 @@ What does not differ much:
 
 - Submitting work you could not produce yourself is the thing they are trying to forbid, whatever words they use.
 - “The model wrote it, I read it once” is not authorship.
-- Asking a model to explain a concept, generate extra practice, or grill your own function is the same *family* of behavior as using the textbook’s solution sketch after you attempted the problem — which many courses already have rules for. Follow those rules.
+- Asking a model to explain a concept, generate extra practice, or grill your own function is the same _family_ of behavior as using the textbook’s solution sketch after you attempted the problem — which many courses already have rules for. Follow those rules.
 
 I will not pretend detection is imaginary. I also will not pretend detection is the interesting part. The interesting part is that the exam is a detector that does not need Turnitin. It hands you a related problem and a pen.
 
@@ -449,7 +449,7 @@ If you need a practical rule that survives most syllabi: **attempt, understand, 
 
 **The model is confidently wrong.** It will invent a `std::vector` method that does not exist, or claim a loop is `O(n)` when you `erase` from the front of a vector on every hit (`erase` in the middle of `std::vector` is linear in the tail, so the nested version is quadratic). Check [cppreference](https://en.cppreference.com/) for the API, not the chat window. If you need complexity, reason about what each line does to the container; do not accept a Big-O from a paragraph of vibes.
 
-**You stop generating examples.** Once the model is in the loop, students quit drawing arrays. Then nobody ever notices `n - i`. The 20-minute attempt is there to make the drawing happen *before* the fluent paragraph appears.
+**You stop generating examples.** Once the model is in the loop, students quit drawing arrays. Then nobody ever notices `n - i`. The 20-minute attempt is there to make the drawing happen _before_ the fluent paragraph appears.
 
 **Dialect drift.** The model writes C++20 ranges, or Python slicing, or a Java `HashMap` in a course that is testing whether you can walk a linked list. Even when the tool is allowed, untaught features can score zero. Ask:
 
@@ -461,11 +461,11 @@ List every language feature in my code that a CS 2 course doing C++17 vectors/lo
 
 **Office hours become a reading of the model’s comments.** If you need the comments to explain the function, the comments are a confession. Delete the comments and try again. If it falls apart, you found the line you do not own.
 
-**The PDF dump includes other people’s solutions.** Course PDFs sometimes contain starter code, later a solution sketch, later a classmate’s paste in the same chat. Models will blend all of it. You now have a novelty problem *and* an integrity problem. New chat. Problem text only. Your code only.
+**The PDF dump includes other people’s solutions.** Course PDFs sometimes contain starter code, later a solution sketch, later a classmate’s paste in the same chat. Models will blend all of it. You now have a novelty problem _and_ an integrity problem. New chat. Problem text only. Your code only.
 
 > **Pro tip:** One chat per assignment, and the first message is your contract, not the PDF. If the thread starts with a solution request, the rest of the thread is contaminated. Start over.
 
-> **Gotcha:** “I used AI but I understand it now” is a claim. The test is: close the laptop, write the function on paper, trace the empty case. If you cannot, you do not understand it now. You understand it *while looking at it*, which is the office-hours failure mode from the first paragraph.
+> **Gotcha:** “I used AI but I understand it now” is a claim. The test is: close the laptop, write the function on paper, trace the empty case. If you cannot, you do not understand it now. You understand it _while looking at it_, which is the office-hours failure mode from the first paragraph.
 
 ## What to do this week
 
@@ -474,6 +474,6 @@ Do this on the next assignment, not after the midterm.
 1. Set a 25-minute timer. Produce a contract, two examples, a failed attempt, and a question list. If you finish early and can explain it, you are done with the model.
 2. Ask for a contract restatement and a mental model. Cut the thread if code appears.
 3. Write the function yourself in the course dialect. `g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined` (or the Python equivalent: run the empty list, run a case that must not mutate).
-4. Paste *your* code into the grill prompt. Answer out loud. Fix *yourself*.
+4. Paste _your_ code into the grill prompt. Answer out loud. Fix _yourself_.
 5. Stand up and explain every decision line. If you cannot, it does not ship.
 6. Save the five legal prompts in a note. Delete the three cheating prompts if they are already in your history. They are not a shortcut. They are how you arrive in office hours unable to name your own functions.

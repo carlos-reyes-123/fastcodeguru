@@ -53,7 +53,7 @@ print(add_item("shield"))
 
 Most people write `['sword']` then `['shield']`. Python prints `['sword']` then `['sword', 'shield']`.
 
-That isn't a compiler bug. It isn't "Python being weird." It is the language doing exactly what it said it would do, and your mental model of *variables* is the thing that is wrong.
+That isn't a compiler bug. It isn't "Python being weird." It is the language doing exactly what it said it would do, and your mental model of _variables_ is the thing that is wrong.
 
 I still see this one in interviews. I still see it in production. I still see language models emit it with a docstring that claims the list is empty every call. The quiz never got old because the mistake is not trivia. It is the object model.
 
@@ -151,7 +151,7 @@ The fix is the one in the FAQ: default to `None`, allocate inside. Use `is None`
 
 > **Gotcha:** `def f(xs=None): xs = xs or []` looks like the fix. It is not. A caller who passes `[]` — a valid empty collection — gets it thrown away. Same trap as `name = name or "anonymous"` when `""` is a legal name.
 
-The counterargument I hear: "But you can use a mutable default as a memoization cache." You can. The FAQ even shows it. I almost never want that. It is implicit global state hanging off a function object, it is a nightmare to test, and `functools.cache` / `functools.lru_cache` already exist. If I *do* want a cache parameter for tests, I make it keyword-only and name it `_cache`, so nobody trips into it.
+The counterargument I hear: "But you can use a mutable default as a memoization cache." You can. The FAQ even shows it. I almost never want that. It is implicit global state hanging off a function object, it is a nightmare to test, and `functools.cache` / `functools.lru_cache` already exist. If I _do_ want a cache parameter for tests, I make it keyword-only and name it `_cache`, so nobody trips into it.
 
 ```python
 from functools import cache
@@ -182,7 +182,7 @@ The lambdas did not capture **values**. They captured the **name** `x`. Lookup h
 
 This is not a lambda special. Nested `def` does the same thing. The usual CS 2 pattern is a GUI or a game: you build buttons in a loop, each supposed to select a different item, and every button selects the last item.
 
-Fix by binding a value at definition time. A default argument is the idiomatic trick, because defaults *are* evaluated at `def` time — the same fact that just burned you.
+Fix by binding a value at definition time. A default argument is the idiomatic trick, because defaults _are_ evaluated at `def` time — the same fact that just burned you.
 
 ```python
 # Python 3.12+
@@ -259,7 +259,7 @@ def foo():
 
 `foo()` raises `UnboundLocalError: cannot access local variable 'x' where it is not associated with a value`.
 
-Python decides *at compile time* whether a name is local to a function. If the function contains any assignment to `x` — including `x += 1`, `x = ...`, or even an `x =` that never runs — `x` is local for the **entire** function. The `print(x)` at the top is not reading the global. It is reading a local that has not been bound yet.
+Python decides _at compile time_ whether a name is local to a function. If the function contains any assignment to `x` — including `x += 1`, `x = ...`, or even an `x =` that never runs — `x` is local for the **entire** function. The `print(x)` at the top is not reading the global. It is reading a local that has not been bound yet.
 
 ```python
 def sneaky(flag: bool) -> None:
@@ -521,19 +521,19 @@ If you need the exception after the block, bind another name inside the `except`
 
 Here is the cheat sheet I actually want on the desk during a quiz. Not as a substitute for the object model — as a check that you applied it.
 
-| What they show you | Naive answer | What Python does | The rule |
-|---|---|---|---|
-| `def f(x=[])` then two calls | two empty lists | one shared list | defaults evaluated at `def` time |
-| `lambda: i` built in a loop | each `i` frozen | all see the last `i` | closures look up names at call time |
-| `print(x); x += 1` with global `x` | prints the global | `UnboundLocalError` | any assignment makes `x` local for the whole function |
-| `t[0] += [1]` for `t = ([],)` | error, `t` unchanged | error, **and** `t[0]` grew | `__iadd__` mutates, then the assign fails |
-| `[[0]*w]*h` then `A[0][0]=1` | one cell changes | a whole column changes | `*` copies references |
-| `class C: items=[]` | per-instance lists | one list on the class | mutation ≠ instance assignment |
-| `257 is 257` after `int("257")` | `True` | `False` (CPython) | `is` is identity; intern is an optimizer |
-| `False == False in [False]` | `False` | `True` | chained comparisons are `and` chains |
-| `{True: "a", 1: "b"}` | two entries | `{True: "b"}` | `bool` is `int`; equal keys collapse |
-| `xs = xs.sort()` | sorted list | `None` | in-place methods return `None` |
-| `x or []` with `x == []` | keep the `[]` | throw it away | `or` tests truthiness, not `None` |
+| What they show you                 | Naive answer         | What Python does           | The rule                                              |
+| ---------------------------------- | -------------------- | -------------------------- | ----------------------------------------------------- |
+| `def f(x=[])` then two calls       | two empty lists      | one shared list            | defaults evaluated at `def` time                      |
+| `lambda: i` built in a loop        | each `i` frozen      | all see the last `i`       | closures look up names at call time                   |
+| `print(x); x += 1` with global `x` | prints the global    | `UnboundLocalError`        | any assignment makes `x` local for the whole function |
+| `t[0] += [1]` for `t = ([],)`      | error, `t` unchanged | error, **and** `t[0]` grew | `__iadd__` mutates, then the assign fails             |
+| `[[0]*w]*h` then `A[0][0]=1`       | one cell changes     | a whole column changes     | `*` copies references                                 |
+| `class C: items=[]`                | per-instance lists   | one list on the class      | mutation ≠ instance assignment                        |
+| `257 is 257` after `int("257")`    | `True`               | `False` (CPython)          | `is` is identity; intern is an optimizer              |
+| `False == False in [False]`        | `False`              | `True`                     | chained comparisons are `and` chains                  |
+| `{True: "a", 1: "b"}`              | two entries          | `{True: "b"}`              | `bool` is `int`; equal keys collapse                  |
+| `xs = xs.sort()`                   | sorted list          | `None`                     | in-place methods return `None`                        |
+| `x or []` with `x == []`           | keep the `[]`        | throw it away              | `or` tests truthiness, not `None`                     |
 
 ## Deep dive: hashing, frozen dataclasses, and what Python 3.14 changed
 
@@ -653,5 +653,5 @@ I do not want you memorizing twenty party tricks. I want you to see one machine 
 - [Programming FAQ](https://docs.python.org/3/faq/programming.html) — mutable defaults, `UnboundLocalError`, late-binding closures, `+=` on tuples, multidimensional lists.
 - [Data model](https://docs.python.org/3/reference/datamodel.html) — identity, type, value; mutability; `__eq__` / `__hash__`.
 - [What’s New in Python 3.14](https://docs.python.org/3/whatsnew/3.14.html) — deferred annotations (PEP 649 / 749), template strings (PEP 750).
-- Luciano Ramalho, *Fluent Python* — the names-and-objects chapter is the one I send people to when the FAQ is not enough.
+- Luciano Ramalho, _Fluent Python_ — the names-and-objects chapter is the one I send people to when the FAQ is not enough.
 - [PEP 8](https://peps.python.org/pep-0008/) — `is None`, and the rest of the comparisons people skip.

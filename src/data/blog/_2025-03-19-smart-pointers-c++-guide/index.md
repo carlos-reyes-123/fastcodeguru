@@ -45,9 +45,9 @@ In modern C++, memory management is both a powerful tool and a thorny pitfall. R
 
 Smart pointers in the `<memory>` header provide clear ownership models:
 
-* **`std::unique_ptr<T>`**: Exclusive ownership, zero-overhead abstraction for RAII.
-* **`std::shared_ptr<T>`**: Shared ownership with atomic reference counting.
-* **`std::weak_ptr<T>`**: Non-owning weak reference to a shared object, breaks reference cycles.
+- **`std::unique_ptr<T>`**: Exclusive ownership, zero-overhead abstraction for RAII.
+- **`std::shared_ptr<T>`**: Shared ownership with atomic reference counting.
+- **`std::weak_ptr<T>`**: Non-owning weak reference to a shared object, breaks reference cycles.
 
 Each has its niche, and choosing the right one can make the difference between rock-solid code and subtle leaks or performance cliffs.
 
@@ -86,8 +86,8 @@ By using `std::make_unique`, we avoid potential issues with exception-safety and
 
 #### Caveats and Gotchas
 
-* **Move-only Semantics**: `unique_ptr` cannot be copied, only moved. This prevents unintended sharing but can complicate container algorithms.
-* **Array Deletion**: To manage `T[]`, use `std::unique_ptr<T[]>`, as `delete[]` is required.
+- **Move-only Semantics**: `unique_ptr` cannot be copied, only moved. This prevents unintended sharing but can complicate container algorithms.
+- **Array Deletion**: To manage `T[]`, use `std::unique_ptr<T[]>`, as `delete[]` is required.
 
 ### Personal Anecdote
 
@@ -135,15 +135,15 @@ To assign atomically, you’d need `std::atomic<std::shared_ptr<T>>` (available 
 
 **Pros:**
 
-* Automatic, exception-safe lifetime management.
-* Thread-safe reference counting.
-* Custom deleters for custom cleanup logic.
+- Automatic, exception-safe lifetime management.
+- Thread-safe reference counting.
+- Custom deleters for custom cleanup logic.
 
 **Cons:**
 
-* Non-trivial performance overhead: atomic ops can cost dozens of cycles.
-* Risk of cyclic references causing leaks.
-* Shared ownership can obscure clear resource ownership semantics.
+- Non-trivial performance overhead: atomic ops can cost dozens of cycles.
+- Risk of cyclic references causing leaks.
+- Shared ownership can obscure clear resource ownership semantics.
 
 ## `std::weak_ptr`: The Specialized Observer
 
@@ -175,13 +175,13 @@ In large game engines, loading textures on demand and keeping them in a cache he
 
 **Pros:**
 
-* Prevents ownership cycles between `shared_ptr`s.
-* Ideal for caches and observer patterns.
+- Prevents ownership cycles between `shared_ptr`s.
+- Ideal for caches and observer patterns.
 
 **Cons:**
 
-* Slight overhead for `weak_count` maintenance.
-* Must always check validity via `.expired()` or `.lock()`.
+- Slight overhead for `weak_count` maintenance.
+- Must always check validity via `.expired()` or `.lock()`.
 
 ## Pitfalls of Passing Smart Pointers by Reference
 
@@ -200,8 +200,8 @@ void process(std::shared_ptr<Foo> ptrCopy);
 
 ### Cons of Passing by Reference
 
-* **Unintended Mutations**: The callee might reset or reassign the reference, altering caller’s state.
-* **Hidden Cost**: It’s less obvious that the reference count is not incremented when binding a const reference, possibly leading to dangling pointers if the caller’s `shared_ptr` goes out of scope.
+- **Unintended Mutations**: The callee might reset or reassign the reference, altering caller’s state.
+- **Hidden Cost**: It’s less obvious that the reference count is not incremented when binding a const reference, possibly leading to dangling pointers if the caller’s `shared_ptr` goes out of scope.
 
 > **Tip:** If you only need read-only access, consider passing a raw pointer or reference to `T` (i.e., `const T*` or `const T&`) to avoid reference counting overhead.
 
@@ -217,9 +217,9 @@ void process(std::shared_ptr<Foo> ptrCopy);
 
 Most standard library implementations (libstdc++, libc++, and MSVC STL) fully support C++23 smart pointers. However, minor performance differences exist:
 
-* **GCC/libstdc++**: Highly optimized atomic ref-counts; fastest in microbenchmarks on Linux x86\_64.
-* **Clang/libc++**: Comparable performance; pay attention to custom deleter storage size in control block.
-* **MSVC STL**: Historically slower atomics on Windows, but recent VS2022 updates have narrowed the gap.
+- **GCC/libstdc++**: Highly optimized atomic ref-counts; fastest in microbenchmarks on Linux x86\_64.
+- **Clang/libc++**: Comparable performance; pay attention to custom deleter storage size in control block.
+- **MSVC STL**: Historically slower atomics on Windows, but recent VS2022 updates have narrowed the gap.
 
 > **Caveat:** On embedded or real-time systems without full `<atomic>` support, `shared_ptr` may not be available or may degrade to non-atomic ref counts. Check your platform’s documentation before relying on them in safety-critical code.
 
@@ -231,11 +231,11 @@ Most standard library implementations (libstdc++, libc++, and MSVC STL) fully su
 
 ## Best Practices and Recommendations
 
-* **Default to `unique_ptr`** for exclusive ownership—its performance is on par with raw pointers, and it communicates intent clearly.
-* **Use `shared_ptr` sparingly**: adopt it only when you truly need shared ownership across unpredictable lifetimes.
-* **Leverage `weak_ptr`** in caches and observer patterns to prevent cycles and stale references.
-* **Avoid passing smart pointers by reference**, unless you have a specific reason; prefer by-value (for `shared_ptr`) or raw/reference to `T` (for read-only access).
-* **Prefer `std::make_unique` and `std::make_shared`**: these avoid separate allocations and improve performance, especially `make_shared`, which coalesces the control block and data.
+- **Default to `unique_ptr`** for exclusive ownership—its performance is on par with raw pointers, and it communicates intent clearly.
+- **Use `shared_ptr` sparingly**: adopt it only when you truly need shared ownership across unpredictable lifetimes.
+- **Leverage `weak_ptr`** in caches and observer patterns to prevent cycles and stale references.
+- **Avoid passing smart pointers by reference**, unless you have a specific reason; prefer by-value (for `shared_ptr`) or raw/reference to `T` (for read-only access).
+- **Prefer `std::make_unique` and `std::make_shared`**: these avoid separate allocations and improve performance, especially `make_shared`, which coalesces the control block and data.
 
 > **Callout – Performance Tip:** `std::make_shared` typically performs a single allocation for both the control block and the object, offering better cache locality compared to separate allocations.
 
@@ -247,9 +247,9 @@ Smart pointers in C++23 are not a one-size-fits-all cure, but they provide robus
 
 ### Further Reading
 
-* `std::unique_ptr` reference: [https://en.cppreference.com/w/cpp/memory/unique\_ptr](https://en.cppreference.com/w/cpp/memory/unique_ptr)
-* `std::shared_ptr` reference: [https://en.cppreference.com/w/cpp/memory/shared\_ptr](https://en.cppreference.com/w/cpp/memory/shared_ptr)
-* `std::weak_ptr` reference: [https://en.cppreference.com/w/cpp/memory/weak\_ptr](https://en.cppreference.com/w/cpp/memory/weak_ptr)
-* Herb Sutter on smart pointers: [https://herbsutter.com/2013/06/05/gotw-91-solution-smart-pointers/](https://herbsutter.com/2013/06/05/gotw-91-solution-smart-pointers/)
+- `std::unique_ptr` reference: [https://en.cppreference.com/w/cpp/memory/unique\_ptr](https://en.cppreference.com/w/cpp/memory/unique_ptr)
+- `std::shared_ptr` reference: [https://en.cppreference.com/w/cpp/memory/shared\_ptr](https://en.cppreference.com/w/cpp/memory/shared_ptr)
+- `std::weak_ptr` reference: [https://en.cppreference.com/w/cpp/memory/weak\_ptr](https://en.cppreference.com/w/cpp/memory/weak_ptr)
+- Herb Sutter on smart pointers: [https://herbsutter.com/2013/06/05/gotw-91-solution-smart-pointers/](https://herbsutter.com/2013/06/05/gotw-91-solution-smart-pointers/)
 
-*Happy coding!*
+_Happy coding!_
