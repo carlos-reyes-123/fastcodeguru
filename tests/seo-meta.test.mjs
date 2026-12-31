@@ -254,6 +254,26 @@ test("default social image is a 1200x630 PNG in the build output", () => {
   assert.equal(buffer.readUInt32BE(20), 630, "unexpected image height");
 });
 
+test("sitemap excludes tag pages", () => {
+  const sitemapFile = path.join(distDir, "sitemap-0.xml");
+  assert.ok(existsSync(sitemapFile), "missing sitemap-0.xml");
+  const xml = readFileSync(sitemapFile, "utf8");
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    match => new URL(decodeHtml(match[1])).pathname
+  );
+
+  assert.ok(paths.includes("/"), "sitemap is missing the home page");
+  assert.ok(
+    paths.some(p => p.startsWith("/posts/")),
+    "sitemap is missing post pages"
+  );
+  assert.deepEqual(
+    paths.filter(p => p === "/tags" || p.startsWith("/tags/")),
+    [],
+    "tag pages leaked into the sitemap"
+  );
+});
+
 test("tag pages are marked noindex, follow and other pages are not", () => {
   const failures = [];
 

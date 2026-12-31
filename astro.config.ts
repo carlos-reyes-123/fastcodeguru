@@ -13,7 +13,11 @@ export default defineConfig({
   site: SITE.website,
   integrations: [
     sitemap({
-      filter: page => SITE.showArchives || !page.endsWith("/archives"),
+      filter: page => {
+        const { pathname } = new URL(page);
+        if (pathname === "/tags" || pathname.startsWith("/tags/")) return false;
+        return SITE.showArchives || !page.endsWith("/archives");
+      },
     }),
   ],
   markdown: {
