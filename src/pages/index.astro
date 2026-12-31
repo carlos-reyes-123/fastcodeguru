@@ -22,7 +22,9 @@ const featuredPost = sortedPosts.find(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(post => post !== featuredPost);
 ---
 
-<Layout>
+<Layout
+  description="Software engineering with AI, from first design to tested code"
+>
   <Header />
   <main id="main-content" data-layout="index">
     <section id="hero" class="pt-8 pb-6">

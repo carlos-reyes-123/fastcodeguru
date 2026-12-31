@@ -67,7 +67,7 @@ Six months later you come along with essentially the same problem. You're writin
 
 How much of that earlier conversation could you use?
 
-Quite a bit, I suspect. Including the part where we ruled out the algorithm that might be exactly right for *you*.
+Quite a bit, I suspect. Including the part where we ruled out the algorithm that might be exactly right for _you_.
 
 That's why I started [AlgSpec](https://algspec.org/). **I want to make those first two steps reusable.**
 
@@ -77,7 +77,7 @@ I used the most powerful AI model I could find, GPT Astra 6.3, to write the init
 
 ## Why I call these design patterns
 
-One of the things I liked about *Design Patterns* by Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides was what happened to a design discussion once two programmers had read the book.
+One of the things I liked about _Design Patterns_ by Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides was what happened to a design discussion once two programmers had read the book.
 
 Say I'm writing an editor and I want to support undo. We start talking about the Command pattern. Very quickly we get to an interesting question. How much information do I have to save to undo a delete?
 
@@ -119,7 +119,7 @@ What change in my requirements would make you reverse your choice?
 Stop before writing code.
 ```
 
-The phrase I'd underline on the whiteboard is *built once*.
+The phrase I'd underline on the whiteboard is _built once_.
 
 A conventional Bloom filter lets you add keys as they arrive. You're paying for an ability you may never use. Once you have the complete set, you can consider a static structure such as a binary fuse filter. You get to do more work during construction in exchange for the possibility of a smaller filter in memory. The [binary fuse filter paper by Thomas Mueller Graf and Daniel Lemire](https://arxiv.org/abs/2201.01174) is well worth reading if that describes your application.
 
@@ -127,11 +127,11 @@ Now suppose the service also has one file that's open for appends. Every new rec
 
 I'd question the assumption that I need the same filter for every file.
 
-| What happens to the file? | What I'd try first | What could change my mind? |
-|---|---|---|
-| It's still accepting records. | An ordinary Bloom filter updated as keys arrive. | I need to remove individual keys from the filter. |
-| It's sealed and queried frequently. | Compare a binary fuse filter with the Bloom filter at the same target false positive rate. | Peak memory during construction exceeds the builder's budget. |
-| It's tiny and usually in memory. | Look up the key directly. | Measurements show enough expensive misses to justify a filter. |
+| What happens to the file?           | What I'd try first                                                                         | What could change my mind?                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| It's still accepting records.       | An ordinary Bloom filter updated as keys arrive.                                           | I need to remove individual keys from the filter.              |
+| It's sealed and queried frequently. | Compare a binary fuse filter with the Bloom filter at the same target false positive rate. | Peak memory during construction exceeds the builder's budget.  |
+| It's tiny and usually in memory.    | Look up the key directly.                                                                  | Measurements show enough expensive misses to justify a filter. |
 
 A false positive here means the filter says “possibly present” for an absent key. You open the file, check the real index, and find nothing. You wasted some time.
 
@@ -149,7 +149,7 @@ A human might type “skip files that can't contain this key.” An experienced 
 
 I'd like all three to get somewhere useful.
 
-That's why an AlgSpec document has room for ordinary descriptions of problems, alternate names, search terms, and common applications. It also has structured fields for facts a program can use to narrow a search. A relationship to another algorithm can say *when* you'd want to follow that link.
+That's why an AlgSpec document has room for ordinary descriptions of problems, alternate names, search terms, and common applications. It also has structured fields for facts a program can use to narrow a search. A relationship to another algorithm can say _when_ you'd want to follow that link.
 
 Let me show you a little piece of the sliding maximum example from version 1.2 of the specification format. The files are written in [TOML](https://toml.io/en/v1.0.0). You can read this much of one without learning TOML.
 
@@ -182,19 +182,19 @@ For that you have to read the contract.
 
 Say we record frame times in whole milliseconds. I've made the window three frames wide so we can work the example in our heads. Frames are numbered starting at zero.
 
-| Frame | 0 | 1 | 2 | 3 | 4 |
-|---|---:|---:|---:|---:|---:|
-| Time in milliseconds | 12 | 40 | 40 | 11 | 10 |
+| Frame                |   0 |   1 |   2 |   3 |   4 |
+| -------------------- | --: | --: | --: | --: | --: |
+| Time in milliseconds |  12 |  40 |  40 |  11 |  10 |
 
 I want to click on the live display and go to the **earliest** frame that took the longest in the current window. I'm interested in the onset of a slowdown. If two frames tie, taking me to the second one may put me a frame past the event I want to investigate.
 
 Work out the answer before reading the code.
 
-| Window | Worst time | Frame I want | Frame I'd get by keeping the latest tie |
-|---|---:|---:|---:|
-| 0 through 2 | 40 | 1 | 2 |
-| 1 through 3 | 40 | 1 | 2 |
-| 2 through 4 | 40 | 2 | 2 |
+| Window      | Worst time | Frame I want | Frame I'd get by keeping the latest tie |
+| ----------- | ---------: | -----------: | --------------------------------------: |
+| 0 through 2 |         40 |            1 |                                       2 |
+| 1 through 3 |         40 |            1 |                                       2 |
+| 2 through 4 |         40 |            2 |                                       2 |
 
 If your test compares frame times, both implementations get a perfect score.
 
@@ -268,11 +268,11 @@ Suppose a 12 comes in, followed by a 40. Can that 12 ever win a future window? B
 
 Now suppose a second 40 comes in. Apply the same reasoning. The new 40 will be around longer. Can we throw away the old one?
 
-No. The old one is winning *right now*.
+No. The old one is winning _right now_.
 
 That's the sentence I'd hate to lose if you rewrote my C++ in another language. Once you understand it, you can reconstruct the comparison operator. You can also tell me how to change the algorithm if the product manager decides she'd prefer to see the most recent bad frame.
 
-The spec records an *invariant*, a statement that has to be true at a particular point in the algorithm. After each insertion the frame numbers increase from front to back and their frame times never increase. The largest time is at the front.
+The spec records an _invariant_, a statement that has to be true at a particular point in the algorithm. After each insertion the frame numbers increase from front to back and their frame times never increase. The largest time is at the front.
 
 Here's a nice little code review question. Does the buggy program obey that invariant?
 
@@ -288,7 +288,7 @@ That's why I want the reasoning in the document along with the steps. It's also 
 
 If I asked you to come up with a hundred test cases for this routine, how many would have two equal maxima separated by a smaller value, with the first maximum about to expire?
 
-I'd rather arrange for the computer to have very little choice in the matter. Give it just three values, −1, 0, and 1. Have it generate every sequence of length zero through seven. For each sequence of length *n*, try every integer width from −1 through *n* + 1.
+I'd rather arrange for the computer to have very little choice in the matter. Give it just three values, −1, 0, and 1. Have it generate every sequence of length zero through seven. For each sequence of length _n_, try every integer width from −1 through _n_ + 1.
 
 That last bit comes from the contract. Reject nonpositive widths. If the width is valid but there aren't enough samples to fill a window, produce no results. An empty sequence with width zero is an especially good test of which rule takes precedence.
 
@@ -458,7 +458,7 @@ reversed, then restore the correct rule and run the suite.
 Report what you ran, what failed, and what you couldn't verify.
 ```
 
-Notice how much of that prompt is about *my profiler*. I didn't have to teach the model how a monotonic deque works. That's the part I wanted to write once.
+Notice how much of that prompt is about _my profiler_. I didn't have to teach the model how a monotonic deque works. That's the part I wanted to write once.
 
 ## An experiment for your next code review
 
