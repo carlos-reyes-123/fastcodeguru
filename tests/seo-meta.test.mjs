@@ -84,6 +84,7 @@ function loadPages() {
       twitterDescription: metaContent(meta, "property", "twitter:description"),
       twitterUrl: metaContent(meta, "property", "twitter:url"),
       twitterImage: metaContent(meta, "property", "twitter:image"),
+      robots: metaContent(meta, "name", "robots"),
     };
   });
 
@@ -251,6 +252,26 @@ test("default social image is a 1200x630 PNG in the build output", () => {
   assert.deepEqual([...buffer.subarray(0, 8)], pngSignature);
   assert.equal(buffer.readUInt32BE(16), 1200, "unexpected image width");
   assert.equal(buffer.readUInt32BE(20), 630, "unexpected image height");
+});
+
+test("tag pages are marked noindex, follow and other pages are not", () => {
+  const failures = [];
+
+  for (const page of loadPages()) {
+    const isTagPage = page.file.startsWith("/tags/");
+    if (isTagPage && page.robots !== "noindex, follow") {
+      failures.push(
+        `${page.file}: expected robots "noindex, follow", got ${JSON.stringify(page.robots)}`
+      );
+    }
+    if (!isTagPage && page.robots !== undefined) {
+      failures.push(
+        `${page.file}: unexpected robots meta ${JSON.stringify(page.robots)}`
+      );
+    }
+  }
+
+  assert.deepEqual(failures, []);
 });
 
 test("non-home pages keep their own descriptions and images", () => {
