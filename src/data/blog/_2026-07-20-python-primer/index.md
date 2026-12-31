@@ -1,6 +1,6 @@
 +++
 draft       = false
-featured    = true
+featured    = false
 title       = "Throw Out the Box Model Before You Write Another Line of Python"
 slug        = "python-primer"
 description = "Four lines of Python that look like they print [1, 2, 3] actually print [1, 2, 3, 4] — and if that surprises you, the rest of the language will keep lying to you until you throw out the box model."
