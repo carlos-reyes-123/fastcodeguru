@@ -1,92 +1,85 @@
 +++
 title       = "Tutoring"
-description = "One-on-one computer science tutoring and coding mentorship — C++, Python, algorithms, and AI-assisted coding — with a Columbia CS grad and 40-year software veteran."
+heading     = "Programming tutoring for students of all ages"
+description = "Carlos Reyes offers one-on-one programming tutoring for students of all ages. Learn C++, Python, and algorithms online for $99/hour. Free 15-minute call."
 author      = "Carlos Reyes"
 layout      = "../layouts/PageLayout.astro"
 +++
 
+I'm Carlos Reyes. I teach children, teens, and adults one-on-one. Whether you're writing your first line of Python or tracking down a tricky C++ bug, we'll work at your pace on a project you care about.
+
+**Online worldwide · $99/hour (USD)**
+
+<div class="not-prose flex flex-wrap items-center gap-x-6 gap-y-3">
+  <a class="rounded-md bg-accent px-4 py-3 font-bold text-background hover:underline" href="https://cal.com/fastcodeguru/free-consult">Book a free 15-minute call →</a>
+  <a class="font-medium underline decoration-dashed underline-offset-4 hover:decoration-solid" href="https://cal.com/fastcodeguru/tutoring-session">Book a tutoring session →</a>
+</div>
+
 <iframe
+  class="aspect-video h-auto w-full max-w-[640px] border-0"
   width="640"
   height="360"
   src="https://www.youtube.com/embed/znqYEKUrl5k"
-  title="Carlos Reyes Profile"
-  frameborder="0"
+  title="Carlos Reyes on one-on-one programming tutoring"
+  loading="lazy"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
   allowfullscreen
 ></iframe>
 
-<br/>
-
-**Learn C++, Python, algorithms, and AI-assisted coding — one-on-one, project-first, with a programmer who's been doing this professionally since 1980.**
-
-<a class="button" href="https://cal.com/fastcodeguru/free-consult">Book a Free 15-Minute Call →</a>
-
 ## The Short Version of My Story
 
-I sold my first video game in high school — 10,000 lines of assembly language, written one instruction at a time. I learned C++ at Bell Labs in 1987, earned my computer science degree at Columbia (Dean's List), and I've been a professional programmer ever since — most of it back-end C++, the kind of code nobody sees but everything depends on.
+I sold my first video game in high school. It took 10,000 lines of assembly language, written one instruction at a time. I've been programming professionally since 1980, earned my computer science degree at Columbia, and learned C++ at Bell Labs in 1987.
 
-Along the way I founded software companies, designed a UAV for the U.S. military, wrote two technical books and 350+ articles, and built products used by more than 30,000 people.
-
-These days, I teach. Over 1,000 one-on-one sessions and counting.
+I've founded software companies, written two technical books and over 350 articles, and taught more than 1,000 one-on-one sessions. I still write software for a living. If your team needs an engineer to take on a project, [explore my consulting work](/consulting/).
 
 ## Who I Work With
 
-There's no such thing as a typical student:
-
-- **Teens (middle & high school)** — Capstone projects, AP Computer Science, and going from complete beginner to launching your own app, game, or website.
-- **College students** — Data structures, algorithms, C++, and coursework support that makes the material actually click.
-- **Career changers** — A practical path into software, built around real projects that become your portfolio.
-- **Working engineers** — Level up in C++, Python, algorithms, performance optimization, and AI-assisted development.
+- **Younger children** can learn how loops and decisions work by making a character move or building a guessing game.
+- **Middle and high school students** build their first games, apps, and websites, prepare for AP Computer Science, or plan a capstone project.
+- **College students** work through data structures, algorithms, C++, and tricky debugging problems.
+- **Hobbyists and retirees** can pick up Python by building something useful, like a tool to organize family photos.
+- **Career changers** build a portfolio around projects they can demonstrate and explain.
+- **Working engineers** dig into modern C++, Python, profiling, performance optimization, and AI-assisted development.
 
 ## How I Teach
 
-We learn by building. You pick a project you actually care about, and we build it together. I'll show you what's going on under the hood — not just which buttons to press, but _why_.
-
-Sessions are relaxed and practical. I'm patient, we go at your pace, and there are no dumb questions. Forty years in, I can smell bad code a mile away — and I'll teach you to spot it too.
-
-## Coding With AI, Without the Bad Habits
-
-I use ChatGPT and Claude every day in my own work. I'll teach you how to direct them, how to review what they produce, and how to catch them when they're confidently wrong. AI makes a good programmer faster — but only if you understand what it's doing. That understanding is what we build together.
+You pick a project you care about. We break it into steps small enough to try in a session. I'll ask you to predict what the code will do, run it, and explain anything that surprised you.
 
 ## What We Can Work On
 
-Modern C++ (C++11 through C++23) · Python · Algorithms & data structures · AP Computer Science · Debugging technique · Performance optimization & profiling · Capstone and portfolio projects · AI-assisted software development
+We can start with your own code or use one of my examples. In [my C++ profiler exercise](/posts/introducing-algspec/#the-frame-you-wanted-was-the-first-one), two frames tie for the longest time. The profiler picks the first one. What would you change to make the last one win? We'll try your idea and write a test that catches the difference.
+
+## Coding With AI, Without the Bad Habits
+
+I use ChatGPT and Claude in my own work. I'll show you how to give a coding agent the context it needs, review its suggestions, and test them. By the end, you should be able to explain the code in your own words.
 
 ## Pricing
 
-**$99 USD per hour**, billed in 5-minute increments after the first hour.
+**$99/hour (USD)**, billed in five-minute increments after the first hour.
 
-- Most students book 1-hour sessions
-- Questions between sessions? Quick email follow-up is free
-- Payment via credit card (processed securely; I never see your number)
+- Most students book one-hour sessions.
+- Quick email follow-up between sessions is free.
+- You can pay by credit card.
 
 ## Booking & Logistics
 
-- **Where:** Online, one-on-one, with students worldwide.
-- **First step:** A free 15-minute call. Tell me what you're working on — and if I'm not the right mentor for it, I'll tell you straight.
-- **Already had your free call?** [Book a Session — $99/hour →](https://cal.com/fastcodeguru/tutoring-session)
-- **Found me through a tutoring platform such as Crimson Education or Wyzant?** Please book through those websites instead — the links on this page are for independent students.
-- **Rescheduling:** Please give 24 hours' notice if you need to cancel.
+Start with a [free 15-minute call](https://cal.com/fastcodeguru/free-consult) to talk about your goals. If we've already met, [book a tutoring session](https://cal.com/fastcodeguru/tutoring-session). Please give 24 hours' notice if you need to cancel or reschedule.
+
+If you found me through a tutoring platform such as Crimson Education or Wyzant, please book through that platform. The booking links here are for independent students.
 
 ## Common Questions
 
 <details>
 <summary><strong>Do you work with complete beginners?</strong></summary>
-Yes. Many of my teen students start from zero and end up shipping their own app, game, or website. All you need is curiosity — we'll find a project you care about together.
+Yes. You can start at any age with no programming experience. We'll choose a small project together and build it one step at a time.
 </details>
 <br/>
 <details>
 <summary><strong>What ages do you teach?</strong></summary>
-Middle school through working senior engineers. There really is no typical student.
+I tutor students of all ages, from young children to older adults. I adapt each lesson to your interests, experience, and pace.
 </details>
 <br/>
 <details>
 <summary><strong>What happens in the free call?</strong></summary>
 You tell me what you're working on and where you're stuck. I tell you honestly whether I'm the right mentor for it. Fifteen minutes, no pressure.
 </details>
-
-## Ready?
-
-Book a free 15-minute call. Tell me what you're working on. If I'm not the right mentor for it, I'll tell you straight — but if I am, let's build something.
-
-<a class="button" href="https://cal.com/fastcodeguru/free-consult">Book Your Free 15-Minute Call →</a>

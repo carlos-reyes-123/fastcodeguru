@@ -3,7 +3,7 @@ draft       = false
 featured    = true
 title       = "Introducing AlgSpec: Design Patterns for the AI Age"
 slug        = "introducing-algspec"
-description = "Why pay a frontier AI model to rediscover and specify the same algorithm every time you need it?"
+description = "Two C++ implementations find the same peak frame time. Only one finds the first frame where it happened. Here’s how I tested the difference across 31,164 cases."
 ogImage     = "./introducing-algspec.png"
 pubDatetime = 2026-12-30T16:00:00Z
 author      = "Carlos Reyes"
@@ -473,4 +473,4 @@ If both pass, look at how much work you had to do to convince yourself they were
 
 If they disagree, you have the makings of a very good code review. And if the spec itself doesn't settle the question, you've found something worth adding to it.
 
-If you'd like to work through one of those decisions with me in a [mentoring session](https://fastcodeguru.org/tutoring), bring the smallest input that makes the two implementations disagree. [Book a free 15-minute call](https://cal.com/fastcodeguru/free-consult).
+If you'd like to work through one of those decisions with me in a [mentoring session](/tutoring/), bring the smallest input that makes the two implementations disagree. [Book a free 15-minute call](https://cal.com/fastcodeguru/free-consult).

@@ -2,7 +2,7 @@ export const SITE = {
   website: "https://fastcodeguru.org/",
   author: "Carlos Reyes",
   profile: "",
-  desc: "A place to discuss software performance and quality from the perspective of computer programmers.",
+  desc: "Engineering articles by Carlos Reyes on software performance, correctness, and AI-assisted development. Explore consulting and tutoring for all ages.",
   title: "Fast Code Guru",
   ogImage: "/images/fastcodeguru-logo-1200x630.png",
   lightAndDarkMode: true,

@@ -557,7 +557,7 @@ If you ask two models and they agree on backoff-and-jitter for a payment `POST`,
 
 AI makes a good programmer faster only if they understand what it is doing. The decorator above is the test. If you cannot explain why it is wrong on timeout-after-commit, you are not being accelerated. You are being given a very fluent way to ship a duplicate charge.
 
-I spend a fair amount of [tutoring](https://fastcodeguru.org/tutoring) time on exactly that review: not prettier prompts, but “what was the model never told, and what did it invent so it could keep talking?”
+I spend a fair amount of [tutoring](/tutoring/) time on exactly that review: not prettier prompts, but “what was the model never told, and what did it invent so it could keep talking?”
 
 ## Do this week
 

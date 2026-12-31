@@ -8,6 +8,7 @@ import LinkButton from "@/components/LinkButton.astro";
 import Card from "@/components/Card.astro";
 import Hr from "@/components/Hr.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
+import { getPath } from "@/utils/getPath";
 import IconRss from "@/assets/icons/IconRss.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SITE } from "@/config";
@@ -16,37 +17,37 @@ import { SOCIALS } from "@/constants";
 const posts = await getCollection("blog");
 
 const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const latestPost = sortedPosts[0];
+const featuredPost = sortedPosts.find(({ data }) => data.featured);
+const recentPosts = sortedPosts.filter(post => post !== featuredPost);
 ---
 
 <Layout>
   <Header />
   <main id="main-content" data-layout="index">
     <section id="hero" class="pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Welcome
+      <h1 class="mb-5 text-3xl font-bold text-balance sm:text-4xl">
+        Software engineering with AI, from first design to tested code
       </h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="inline-block"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="scale-125 stroke-accent stroke-3"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
-
       <p>
-        I help students and working programmers write faster, clearer, more
-        reliable software, through articles here and through one-on-one tutoring
-        and mentorship.
+        I'm Carlos Reyes. I help teams build reliable software, track down
+        performance problems, and decide where AI can save them work. I write
+        about the decisions behind the code so you can try the same techniques
+        on your own projects.
       </p>
+      <div
+        class="mt-5 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-accent [&>a]:underline [&>a]:decoration-dashed [&>a]:underline-offset-4 [&>a]:hover:decoration-solid"
+      >
+        {
+          latestPost && (
+            <a href={getPath(latestPost.id, latestPost.filePath)}>
+              Read the latest article
+            </a>
+          )
+        }
+        <a href="/consulting/">Discuss a project</a>
+        <a href="/tutoring/">Tutoring for all ages</a>
+      </div>
       {
         // only display if at least one social link is enabled
         SOCIALS.length > 0 && (
@@ -60,25 +61,35 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
     <Hr />
 
     {
-      featuredPosts.length > 0 && (
-        <>
-          <section id="featured" class="pt-12 pb-6">
-            <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
-            <ul>
-              {featuredPosts.map(data => (
-                <Card variant="h3" {...data} />
-              ))}
-            </ul>
-          </section>
-          {recentPosts.length > 0 && <Hr />}
-        </>
+      featuredPost && (
+        <section id="featured" class="pt-8">
+          <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
+          <ul>
+            <Card variant="h3" {...featuredPost} />
+          </ul>
+        </section>
       )
     }
+    <section class="pb-8">
+      <p>
+        I built <a
+          class="font-semibold text-accent underline underline-offset-4"
+          href="https://algspec.org/">AlgSpec</a
+        >{" "}to help you find algorithms by problem, compare tradeoffs, and
+        check implementations against the same test cases.
+      </p>
+    </section>
+    <Hr />
 
     {
       recentPosts.length > 0 && (
         <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
+          <div class="flex items-center gap-3">
+            <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
+            <a href="/rss.xml" aria-label="RSS Feed" title="RSS Feed">
+              <IconRss width={20} height={20} class="stroke-accent stroke-3" />
+            </a>
+          </div>
           <ul>
             {recentPosts.map(
               (data, index) =>
