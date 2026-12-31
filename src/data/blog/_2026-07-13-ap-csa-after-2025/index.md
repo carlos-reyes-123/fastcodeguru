@@ -8,26 +8,13 @@ ogImage     = "./ap-csa-after-2025.jpg"
 pubDatetime = 2026-07-13T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "AP Computer Science A",
-    "AP Java",
-    "Data Collections",
-    "Class Design",
-    "Java ArrayList",
-    "Recursion Tracing",
-    "Free Response Questions",
-    "2D Arrays",
-    "Text File Input",
-    "String Methods",
-    "Binary Search",
-    "Merge Sort",
-    "Java Scanner",
-    "Class Constructors",
-    "Selection and Iteration",
-    "Algorithms",
-    "Exam Preparation",
-    "Programming Correctness",
-    "Computer Science Education",
-    "Study Guide"
+    "Algorithmic Complexity & Edge Cases",
+    "Class Design & Object Semantics",
+    "Containers & Iterator Validity",
+    "Hashing & Equality Semantics",
+    "Immutability & Mutation Semantics",
+    "Operator Semantics & Type Rules",
+    "Sequence & Streaming Algorithms",
 ]
 +++
 

@@ -8,26 +8,13 @@ ogImage     = "./c++-undefined-behavior.png"
 pubDatetime = 2025-04-17T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "C++ Memory Safety",
     "C++23",
-    "Undefined Behavior",
-    "Memory Safety",
-    "Compiler Optimizations",
-    "Static Analysis",
-    "Sanitizers",
-    "Runtime Debugging",
-    "Cross Platform Development",
-    "Signed Integer Overflow",
-    "Memory Access Violations",
-    "Use After Free",
-    "Concurrency Issues",
-    "Strict Aliasing",
-    "Modern C++ Best Practices",
-    "Resource Management",
-    "Portability Concerns",
-    "Formal Verification",
-    "Deep Dive Tutorial",
-    "Systems Programming",
-    "Software Reliability",
+    "Compiler & Standard Library Portability",
+    "Compiler Flags & Optimization",
+    "Concurrency & Thread Safety",
+    "Static Analysis & Formal Verification",
+    "Undefined Behavior & Sanitizers",
 ]
 +++
 

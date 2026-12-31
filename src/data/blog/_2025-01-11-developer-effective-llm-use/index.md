@@ -8,26 +8,10 @@ ogImage     = "./developer-effective-llm-use.png"
 pubDatetime = 2025-01-11T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "LLM Integration",
-    "Prompt Engineering",
-    "Chain-of-Thought Reasoning",
-    "Retrieval-Augmented Generation",
-    "Knowledge Cutoff Challenges",
-    "Temperature Settings",
-    "Emergent Abilities",
-    "Multi-modal AI",
-    "Fine-Tuning LLMs",
-    "Hallucination Mitigation",
-    "Context Window Limitations",
-    "C++ Code Generation",
-    "TypeScript Code Examples",
-    "Python Prompt Frameworks",
-    "Developer Productivity Tools",
-    "Code Review Best Practices",
-    "AI-Augmented Debugging",
-    "Systems Programming",
-    "Game Engine Optimization",
-    "Tutorial Article",
+    "AI Code Verification & Review",
+    "AI-Assisted Programming Workflows",
+    "LLM Hallucination & Reliability",
+    "LLM Prompt & Context Engineering",
 ]
 +++
 

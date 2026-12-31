@@ -8,26 +8,10 @@ ogImage     = "./linux-perf-tux.png"
 author      = "Carlos Reyes"
 pubDatetime = 2025-01-15T16:00:00Z
 tags        = [
-    "Linux Profiling",
-    "Linux perf",
-    "perf_event Subsystem",
-    "Hardware Performance Counters",
-    "Call Graph Sampling",
-    "Frame Pointer Unwinding",
-    "Last Branch Records",
-    "BPF Tracing",
-    "Cache Miss Profiling",
-    "Branch Misprediction Analysis",
-    "FlameGraph Generation",
-    "Speedscope Visualization",
-    "CPU Affinity Profiling",
-    "NUMA Memory Profiling",
-    "False Sharing Detection",
-    "Systems Programming",
-    "Performance Engineering",
-    "Profiling Tutorial",
-    "Benchmarking Tools",
-    "Deep Dive",
+    "Branch Prediction & SIMD Optimization",
+    "Cache Locality & Allocation Efficiency",
+    "Concurrency & Thread Safety",
+    "Performance Profiling & Benchmarking",
 ]
 +++
 

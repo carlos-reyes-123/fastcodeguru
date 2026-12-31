@@ -8,26 +8,14 @@ ogImage     = "./why-functional-programming.png"
 pubDatetime = 2025-05-16T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "Functional Programming",
-    "Pure Functions",
-    "Immutability",
-    "C++20 Ranges",
-    "TypeScript Arrow Functions",
-    "Python List Comprehensions",
-    "First-Class Functions",
-    "Declarative Code",
-    "Higher-Order Functions",
-    "Compile-Time Evaluation",
-    "Concurrency Safety",
-    "Referential Transparency",
-    "Map Filter Reduce",
-    "React Functional Components",
-    "Standard Algorithms",
-    "Generator Expressions",
-    "std::transform Usage",
-    "functools in Python",
-    "Ramda and fp-ts",
-    "Programming Paradigms Comparison",
+    "C++ Ranges & Views",
+    "Compile-Time Programming",
+    "Dynamic Typing & Type Hints",
+    "Functional Programming & Immutability",
+    "Generator Coroutines & Lazy Sequences",
+    "Immutability & Mutation Semantics",
+    "Lazy Evaluation & Pipelines",
+    "Python Semantics & Object Model",
 ]
 +++
 

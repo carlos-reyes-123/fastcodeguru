@@ -8,26 +8,15 @@ ogImage     = "./guide-g++-compiler-flags.png"
 pubDatetime = 2025-05-30T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "Branch Prediction & SIMD Optimization",
+    "Build & CI Automation",
+    "C++ Toolchains & Ecosystem",
     "C++23",
-    "g++ Compiler Flags",
-    "Debug Build Configuration",
-    "Release Build Configuration",
-    "Address Sanitizer",
-    "Undefined Behavior Sanitizer",
-    "Link-Time Optimization",
-    "Profile Guided Optimization",
-    "Cache Optimization",
-    "SIMD Instruction Sets",
-    "Floating Point Semantics",
-    "Threading Support",
-    "Warning Flags",
-    "Compiler Portability",
-    "Embedded Systems",
-    "High-Frequency Trading",
-    "Game Development",
-    "Security Hardening Flags",
-    "Build System Integration",
-    "Deep Dive Tutorial",
+    "Compiler & Standard Library Portability",
+    "Compiler Flags & Optimization",
+    "Cross-Platform Toolchains",
+    "Security Hardening",
+    "Undefined Behavior & Sanitizers",
 ]
 +++
 

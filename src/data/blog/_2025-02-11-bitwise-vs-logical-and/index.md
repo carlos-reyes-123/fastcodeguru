@@ -8,26 +8,12 @@ ogImage     = "./bitwise-vs-logical-and-or.png"
 pubDatetime = 2025-02-11T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-        "C++23",
-        "Modern C++",
-        "Bitwise Operators",
-        "Logical Operators",
-        "Branch Prediction",
-        "Instruction Level Parallelism",
-        "Cache Efficiency",
-        "Short Circuit Evaluation",
-        "Boolean Semantics",
-        "Compiler Optimization",
-        "Side Effects Management",
-        "Concurrency Safety",
-        "std::atomic",
-        "SIMD Programming",
-        "GPU Kernel Optimization",
-        "Microbenchmarking",
-        "Code Readability",
-        "Performance Tradeoffs",
-        "Systems Programming",
-        "Deep Dive",
+    "Bitwise & Text Encoding",
+    "Branch Prediction & SIMD Optimization",
+    "Cache Locality & Allocation Efficiency",
+    "Compiler Flags & Optimization",
+    "Concurrency & Thread Safety",
+    "Operator Semantics & Type Rules",
 ]
 +++
 

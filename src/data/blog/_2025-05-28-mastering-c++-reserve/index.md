@@ -8,26 +8,13 @@ ogImage     = "./mastering-c++-reserve.png"
 pubDatetime = 2025-05-28T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "C++23",
-    "Reserve Method",
-    "Move Semantics",
-    "Noexcept Specification",
-    "std::vector",
-    "std::unordered_map",
-    "std::string Optimization",
-    "Cache Locality",
-    "Hash Table Rehashing",
-    "Tail Latency Reduction",
-    "Game Engine Performance",
-    "Financial Systems",
-    "Capacity Planning",
-    "ETL Optimization",
-    "Small String Optimization",
-    "Load Factor Management",
-    "Shrink To Fit",
-    "Performance Benchmarking",
-    "Memory Allocation",
-    "Deep Dive",
+    "Cache Locality & Allocation Efficiency",
+    "Compiler & Standard Library Portability",
+    "Containers & Iterator Validity",
+    "Hashing & Equality Semantics",
+    "Move Semantics & Forwarding References",
+    "Performance Profiling & Benchmarking",
+    "RAII & Smart Pointers",
 ]
 +++
 

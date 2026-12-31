@@ -8,26 +8,11 @@ ogImage     = "./generating-good-passwords.png"
 pubDatetime = 2025-05-08T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "Bitwise & Text Encoding",
     "C++23",
-    "Password Security",
-    "Random Number Generation",
-    "Thread Local Storage",
-    "Entropy Calculation",
-    "Cryptography Principles",
-    "Secure Coding",
-    "Performance Optimization",
-    "Multi Threading",
-    "Character Set Design",
-    "Password Entropy",
-    "Brute Force Resistance",
-    "International Keyboard Compatibility",
-    "Ambiguous Character Avoidance",
-    "Memory Safety",
-    "User Experience Design",
-    "CVC Pattern Filtering",
-    "Cryptographic Randomness",
-    "High Performance Code",
-    "Deep Dive Tutorial",
+    "Concurrency & Thread Safety",
+    "Randomness & Entropy",
+    "Security Hardening",
 ]
 +++
 

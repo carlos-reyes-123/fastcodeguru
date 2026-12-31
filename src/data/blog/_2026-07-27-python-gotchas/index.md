@@ -8,26 +8,12 @@ ogImage     = "./python-gotchas.jpg"
 pubDatetime = 2026-07-27T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "Python Gotchas",
-    "Mutable Default Arguments",
-    "Late Binding Closures",
-    "Name Binding",
-    "Python Object Model",
-    "Scope Rules",
-    "Class Attributes",
-    "Object Identity",
-    "Integer Interning",
-    "In-Place Operators",
-    "Frozen Dataclasses",
-    "Hashing Contract",
-    "Pass by Assignment",
-    "Deferred Annotations",
-    "Python Interviews",
-    "Software Correctness",
-    "Python 3.14",
-    "Function Parameters",
-    "Technical Tutorial",
-    "Language Deep Dive"
+    "Class Design & Object Semantics",
+    "Dynamic Typing & Type Hints",
+    "Hashing & Equality Semantics",
+    "Immutability & Mutation Semantics",
+    "Operator Semantics & Type Rules",
+    "Python Semantics & Object Model",
 ]
 +++
 

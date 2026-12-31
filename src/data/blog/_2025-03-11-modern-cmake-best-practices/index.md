@@ -8,26 +8,12 @@ ogImage     = "./modern-cmake-best-practices.png"
 pubDatetime = 2025-03-11T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "C++",
-    "Modern CMake",
-    "Target-Based CMake",
-    "CMake FetchContent",
-    "Cross-Platform Builds",
-    "Ninja Build System",
-    "Parallel Compilation",
-    "Unity Builds",
-    "Precompiled Headers",
-    "Dependency Management",
-    "Conan Package Manager",
-    "vcpkg Package Manager",
-    "Compiler Optimizations",
-    "Systems Programming",
-    "Financial Systems",
-    "Game Development",
-    "Embedded Systems",
-    "Build Performance",
-    "Portable Build Scripts",
-    "Deep Dive Tutorial",
+    "Build & CI Automation",
+    "C++ Toolchains & Ecosystem",
+    "CMake & Dependency Management",
+    "Compiler & Standard Library Portability",
+    "Compiler Flags & Optimization",
+    "Cross-Platform Toolchains",
 ]
 +++
 

@@ -8,26 +8,10 @@ ogImage     = "./python-primer.jpg"
 pubDatetime = 2026-07-20T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "Python 3",
-    "Name Binding",
-    "Object Identity",
-    "Mutability",
-    "Duck Typing",
-    "Python Data Model",
-    "Assignment Semantics",
-    "Mutable Default Arguments",
-    "Iteration Protocol",
-    "Generator Functions",
-    "Shallow Copy",
-    "Dynamic Typing",
-    "Special Methods",
-    "Indentation Syntax",
-    "Argument Passing",
-    "Programming Fundamentals",
-    "CS 1",
-    "Software Correctness",
-    "Python Primer",
-    "Tutorial"
+    "Dynamic Typing & Type Hints",
+    "Immutability & Mutation Semantics",
+    "Operator Semantics & Type Rules",
+    "Python Semantics & Object Model",
 ]
 +++
 

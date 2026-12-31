@@ -8,26 +8,16 @@ ogImage     = "./trust-but-verify-python.webp"
 pubDatetime = 2026-08-10T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "AI Code Verification",
-    "Python Type Checking",
-    "Property-Based Testing",
-    "Static Analysis Tools",
-    "Symbolic Execution",
-    "Design By Contract",
-    "Financial Software",
-    "Security Scanning",
-    "Game Development",
-    "Pre-commit Hooks",
-    "Defensive Programming",
-    "Formal Verification",
-    "AI-Generated Code",
-    "Decimal Arithmetic",
-    "Runtime Contracts",
-    "Mutation Testing",
-    "Serialization Safety",
-    "Code Correctness",
-    "Float Precision",
-    "Vulnerability Detection"
+    "AI Code Verification & Review",
+    "AI-Assisted Programming Workflows",
+    "Automated Testing & Verification Pipeline",
+    "Dynamic Typing & Type Hints",
+    "Error Handling & Failure Semantics",
+    "LLM Hallucination & Reliability",
+    "Python Semantics & Object Model",
+    "Security Hardening",
+    "Specification & Invariants",
+    "Static Analysis & Formal Verification",
 ]
 +++
 

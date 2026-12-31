@@ -8,26 +8,13 @@ ogImage     = "./c++-range-for-loops.png"
 pubDatetime = 2025-01-03T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "C++ Templates & Generic Programming",
     "C++23",
-    "C++11",
-    "Range-Based For Loops",
-    "Universal References",
-    "Move Semantics",
-    "Copy Elision",
-    "Data Conversion Pitfalls",
-    "Proxy References",
-    "std::vector<bool>",
-    "Loop Optimization",
-    "Game Development",
-    "Financial Systems",
-    "Systems Programming",
-    "Compiler Portability",
-    "Embedded Systems",
-    "Performance Benchmarking",
-    "Cache Efficiency",
-    "Modern C++ Best Practices",
-    "Deep Dive",
-    "Code Quality",
+    "Cache Locality & Allocation Efficiency",
+    "Compiler & Standard Library Portability",
+    "Containers & Iterator Validity",
+    "Move Semantics & Forwarding References",
+    "Performance Profiling & Benchmarking",
 ]
 +++
 

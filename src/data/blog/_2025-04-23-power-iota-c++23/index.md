@@ -8,26 +8,16 @@ ogImage     = "./power-iota-c++23.png"
 pubDatetime = 2025-04-23T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "C++ Ranges & Views",
     "C++23",
-    "Ranges",
-    "std::iota",
-    "std::ranges::iota",
-    "std::views::iota",
-    "High-Performance Code",
-    "Lazy Evaluation",
-    "Range Pipelines",
-    "Algorithm Optimization",
-    "Compile Time Programming",
-    "Memory Efficiency",
-    "Standard Library Enhancements",
-    "Modern C++",
-    "Game Development",
-    "Financial Systems",
-    "Systems Programming",
-    "Pipeline Composition",
-    "Zero Allocation Techniques",
-    "Iterator Safety",
-    "Deep Dive Tutorial",
+    "C++23 Standard Library",
+    "Cache Locality & Allocation Efficiency",
+    "Compile-Time Programming",
+    "Compiler & Standard Library Portability",
+    "Containers & Iterator Validity",
+    "Functional Programming & Immutability",
+    "Lazy Evaluation & Pipelines",
+    "Sequence & Streaming Algorithms",
 ]
 +++
 

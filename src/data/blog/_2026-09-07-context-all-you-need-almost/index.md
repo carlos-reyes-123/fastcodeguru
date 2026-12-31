@@ -8,26 +8,12 @@ ogImage     = "./context-all-you-need-almost.jpg"
 pubDatetime = 2026-09-07T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "Context Engineering",
-    "AI-Assisted Coding",
-    "HTTP Retry Policies",
-    "Idempotent Requests",
-    "Payment Processing",
-    "Software Correctness",
-    "Exponential Backoff",
-    "Timeout Handling",
-    "Tenacity Library",
-    "C++20 Standard",
-    "Hash Tables",
-    "Prompt Injection",
-    "Retrieval Augmented Generation",
-    "Latency Budgets",
-    "HTTP Clients",
-    "Performance Measurement",
-    "Prompt Engineering",
-    "Error Handling",
-    "Practical Tutorial",
-    "Engineering Deep Dive"
+    "AI-Assisted Programming Workflows",
+    "Error Handling & Failure Semantics",
+    "Hashing & Equality Semantics",
+    "LLM Hallucination & Reliability",
+    "LLM Prompt & Context Engineering",
+    "Security Hardening",
 ]
 +++
 

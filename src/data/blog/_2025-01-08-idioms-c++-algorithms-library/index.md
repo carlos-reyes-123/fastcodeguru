@@ -8,26 +8,15 @@ ogImage     = "./idioms-c++-algorithms-library.png"
 pubDatetime = 2025-01-08T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "Algorithmic Complexity & Edge Cases",
+    "C++ Ranges & Views",
+    "C++ Templates & Generic Programming",
     "C++23",
-    "C++20",
-    "Standard Algorithms",
-    "Ranges Library",
-    "Pipeline Composition",
-    "Erase Remove Idiom",
-    "Transform Idiom",
-    "Filter Map Reduce",
-    "Zip Views",
-    "Adjacent Views",
-    "Fold Left Operation",
-    "Projection Techniques",
-    "View Lifetime Issues",
-    "Lazy Evaluation",
-    "Functional Programming",
-    "Game Development",
-    "Financial Systems",
-    "Systems Programming",
-    "Performance Optimization",
-    "Deep Dive",
+    "C++23 Standard Library",
+    "Containers & Iterator Validity",
+    "Functional Programming & Immutability",
+    "Lazy Evaluation & Pipelines",
+    "Sequence & Streaming Algorithms",
 ]
 +++
 

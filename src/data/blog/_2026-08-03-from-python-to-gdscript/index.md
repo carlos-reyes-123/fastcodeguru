@@ -8,26 +8,16 @@ ogImage     = "./from-python-to-gdscript.jpg"
 pubDatetime = 2026-08-03T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "GDScript",
-    "Godot Engine",
-    "Python",
-    "Static Typing",
-    "Game Development",
-    "Performance Optimization",
-    "Performance Profiling",
-    "Object Pooling",
-    "Event-Driven Programming",
-    "Reference Counting",
-    "Memory Management",
-    "Time Slicing",
-    "Multithreading",
-    "GDExtension",
-    "Error Handling",
-    "Composition Over Inheritance",
-    "Cross-Platform Development",
-    "C++",
-    "Language Comparison",
-    "Tutorial"
+    "Cache Locality & Allocation Efficiency",
+    "Class Design & Object Semantics",
+    "Concurrency & Thread Safety",
+    "Dynamic Typing & Type Hints",
+    "Error Handling & Failure Semantics",
+    "Functional Programming & Immutability",
+    "Immutability & Mutation Semantics",
+    "Operator Semantics & Type Rules",
+    "Performance Profiling & Benchmarking",
+    "Python Semantics & Object Model",
 ]
 +++
 

@@ -8,26 +8,12 @@ ogImage     = "./c++-universal-constructor.png"
 pubDatetime = 2025-02-26T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "C++ Templates & Generic Programming",
     "C++23",
-    "Universal Constructor",
-    "Default Constructor",
-    "Copy Constructor",
-    "Move Constructor",
-    "Move Semantics",
-    "Copy Semantics",
-    "Delegating Constructors",
-    "noexcept Specification",
-    "Concepts and Constraints",
-    "Template Metaprogramming",
-    "Overload Resolution",
-    "Code Readability",
-    "Portability Concerns",
-    "Compiler Bugs",
-    "Game Development",
-    "Financial Systems",
-    "Systems Programming",
-    "Best Practices",
-    "Deep Dive",
+    "Class Design & Object Semantics",
+    "Compile-Time Programming",
+    "Compiler & Standard Library Portability",
+    "Move Semantics & Forwarding References",
 ]
 +++
 

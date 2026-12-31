@@ -8,26 +8,11 @@ ogImage     = "./hs-cs-capstone-topic.jpg"
 pubDatetime = 2026-08-31T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "CS Capstone Projects",
-    "High School CS",
-    "Topic Selection",
-    "Scope Control",
-    "Project Management",
-    "Tech Stack Selection",
-    "Hardware Constraints",
-    "Python Desktop Apps",
-    "Swift iOS Development",
-    "Flutter Development",
-    "Arduino Programming",
-    "Raspberry Pi",
-    "Vanilla JavaScript",
-    "AI Assisted Coding",
-    "Version Control",
-    "Computer Science Education",
-    "Mobile Development",
-    "Embedded Systems",
-    "Web Development",
-    "Mentoring Guide"
+    "AI-Assisted Programming Workflows",
+    "Automated Testing & Verification Pipeline",
+    "Cross-Platform Toolchains",
+    "LLM Hallucination & Reliability",
+    "LLM Prompt & Context Engineering",
 ]
 +++
 

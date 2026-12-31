@@ -8,26 +8,13 @@ ogImage     = "./c++-class-hash.png"
 pubDatetime = 2025-03-12T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "C++ Templates & Generic Programming",
     "C++23",
-    "Custom Hash Functions",
-    "std::hash Specialization",
-    "hash_combine Technique",
-    "Fold Expressions",
-    "Unordered Map Keys",
-    "Performance Optimization",
-    "Exception Safety",
-    "Portability Considerations",
-    "Template Metaprogramming",
-    "Boost PFR",
-    "Compile-Time Reflection",
-    "Secure Hashing",
-    "Game Development",
-    "Financial Systems",
-    "Systems Programming",
-    "Hash-Based Data Structures",
-    "Cross-Platform C++",
-    "Memory Layout Safety",
-    "Deep Dive Tutorial",
+    "C++23 Standard Library",
+    "Class Design & Object Semantics",
+    "Compile-Time Programming",
+    "Compiler & Standard Library Portability",
+    "Hashing & Equality Semantics",
 ]
 +++
 

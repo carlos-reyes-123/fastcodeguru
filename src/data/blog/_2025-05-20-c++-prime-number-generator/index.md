@@ -8,26 +8,15 @@ ogImage     = "./c++-prime-number-generator.png"
 pubDatetime = 2025-05-20T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "Algorithmic Complexity & Edge Cases",
+    "Branch Prediction & SIMD Optimization",
+    "C++ Ranges & Views",
+    "C++ Templates & Generic Programming",
     "C++23",
-    "Prime Number Generation",
-    "Coroutines",
-    "std::generator",
-    "Range Views",
-    "Trial Division",
-    "Wheel Factorization",
-    "SIMD Optimization",
-    "Auto Vectorization",
-    "Lazy Evaluation",
-    "Input Range",
-    "Template Programming",
-    "Square Root Optimization",
-    "Standard Library Only",
-    "Systems Programming",
-    "Numerical Algorithms",
-    "Infinite Sequences",
-    "Performance Techniques",
-    "Code Simplicity",
-    "Deep Dive",
+    "Cache Locality & Allocation Efficiency",
+    "Generator Coroutines & Lazy Sequences",
+    "Lazy Evaluation & Pipelines",
+    "Sequence & Streaming Algorithms",
 ]
 +++
 

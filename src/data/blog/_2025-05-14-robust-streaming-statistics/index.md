@@ -8,26 +8,13 @@ ogImage     = "./robust-streaming-statistics.png"
 pubDatetime = 2025-05-14T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "Streaming Algorithms",
-    "Running Mean",
-    "Welford Algorithm",
-    "Streaming Variance",
-    "Streaming Skewness",
-    "Streaming Kurtosis",
-    "Quantile Estimation",
-    "P2 Algorithm",
-    "T-Digest",
-    "Interquartile Range",
-    "Outlier Detection",
-    "Bloom Filters",
-    "Count-Min Sketch",
-    "Top-K Heavy Hitters",
-    "Gaussian Noise",
-    "Median Absolute Deviation",
-    "High-Frequency Trading",
-    "Performance Monitoring",
-    "SIMD Optimization",
-    "C++23 Tutorial",
+    "Branch Prediction & SIMD Optimization",
+    "C++23",
+    "C++23 Standard Library",
+    "Cache Locality & Allocation Efficiency",
+    "Hashing & Equality Semantics",
+    "Performance Profiling & Benchmarking",
+    "Sequence & Streaming Algorithms",
 ]
 +++
 

@@ -8,26 +8,15 @@ ogImage     = "./effective-modern-c++.png"
 pubDatetime = 2025-01-24T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "C++ Memory Safety",
+    "C++ Ranges & Views",
     "C++23",
-    "Modern C++",
-    "Clean Code",
-    "High Performance C++",
-    "std::expected",
-    "C++ Modules",
-    "C++ Coroutines",
-    "C++ Ranges",
-    "Constexpr Computation",
-    "std::span",
-    "std::mdspan",
-    "String Utility Functions",
-    "Compile Time Programming",
-    "Bug Prevention Techniques",
-    "Resource Management",
-    "Game Development",
-    "Financial Systems",
-    "Systems Programming",
-    "Performance Best Practices",
-    "Deep Dive",
+    "C++23 Standard Library",
+    "Compile-Time Programming",
+    "Compiler & Standard Library Portability",
+    "Error Handling & Failure Semantics",
+    "Generator Coroutines & Lazy Sequences",
+    "RAII & Smart Pointers",
 ]
 +++
 

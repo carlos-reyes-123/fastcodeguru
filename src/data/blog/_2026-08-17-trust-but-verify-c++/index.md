@@ -8,28 +8,16 @@ ogImage     = "./trust-but-verify-cpp.webp"
 pubDatetime = 2026-08-17T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "AI Code Verification",
-    "Modern C++",
-    "Undefined Behavior",
-    "AddressSanitizer",
-    "ThreadSanitizer",
-    "UndefinedBehaviorSanitizer",
-    "Fuzz Testing",
-    "libFuzzer",
-    "clang-tidy",
-    "Static Analysis Tools",
-    "Compiler Warnings",
-    "C++26 Contracts",
-    "Property-Based Testing",
-    "Mutation Testing",
-    "Formal Verification",
-    "Memory Safety",
-    "Game Development",
-    "Financial Software",
-    "MISRA C++",
-    "Compiler Portability",
-    "Defensive Programming",
-    "Code Correctness"
+    "AI Code Verification & Review",
+    "AI-Assisted Programming Workflows",
+    "Automated Testing & Verification Pipeline",
+    "C++ Memory Safety",
+    "Compiler & Standard Library Portability",
+    "Compiler Flags & Optimization",
+    "Security Hardening",
+    "Specification & Invariants",
+    "Static Analysis & Formal Verification",
+    "Undefined Behavior & Sanitizers",
 ]
 +++
 

@@ -8,26 +8,9 @@ ogImage     = "./redesigning-fast-code-guru-hugo-astro.png"
 pubDatetime = 2025-03-04T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "Astro",
-    "AstroPaper",
-    "Cloudflare Pages",
-    "Static Site Generator",
-    "Partial Hydration",
-    "Islands Architecture",
-    "Markdown Content",
-    "Tailwind CSS",
-    "Fuse.js Search",
-    "SEO Optimization",
-    "Lighthouse Scores",
-    "Web Performance",
-    "Content Collections",
-    "TypeScript Support",
-    "Accessibility Best Practices",
-    "GitHub Integration",
-    "Component-Based Development",
-    "Site Migration Strategy",
-    "Modern Frontend Frameworks",
-    "High-Performance Blogging",
+    "Build & CI Automation",
+    "Performance Profiling & Benchmarking",
+    "Static Site Generation",
 ]
 +++
 

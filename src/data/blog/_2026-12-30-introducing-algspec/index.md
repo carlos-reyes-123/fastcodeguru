@@ -8,26 +8,15 @@ ogImage     = "./introducing-algspec.png"
 pubDatetime = 2026-12-30T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "Algorithm Specifications",
-    "Algorithm Selection",
-    "Algorithm Discovery",
-    "AI-Assisted Programming",
-    "Design Patterns",
-    "Algorithm Verification",
-    "Specification-Driven Development",
-    "Bloom Filters",
-    "Binary Fuse Filters",
-    "Sliding Window Algorithms",
-    "Monotonic Deque",
-    "Circular Buffers",
-    "Algorithm Invariants",
-    "Differential Testing",
-    "Exhaustive Testing",
-    "Modern C++20",
-    "Computational Complexity",
-    "Performance Engineering",
-    "Software Correctness",
-    "Technical Tutorial"
+    "AI Code Verification & Review",
+    "AI-Assisted Programming Workflows",
+    "Algorithmic Complexity & Edge Cases",
+    "Automated Testing & Verification Pipeline",
+    "Hashing & Equality Semantics",
+    "LLM Hallucination & Reliability",
+    "LLM Prompt & Context Engineering",
+    "Sequence & Streaming Algorithms",
+    "Specification & Invariants",
 ]
 +++
 

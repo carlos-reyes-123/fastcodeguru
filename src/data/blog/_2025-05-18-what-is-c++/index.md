@@ -8,26 +8,11 @@ ogImage     = "./what-is-c++.png"
 pubDatetime = 2025-05-18T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "C++ History",
-    "Object-Oriented Programming",
-    "RAII Idiom",
-    "Smart Pointers",
-    "Move Semantics",
-    "Template Metaprogramming",
-    "C++ Standards Evolution",
-    "C++20 Features",
-    "Compile Time Tradeoffs",
-    "Memory Safety",
-    "C++ vs Java",
-    "C++ vs Rust",
-    "High-Frequency Trading",
-    "Game Engine Development",
-    "Systems Programming",
-    "Scientific Computing",
-    "Portability Challenges",
-    "Compiler Differences",
-    "Performance-Critical Code",
-    "Deep Dive Tutorial",
+    "C++ Memory Safety",
+    "Class Design & Object Semantics",
+    "Compiler & Standard Library Portability",
+    "Move Semantics & Forwarding References",
+    "RAII & Smart Pointers",
 ]
 +++
 

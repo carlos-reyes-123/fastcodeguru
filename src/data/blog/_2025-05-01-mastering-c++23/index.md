@@ -8,26 +8,15 @@ ogImage     = "./mastering-c++23.png"
 pubDatetime = 2025-05-01T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "C++ Ranges & Views",
+    "C++ Templates & Generic Programming",
     "C++23",
-    "Modern C++",
-    "Performance Optimization",
-    "Compile Time Programming",
-    "Coroutines",
-    "Template Metaprogramming",
-    "Cross Platform Development",
-    "Game Development",
-    "Systems Programming",
-    "Financial Systems",
-    "Error Handling",
-    "std::expected",
-    "std::generator",
-    "std::flat_map",
-    "Multidimensional Subscript",
-    "Lazy Evaluation",
-    "Memory Safety",
-    "Standard Library Enhancements",
-    "High Performance Code",
-    "Deep Dive Tutorial",
+    "C++23 Standard Library",
+    "Cache Locality & Allocation Efficiency",
+    "Compile-Time Programming",
+    "Compiler & Standard Library Portability",
+    "Error Handling & Failure Semantics",
+    "Generator Coroutines & Lazy Sequences",
 ]
 +++
 

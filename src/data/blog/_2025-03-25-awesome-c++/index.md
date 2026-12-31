@@ -8,26 +8,11 @@ ogImage     = "./awesome-c++.png"
 pubDatetime = 2025-03-25T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "Modern C++",
-    "C++ Resources",
-    "C++ Libraries",
-    "C++ Frameworks",
-    "High Performance Computing",
-    "C++ Game Development",
-    "Systems Programming",
-    "C++ Networking",
-    "Cross-Platform Development",
-    "Asynchronous Programming",
-    "Entity Component System",
-    "Database Access Libraries",
-    "Build Systems",
-    "C++ Testing Frameworks",
-    "Compiler Toolchains",
-    "Debugging Tools",
-    "Open Source C++",
-    "C++ Education",
-    "C++ Conferences",
-    "Deep Dive Guide",
+    "Automated Testing & Verification Pipeline",
+    "Build & CI Automation",
+    "C++ Toolchains & Ecosystem",
+    "CMake & Dependency Management",
+    "Cross-Platform Toolchains",
 ]
 +++
 

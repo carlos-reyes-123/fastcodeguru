@@ -8,26 +8,12 @@ ogImage     = "./smart-pointers-c++-guide.png"
 pubDatetime = 2025-03-19T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "Smart Pointers",
-    "std::unique_ptr",
-    "std::shared_ptr",
-    "std::weak_ptr",
+    "C++ Memory Safety",
     "C++23",
-    "RAII",
-    "std::make_unique",
-    "std::make_shared",
-    "Move Semantics",
-    "Reference Counting",
-    "Thread Safety",
-    "Pimpl Idiom",
-    "Observer Pattern",
-    "Cyclic References",
-    "Systems Programming",
-    "Game Development",
-    "Financial Systems",
-    "Concurrency",
-    "Deep Dive",
-    "Technical Guide",
+    "Compiler & Standard Library Portability",
+    "Concurrency & Thread Safety",
+    "Move Semantics & Forwarding References",
+    "RAII & Smart Pointers",
 ]
 +++
 

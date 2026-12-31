@@ -8,7 +8,14 @@ ogImage     = "./ai-without-cheating.jpg"
 pubDatetime = 2026-08-24T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-
+    "AI Code Verification & Review",
+    "AI-Assisted Programming Workflows",
+    "Algorithmic Complexity & Edge Cases",
+    "Containers & Iterator Validity",
+    "LLM Hallucination & Reliability",
+    "LLM Prompt & Context Engineering",
+    "Sequence & Streaming Algorithms",
+    "Specification & Invariants",
 ]
 +++
 

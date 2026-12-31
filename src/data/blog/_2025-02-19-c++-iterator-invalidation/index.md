@@ -8,26 +8,11 @@ ogImage     = "./c++-iterator-invalidation.png"
 pubDatetime = 2025-02-19T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
+    "C++ Memory Safety",
     "C++23",
-    "Iterator Invalidation",
-    "Undefined Behavior",
-    "Memory Safety",
-    "Container Operations",
-    "Vector Reallocation",
-    "Range-Based Programming",
-    "std::vector",
-    "std::list",
-    "std::deque",
-    "std::map",
-    "std::unordered_map",
-    "Game Development",
-    "Financial Systems",
-    "Systems Programming",
-    "Performance Best Practices",
-    "Data Structure Tradeoffs",
-    "Reserve Pattern",
-    "Erase Remove Idiom",
-    "Deep Dive",
+    "C++23 Standard Library",
+    "Containers & Iterator Validity",
+    "Undefined Behavior & Sanitizers",
 ]
 +++
 

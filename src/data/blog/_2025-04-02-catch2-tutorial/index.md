@@ -8,26 +8,11 @@ ogImage     = "./catch2-tutorial-kids.png"
 author      = "Carlos Reyes"
 pubDatetime = 2025-04-02T16:00:00Z
 tags        = [
-    "C++23",
-    "Catch2",
-    "Unit Testing",
-    "Benchmarking",
-    "Property Based Testing",
-    "BDD Style Tests",
-    "Micro Benchmarking",
-    "CMake Integration",
-    "CTest Automation",
-    "Test Discovery",
-    "Freestanding C++",
-    "Header Only Libraries",
-    "Performance Optimization",
-    "Modular Build Systems",
-    "Static Analysis Friendly",
-    "Continuous Integration",
-    "Cross Platform Testing",
-    "Software Quality Assurance",
-    "Deep Dive Tutorial",
-    "High Performance C++",
+    "Automated Testing & Verification Pipeline",
+    "Build & CI Automation",
+    "C++ Toolchains & Ecosystem",
+    "CMake & Dependency Management",
+    "Performance Profiling & Benchmarking",
 ]
 +++
 

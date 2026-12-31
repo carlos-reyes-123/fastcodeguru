@@ -8,26 +8,15 @@ ogImage     = "./learning-c++.png"
 pubDatetime = 2025-04-08T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "C++",
-    "Modern C++",
-    "Beginner Programming",
-    "C++ Curriculum",
-    "Memory Management",
-    "Object Oriented Programming",
-    "Template Programming",
-    "Standard Library Usage",
-    "Smart Pointers",
-    "Move Semantics",
-    "Systems Programming",
-    "Game Development",
-    "Financial Systems Development",
-    "Embedded Systems Programming",
-    "Compiler Toolchains",
-    "CMake Build System",
-    "Software Debugging",
-    "Cross Platform Development",
-    "Deep Dive Tutorial",
-    "Programming Education",
+    "Build & CI Automation",
+    "C++ Memory Safety",
+    "C++ Templates & Generic Programming",
+    "C++ Toolchains & Ecosystem",
+    "Class Design & Object Semantics",
+    "CMake & Dependency Management",
+    "Cross-Platform Toolchains",
+    "Move Semantics & Forwarding References",
+    "RAII & Smart Pointers",
 ]
 +++
 

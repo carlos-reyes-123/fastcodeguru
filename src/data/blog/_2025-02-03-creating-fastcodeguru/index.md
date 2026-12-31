@@ -8,26 +8,9 @@ ogImage     = "./creating-fastcodeguru.png"
 pubDatetime = 2025-02-03T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "Static Site Generators",
-    "Hugo",
-    "Cloudflare Pages",
-    "Edge Hosting",
-    "Jamstack Architecture",
-    "Markdown Content Workflow",
-    "GitHub Integration",
-    "Performance Optimization",
-    "Build Time Optimization",
-    "Instant Page Preloading",
-    "WebP and AVIF Images",
-    "Go Templates",
-    "Site Accessibility",
-    "SEO Optimization",
-    "Content Delivery Networks",
-    "Systems Programming",
-    "Cost Optimization",
-    "Website Deployment Workflow",
-    "Developer Experience",
-    "Deep Dive",
+    "Build & CI Automation",
+    "Performance Profiling & Benchmarking",
+    "Static Site Generation",
 ]
 +++
 

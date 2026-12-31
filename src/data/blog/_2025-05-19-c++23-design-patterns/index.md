@@ -8,26 +8,16 @@ ogImage     = "./c++23-design-patterns.png"
 pubDatetime = 2025-05-19T16:00:00Z
 author      = "Carlos Reyes"
 tags        = [
-    "C++23 Design Patterns",
-    "Ranges Library",
-    "Coroutines and Generators",
-    "Scope Guards",
-    "Compile-Time Evaluation",
-    "Thread Synchronization",
-    "Fluent Builder Pattern",
-    "Monostate Pattern",
-    "Observer Pattern",
-    "Concepts and Constraints",
-    "Lazy Evaluation",
-    "Type Erasure",
-    "Pipeline Processing",
-    "Static Strategy Pattern",
-    "Deducing This",
-    "Concurrency Primitives",
-    "Functional Style C++",
-    "Declarative Programming",
-    "Game Engine Design",
-    "Systems Programming",
+    "C++ Ranges & Views",
+    "C++ Templates & Generic Programming",
+    "C++23",
+    "Class Design & Object Semantics",
+    "Compile-Time Programming",
+    "Concurrency & Thread Safety",
+    "Functional Programming & Immutability",
+    "Generator Coroutines & Lazy Sequences",
+    "Lazy Evaluation & Pipelines",
+    "RAII & Smart Pointers",
 ]
 +++
 
